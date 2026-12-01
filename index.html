@@ -3,308 +3,459 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KubeAI — AI-assisted products and services</title>
-<meta name="description" content="KubeAI builds AI-assisted products and services: two free monthly AI magazines, 12 Play Testers, a managed Google Play closed-testing service, ScrollRSI, and Sphere, a floating capture tool for Android.">
+<title>kubeAI — AI products you can check</title>
+<meta name="description" content="kubeAI makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people.">
 <link rel="canonical" href="https://kubeai.info/">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="/assets/logos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logos/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/logos/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="KubeAI">
-<meta property="og:title" content="KubeAI — AI-assisted products and services">
-<meta property="og:description" content="KubeAI builds AI-assisted products and services: two free monthly AI magazines, 12 Play Testers, a managed Google Play closed-testing service, ScrollRSI, and Sphere, a floating capture tool for Android.">
+<meta property="og:site_name" content="kubeAI">
+<meta property="og:title" content="kubeAI — AI products you can check">
+<meta property="og:description" content="kubeAI makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people.">
 <meta property="og:url" content="https://kubeai.info/">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kubeai.info/assets/img/og-kubeai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kubeAI — AI products you can check. The November 2026 covers of SMB AI Accelerator and AI Business Advantage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kubeAI — AI products you can check">
+<meta name="twitter:description" content="kubeAI makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people.">
+<meta name="twitter:image" content="https://kubeai.info/assets/img/og-kubeai.png">
+<link rel="alternate" type="application/rss+xml" title="SMB AI Accelerator" href="https://publications.kubeai.info/feeds/smb-ai-accelerator.xml">
+<link rel="alternate" type="application/rss+xml" title="AI Business Advantage" href="https://publications.kubeai.info/feeds/ai-business-advantage.xml">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "KubeAI",
+  "name": "kubeAI",
   "url": "https://kubeai.info",
   "email": "hello@kubeai.info",
+  "logo": "https://kubeai.info/assets/logos/kubeai-logo.svg",
   "sameAs": ["https://www.youtube.com/@KubeAI"],
-  "description": "KubeAI builds AI-assisted products and services."
+  "description": "kubeAI makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people."
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0E0E10}
-a{color:#D9B26A}a:hover{color:#F0CF8E}
-:root{--k-orb:radial-gradient(circle at 34% 30%, oklch(0.93 0.06 317.4), oklch(0.68 0.19 317.4) 55%, oklch(0.45 0.16 317.4) 100%)}
-@keyframes kspin{from{transform:rotateX(-22deg) rotateY(0deg)}to{transform:rotateX(-22deg) rotateY(360deg)}}
-@keyframes kbreathe{0%,100%{opacity:.35}50%{opacity:.7}}
-.kcube{animation:kspin 28s linear infinite}
-.kstage:hover .kcube{animation-play-state:paused}
-.kcard{transition:transform .25s ease,border-color .25s ease}
-.kcard:hover{transform:translateY(-4px);border-color:#D9B26A !important}
-.kglow{animation:kbreathe 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.kcube,.kglow{animation:none}}
+:root{
+  --navy:#0B1F3A;--navy2:#1E3A5F;--teal:#00A8A8;--teal-text:#007A7A;
+  --grey50:#F2F4F7;--grey200:#D9E1EA;--slate:#4A5568;--white:#FFFFFF;
+  --head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--navy);font:17px/1.6 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--teal-text)}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--teal-text);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--teal)}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.kicker{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-text)}
+.dark .kicker{color:var(--teal)}
+.h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--teal);color:var(--navy);font-weight:700;padding:12px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px}
+.btn-teal{background:var(--teal);color:var(--navy)}
+.btn-teal:hover{background:#19B8B8;color:var(--navy)}
+.btn-ghost{border:1px solid #4A6A93;color:var(--white);font-weight:600}
+.btn-ghost:hover{border-color:var(--grey200);color:var(--white)}
+
+/* Header (same pattern as publications.kubeai.info) */
+.site-header{background:var(--navy);color:var(--white)}
+.site-header .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:64px}
+.logo-link{display:flex;align-items:center;min-height:44px}
+.logo-link img{height:34px;width:auto}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+.nav a{color:var(--white);text-decoration:none;font-size:15px;font-weight:600;padding:11px 12px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline}
+.nav a.nav-cta{color:var(--navy);background:var(--teal);font-weight:700;padding:11px 16px;border-radius:10px;text-decoration:none}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--white);overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:64px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-copy{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:14ch}
+.standfirst{max-width:46ch;font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--grey200)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.covers{flex:1 1 400px;min-width:0;display:flex;justify-content:center;align-items:flex-end;gap:20px;padding-top:18px}
+.covers a{display:block;width:min(42%,210px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.covers a:first-child{transform:rotate(-3deg)}
+.covers a:last-child{transform:rotate(2.5deg) translateY(-18px)}
+
+/* Cards: shared hover */
+.kc{transition:transform .2s ease,box-shadow .2s ease}
+a.kc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,31,58,.12)}
+@media (prefers-reduced-motion:reduce){.kc{transition:none}a.kc:hover{transform:none}}
+
+/* November issues */
+.issues{background:var(--grey50)}
+.issues .wrap{padding-top:64px;padding-bottom:64px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.sec-head>div{display:flex;flex-direction:column;gap:6px}
+.sec-head>a{font-weight:600;font-size:16px;padding:12px 0}
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.issue{display:flex;flex-direction:column;gap:14px;text-decoration:none;padding:28px 28px 26px;border-top:6px solid}
+.issue .label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.issue .sum{font-size:16px}
+.issue .more{margin-top:4px;font-weight:700;font-size:15px}
+.issue-smb{background:var(--white);color:var(--navy);border-radius:14px;border-top-color:#F26B21}
+.issue-smb:hover{color:var(--navy)}
+.issue-smb .label{font-family:var(--head);color:#B4430E}
+.issue-smb .hl{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.015em}
+.issue-smb .sum{color:var(--slate)}
+.issue-smb .more{color:#B4430E}
+.issue-aba{background:#FBF8F1;color:#1B1840;border-radius:0;border-top-color:#C9A227}
+.issue-aba:hover{color:#1B1840}
+.issue-aba .label{font-weight:600;letter-spacing:.14em;color:#7A5E10}
+.issue-aba .hl{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(26px,2.8vw,33px);line-height:1.12}
+.issue-aba .hl em{font-weight:400}
+.issue-aba .sum{color:#4A4766}
+.issue-aba .more{color:#7A5E10}
+
+/* Products */
+.products .wrap{padding-top:72px;padding-bottom:56px}
+.products .sec-head{margin-bottom:32px}
+.prod-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:720px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--navy);border:1px solid var(--grey200);border-radius:14px;overflow:hidden;background:var(--white)}
+.card:hover{color:var(--navy)}
+.tile{height:190px;border-bottom:1px solid var(--grey200)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.card h3{font-size:23px}
+.card-body p{font-size:15px;line-height:1.55;color:var(--slate)}
+.card-foot{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--teal-text)}
+article.card .card-foot{color:var(--slate)}
+
+.t-sphere{background:#F8F9FB;display:flex;align-items:center;justify-content:center;gap:18px}
+.orb{width:96px;height:96px;border-radius:50%;background:var(--teal);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.t-sphere small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--slate)}
+.t-sphere strong{display:block;font-family:var(--head);font-weight:700;font-size:24px}
+
+.t-play{background:#F2F2EE;padding:16px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+/* 12 testers (rows) x 14 days (columns); width sized so all 12 rows fit the 190px tile */
+.grid14{width:150px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px}
+.grid14 i{aspect-ratio:1;border-radius:2px;background:#DCDCD6}
+.grid14 i.d{background:#1B7A50}
+.grid14 i.f{background:#D9922E}
+.t-play span{font-size:12px;color:#3B4A44}
+
+.t-tongues{background:var(--navy);border-bottom-color:var(--navy);padding:12px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tg{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tg>span{display:flex;flex-direction:column;min-width:0}
+.tg b,.tg em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.tg b{font-size:14px;font-weight:400;color:var(--white)}
+.tg em{font-size:12px;color:#9FB3CC}
+.tg time{font-size:12px;color:var(--teal);white-space:nowrap}
+
+.t-ink{background:#EEF0F3;padding:20px 18px 20px 26px;display:flex;align-items:center;gap:12px}
+.sheet{flex:1;height:150px;border-radius:6px;box-shadow:0 6px 16px rgba(15,27,61,.1);padding:14px 16px;background:#FBFCFD repeating-linear-gradient(#FBFCFD 0 27px,#D5DDEF 27px 28px);display:flex;flex-direction:column}
+.sheet span{font-family:'Caveat',cursive;font-weight:600;font-size:25px;line-height:28px;color:#0F1B3D}
+.sheet span.fade{color:#5B6AA0}
+.wheel{width:14px;height:120px;border-radius:7px;flex:none;background:linear-gradient(90deg,#8E96A3,#E8EBEF 45%,#A7AEB9);box-shadow:inset 0 0 0 1px rgba(15,27,61,.18)}
+
+.t-assure{background:#F6F7F9;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.ledger{background:var(--white);border:1px solid #D5DBE2;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.ledger div{display:flex;justify-content:space-between;gap:8px;padding:0 12px}
+.ledger .l1{padding-top:8px;padding-bottom:8px;border-bottom:1px solid #E4E8ED;font-size:11px;color:#4A5868}
+.ledger .l2{padding-top:10px;padding-bottom:4px;font-size:13px;color:#0F1B2A}
+.ledger .l2 span:last-child{color:#8A5A00}
+.ledger .l3{padding-bottom:10px;font-size:11px;color:#4A5868}
+.ledger .l4{background:#0F1B2A;color:#7FE0D6;padding-top:8px;padding-bottom:8px;font-size:11px}
+
+.t-ve{background-color:#EFE9DC;background-image:linear-gradient(#DCD3BF 1px,transparent 1px),linear-gradient(90deg,#DCD3BF 1px,transparent 1px);background-size:22px 22px;padding:16px 18px;display:flex;flex-wrap:wrap;align-content:center;gap:7px}
+.t-ve span{font-family:'Caveat',cursive;font-weight:600;font-size:18px;line-height:1.3;color:#2B3A55;background:#FBF8F1;border:1px solid #B9AE95;padding:1px 8px}
+.t-ve span:nth-child(1){transform:rotate(1.5deg)}
+.t-ve span:nth-child(2){transform:rotate(-1deg)}
+.t-ve span:nth-child(3){transform:rotate(2deg)}
+.t-ve span:nth-child(4){transform:rotate(-1.5deg)}
+
+.also{margin-top:36px;border-top:1px solid var(--grey200);padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;font-size:15px}
+.also h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.also a{font-weight:600;padding:10px 0;display:inline-block}
+.also a span{font-weight:400;color:var(--slate)}
+
+/* Principles */
+.principles .wrap{padding-top:24px;padding-bottom:72px}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;list-style:none;margin:0;padding:0}
+.pr-grid li{background:var(--grey50);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.pr-grid .num{font-family:var(--head);font-size:34px;font-weight:700;color:var(--teal-text);line-height:1}
+.pr-grid h3{font-size:21px}
+.pr-grid p{font-size:15px;color:var(--slate)}
+
+/* Subscribe band */
+.subscribe{background:var(--navy2);color:var(--white)}
+.subscribe .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.subscribe .copy{flex:1 1 440px;display:flex;flex-direction:column;gap:8px}
+.subscribe h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.subscribe p{color:var(--grey200)}
+.subscribe p a{color:var(--white)}
+.subscribe .btn{min-height:52px;padding:0 26px;font-size:17px}
+
+/* Footer */
+.site-footer{background:var(--navy);color:var(--grey200);font-size:14px}
+.site-footer .wrap{padding-top:28px;padding-bottom:36px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px}
+.site-footer img{height:26px;width:auto}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.site-footer nav a{color:var(--white);padding:12px 0;display:inline-block}
+.site-footer .legal{flex-basis:100%;color:#9FB3CC}
+.site-footer .legal a{color:var(--grey200);display:inline-block;padding:12px 0}
+
+@media (max-width:480px){
+  .hero .wrap{padding-top:40px;padding-bottom:48px;gap:36px}
+  .issue{padding:24px 22px 22px}
+}
 </style>
-<style>html{background:#0E0E10} body{margin:0}</style>
 </head>
 <body>
-<div style="container-type: inline-size; width: 100%; min-height: 100vh; background: #0E0E10; color: #EDEBE6; font-family: 'Schibsted Grotesk', system-ui, sans-serif; overflow-x: hidden">
+<a class="skip" href="#main">Skip to main content</a>
 
-  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-    <a href="https://kubeai.info" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #EDEBE6">
-      <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 25 7.5v13L13 27 1 20.5v-13Z" fill="none" stroke="#EDEBE6" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 7.5 13 14l12-6.5M13 14v13" fill="none" stroke="#D9B26A" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em">KubeAI<span style="color: #D9B26A">.</span></span>
-    </a>
-    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px">
-      <a href="#work" style="color: #C9C6BF; text-decoration: none; padding: 12px 0">Work</a>
-      <a href="https://publications.kubeai.info" style="color: #C9C6BF; text-decoration: none; padding: 12px 0">Magazines</a>
-      <a href="https://www.youtube.com/@KubeAI" style="color: #C9C6BF; text-decoration: none; padding: 12px 0">YouTube</a>
-      <a href="mailto:hello@kubeai.info" style="color: #0E0E10; background: #D9B26A; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">Say hello</a>
+<header class="site-header dark">
+  <div class="wrap">
+    <a class="logo-link" href="/" aria-label="kubeAI home"><img src="/assets/logos/kubeai-logo-reverse.svg" alt="kubeAI" width="113" height="34"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="https://publications.kubeai.info">Magazines</a>
+      <a href="mailto:hello@kubeai.info">Contact</a>
+      <a class="nav-cta" href="https://publications.kubeai.info/subscribe/">Subscribe free</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-    <div style="flex: 1 1 520px; min-width: 0">
-      <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #A3A09A">Independent AI studio · Paris time</p>
-      <h1 style="margin: 0; font-size: clamp(46px, 7.4cqi, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em">Six products.<br><span style="color: #D9B26A">One cube.</span></h1>
-      <p style="margin: 28px 0 0; max-width: 560px; font-size: clamp(17px, 1.6cqi, 21px); line-height: 1.55; color: #C9C6BF">KubeAI builds small, sharp AI-assisted products and services. Apps that keep your data on your phone, magazines where every figure is sourced, and testing done by real people on real devices.</p>
-      <div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px">
-        <a href="#work" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #EDEBE6; color: #0E0E10; text-decoration: none; font-weight: 700; font-size: 16px">Turn the cube
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="mailto:hello@kubeai.info" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #3A3A40; color: #EDEBE6; text-decoration: none; font-weight: 500; font-size: 16px">hello@kubeai.info</a>
+<main id="main">
+
+  <section class="hero dark" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="kicker">Independent AI studio · Paris</p>
+        <h1 id="hero-h">AI products you can check.</h1>
+        <p class="standfirst">kubeAI makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people.</p>
+        <div class="btn-row">
+          <a class="btn btn-teal" href="#november">Read the November issues</a>
+          <a class="btn btn-ghost" href="#products">See the products</a>
+        </div>
       </div>
-    </div>
-
-    <div class="kstage" aria-hidden="true" style="flex: 1 1 340px; min-width: 0; height: 420px; display: flex; align-items: center; justify-content: center; position: relative; perspective: 1100px">
-      <div class="kglow" style="position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(217,178,106,0.28), rgba(217,178,106,0) 65%)"></div>
-      <div class="kcube" style="position: relative; width: 220px; height: 220px; transform-style: preserve-3d">
-        <div style="position: absolute; inset: 0; transform: rotateY(0deg) translateZ(110px); background: #F7F3EA; color: #1F1A4A; border: 1px solid rgba(255,255,255,0.15); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">01</span>
-          <span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">Publi&shy;cations</span>
-        </div>
-        <div style="position: absolute; inset: 0; transform: rotateY(90deg) translateZ(110px); background: #1B6B48; color: #F2F7F3; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">02</span>
-          <div id="k-mini" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px"></div>
-          <span style="font-weight: 800; font-size: 26px; line-height: 1">12 Play Testers</span>
-        </div>
-        <div style="position: absolute; inset: 0; transform: rotateY(180deg) translateZ(110px); background: #15130F; color: #EFE6D2; border: 1px solid #3A3328; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">03</span>
-          <span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">Scroll<em style="color: #C9A46A">RSI</em></span>
-        </div>
-        <div style="position: absolute; inset: 0; transform: rotateY(270deg) translateZ(110px); background: #FFFFFF; color: #17171A; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">04</span>
-          <span style="align-self: center; width: 84px; height: 84px; border-radius: 50%; background: var(--k-orb)"></span>
-          <span style="font-weight: 700; font-size: 28px; line-height: 1">Sphere</span>
-        </div>
-        <div style="position: absolute; inset: 0; transform: rotateX(90deg) translateZ(110px); background: #EFE9DC; color: #2B3A55; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">05</span>
-          <span style="font-family: 'Caveat', cursive; font-size: 34px; line-height: 1">Visual Encyclopedia</span>
-        </div>
-        <div style="position: absolute; inset: 0; transform: rotateX(-90deg) translateZ(110px); background: #D9B26A; color: #0E0E10; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px">06</span>
-          <span style="font-weight: 800; font-size: 26px; line-height: 1">Work with KubeAI</span>
-        </div>
+      <div class="covers">
+        <a href="https://publications.kubeai.info/smb-ai-accelerator/2026-11/"><img src="/assets/img/smb-cover.svg" alt="SMB AI Accelerator, November 2026 cover" width="210" height="297"></a>
+        <a href="https://publications.kubeai.info/ai-business-advantage/2026-11/"><img src="/assets/img/aba-cover.svg" alt="AI Business Advantage, November 2026 cover" width="210" height="297"></a>
       </div>
     </div>
   </section>
 
-  <section aria-label="Now" style="border-top: 1px solid #26262B; border-bottom: 1px solid #26262B; background: #121215">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; color: #C9C6BF">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #D9B26A">NOW</span>
-      <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>October 2026 issues are out</span>
-      <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>12 Play Testers is taking new apps</span>
-      <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0A040"></span>ScrollRSI and Sphere: Google Play waitlists open</span>
-      <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>Visual Encyclopedia: 6 seasons, 137 videos</span>
-    </div>
-  </section>
-
-  <section id="work" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px">
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px">
-      <h2 style="margin: 0; font-size: clamp(34px, 4.4cqi, 58px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Every face, its own world.</h2>
-      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.55; color: #A3A09A">Each product has its own site and its own look. This is the front door to all of them.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
-
-      <a class="kcard" href="https://publications.kubeai.info" style="display: flex; flex-direction: column; text-decoration: none; color: #EDEBE6; background: #17171A; border: 1px solid #2A2A2F; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; background: #F7F3EA; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 20px; box-sizing: border-box">
-          <div style="width: 118px; height: 160px; background: #2B2668; color: #F7F3EA; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-5deg); box-shadow: 0 10px 24px rgba(31,26,74,0.3)">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #E6C25A">OCT 2026</span>
-            <span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.02">SMB AI Accel&shy;erator</span>
-          </div>
-          <div style="width: 118px; height: 160px; background: #0F1F3A; color: #F7F3EA; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(4deg); box-shadow: 0 10px 24px rgba(15,31,58,0.3)">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #E6C25A">OCT 2026</span>
-            <span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.02">AI Business Advantage</span>
-          </div>
+  <!-- MONTHLY BLOCK: update the covers, headlines, summaries, links, kicker date and the hero button label each month (brief section 12). -->
+  <section id="november" class="issues" aria-labelledby="nov-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Out 1 December · Free</p>
+          <h2 id="nov-h" class="h2">The November issues</h2>
         </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A09A">01 · MAGAZINES</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Publications</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C6BF">Two free monthly reads: SMB AI Accelerator for owners of small firms, AI Business Advantage for AI consultants. Every figure sourced.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; color: #D9B26A">publications.kubeai.info →</span>
-        </div>
-      </a>
-
-      <a class="kcard" href="https://play.kubeai.info" style="display: flex; flex-direction: column; text-decoration: none; color: #EDEBE6; background: #17171A; border: 1px solid #2A2A2F; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; background: #F2F2EE; padding: 22px 26px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px">
-          <div id="k-cells" style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); gap: 2px; flex: 1 1 auto; min-height: 0"></div>
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3B4A44">12 testers · day 8 of 14</span>
-        </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A09A">02 · SERVICE</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">12 Play Testers</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C6BF">Google Play's 12-tester, 14-day closed test, run for you by real people on real Android phones. Flat one-time fee per app.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; color: #D9B26A">play.kubeai.info →</span>
-        </div>
-      </a>
-
-      <a class="kcard" href="https://scrollrsi.kubeai.info" style="display: flex; flex-direction: column; text-decoration: none; color: #EDEBE6; background: #17171A; border: 1px solid #2A2A2F; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; background: #15130F; padding: 22px 26px; box-sizing: border-box; display: flex; align-items: center; gap: 18px">
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 7px">
-            <span style="height: 7px; width: 92%; border-radius: 4px; background: #3A3328"></span>
-            <span style="height: 7px; width: 70%; border-radius: 4px; background: #3A3328"></span>
-            <span style="height: 7px; width: 84%; border-radius: 4px; background: #4A4033"></span>
-            <span style="height: 7px; width: 60%; border-radius: 4px; background: #4A4033"></span>
-            <span style="height: 7px; width: 88%; border-radius: 4px; background: #5E5140"></span>
-            <span style="height: 7px; width: 74%; border-radius: 4px; background: #5E5140"></span>
-            <span style="height: 7px; width: 80%; border-radius: 4px; background: #7A6A50"></span>
-          </div>
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 6l5 5-5 5" fill="none" stroke="#C9A46A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div style="width: 96px; height: 120px; border: 1px solid #C9A46A; border-radius: 8px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #EFE6D2; line-height: 1.5">Day 1 …<br>Day 2 …<br>Day 3 …</span>
-            <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: #C9A46A">thread.txt</span>
-          </div>
-        </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A09A">03 · ANDROID APP · COMING SOON</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">ScrollRSI</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C6BF">If you can scroll it, you can save it. Any long thread becomes one clean text file, read on your phone. No internet permission.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; color: #D9B26A">scrollrsi.kubeai.info →</span>
-        </div>
-      </a>
-
-      <a class="kcard" href="https://sphere.kubeai.info" style="display: flex; flex-direction: column; text-decoration: none; color: #EDEBE6; background: #17171A; border: 1px solid #2A2A2F; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; background: #FFFFFF; padding: 22px 26px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-          <span style="width: 120px; height: 120px; border-radius: 50%; background: var(--k-orb); box-shadow: 0 14px 30px rgba(0,0,0,0.18)"></span>
-          <div style="display: flex; flex-direction: column; gap: 6px; text-align: right">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #555; letter-spacing: 0.1em">TODAY'S SPHERE</span>
-            <span id="k-day" style="font-size: 30px; font-weight: 700; color: #17171A">Day 306</span>
-            <span id="k-hue" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555">hue 317.4°</span>
-          </div>
-        </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A09A">04 · ANDROID APP · WAITLIST</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Sphere</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C6BF">Capture here, switch, drop there. A floating sphere that records, auto-scrolls and carries text between apps. New colour every day.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; color: #D9B26A">sphere.kubeai.info →</span>
-        </div>
-      </a>
-
-      <a class="kcard" href="https://www.youtube.com/@KubeAI" style="display: flex; flex-direction: column; text-decoration: none; color: #EDEBE6; background: #17171A; border: 1px solid #2A2A2F; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; background-color: #EFE9DC; background-image: linear-gradient(#DCD3BF 1px, transparent 1px), linear-gradient(90deg, #DCD3BF 1px, transparent 1px); background-size: 22px 22px; padding: 20px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-content: center; gap: 8px">
-          <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #2B3A55; background: #FBF8F1; border: 1px solid #B9AE95; padding: 2px 10px; transform: rotate(1.5deg)">S2 Explorers &amp; Protectors</span>
-          <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #2B3A55; background: #FBF8F1; border: 1px solid #B9AE95; padding: 2px 10px; transform: rotate(-1deg)">S3 Creators &amp; Visionaries</span>
-          <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #2B3A55; background: #FBF8F1; border: 1px solid #B9AE95; padding: 2px 10px; transform: rotate(2deg)">S4 Thinkers &amp; Analyzers</span>
-          <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #2B3A55; background: #FBF8F1; border: 1px solid #B9AE95; padding: 2px 10px; transform: rotate(-2deg)">S5 Strategists &amp; Leaders</span>
-          <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #2B3A55; background: #FBF8F1; border: 1px solid #B9AE95; padding: 2px 10px; transform: rotate(1deg)">S6 Movers &amp; Healers</span>
-        </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A09A">05 · YOUTUBE · 137 VIDEOS</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Visual Encyclopedia</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C6BF">A hand-drawn map of future pathways for students deciding what to do with their lives, one field of study at a time.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; color: #D9B26A">youtube.com/@KubeAI →</span>
-        </div>
-      </a>
-
-      <a class="kcard" href="mailto:hello@kubeai.info?subject=Working%20with%20KubeAI" style="display: flex; flex-direction: column; text-decoration: none; color: #0E0E10; background: #D9B26A; border: 1px solid #D9B26A; border-radius: 18px; overflow: hidden">
-        <div style="height: 220px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; border-bottom: 1px solid rgba(14,14,16,0.18)">
-          <span style="display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5 9 16l9-10" fill="none" stroke="#0E0E10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AI governance</span>
-          <span style="display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5 9 16l9-10" fill="none" stroke="#0E0E10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Data readiness</span>
-          <span style="display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5 9 16l9-10" fill="none" stroke="#0E0E10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shipping your first AI tool</span>
-        </div>
-        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #3A2E14">06 · ADVISORY</span>
-          <h3 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.01em">Work with KubeAI</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2A2310">Advisory support for small firms getting their governance and data ready for AI. One conversation to start.</p>
-          <span style="margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700">Start a conversation →</span>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px">
-    <p style="margin: 0 0 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #A3A09A">How every face is built</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0; border-top: 1px solid #2A2A2F">
-      <div style="padding: 28px 28px 28px 0; border-bottom: 1px solid #2A2A2F">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #D9B26A">A</span>
-        <h3 style="margin: 12px 0 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">On the device</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A09A">Our apps read on your phone. Nothing is uploaded, no ads, no tracking.</p>
+        <a href="https://publications.kubeai.info/subscribe/">Get both every month, free →</a>
       </div>
-      <div style="padding: 28px 28px 28px 0; border-bottom: 1px solid #2A2A2F">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #D9B26A">B</span>
-        <h3 style="margin: 12px 0 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">Every figure sourced</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A09A">If we print a number, you can check where it came from.</p>
-      </div>
-      <div style="padding: 28px 28px 28px 0; border-bottom: 1px solid #2A2A2F">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #D9B26A">C</span>
-        <h3 style="margin: 12px 0 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em">Real people</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A09A">Real testers, real devices, and a real person reading your email.</p>
+      <div class="issue-grid">
+        <a class="kc issue issue-smb" href="https://publications.kubeai.info/smb-ai-accelerator/2026-11/">
+          <span class="label">SMB AI Accelerator · for small-firm owners</span>
+          <span class="hl">Claim your listing inside ChatGPT <em>before it describes you without you</em></span>
+          <span class="sum">Customers already ask ChatGPT where to buy and whom to call. This month you can claim and correct what it shows about your business, free, this week.</span>
+          <span class="more">Read the issue →</span>
+        </a>
+        <a class="kc issue issue-aba" href="https://publications.kubeai.info/ai-business-advantage/2026-11/">
+          <span class="label">AI Business Advantage · for AI consultants</span>
+          <span class="hl">The prospectus <em>as a governance document</em></span>
+          <span class="sum">Anthropic’s prospectus is now a priced, filed governance document. Boards and buyers should read what the vendor disclosed, and stop substituting press valuations for the filing.</span>
+          <span class="more">Read the issue →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 96px">
-    <div style="border-radius: 24px; background: #17171A; border: 1px solid #2A2A2F; padding: clamp(32px, 5cqi, 72px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
-      <h2 style="margin: 0; flex: 1 1 480px; font-size: clamp(32px, 4.6cqi, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Have an app, a question or an idea?</h2>
-      <a href="mailto:hello@kubeai.info" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #D9B26A; color: #0E0E10; text-decoration: none; font-weight: 700; font-size: 17px">hello@kubeai.info</a>
+  <section id="products" class="products" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Products</p>
+          <h2 id="prod-h" class="h2">Each one has its own look. All of them are kubeAI.</h2>
+        </div>
+      </div>
+
+      <div class="prod-grid">
+
+        <a class="kc card" href="https://sphere.kubeai.info">
+          <div class="tile t-sphere" aria-hidden="true">
+            <span class="orb" id="day-orb"></span>
+            <span><small>TODAY'S SPHERE</small><strong id="day-num">Day</strong></span>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#7A5E10;background:#EFE6C8">Waitlist open</span>
+            <h3>Sphere</h3>
+            <p>A floating sphere that carries context between your AI agents. Capture here, switch, drop there. New colour every day.</p>
+            <span class="card-foot">sphere.kubeai.info →</span>
+          </div>
+        </a>
+
+        <a class="kc card" href="https://play.kubeai.info">
+          <div class="tile t-play" aria-hidden="true">
+            <div class="grid14">
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="f"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="f"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span>12 testers · day 8 of 14</span>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#145C3C;background:#DDF1E6">Taking new apps · from $65</span>
+            <h3>12 Play Testers</h3>
+            <p>You built it with AI. We get it through Google Play's 12-tester, 14-day closed test, with real people on real phones.</p>
+            <span class="card-foot">play.kubeai.info →</span>
+          </div>
+        </a>
+
+        <!-- No public site yet: an article, not a link. Turn into <a class="kc card"> and change the pill when it launches. -->
+        <article class="kc card">
+          <div class="tile t-tongues" role="img" aria-label="Illustration: new AI launch titles in Chinese, Japanese, Korean and German, with English translations, first seen minutes ago">
+            <span class="tg"><span><b lang="zh">新模型发布</b><em>New model released</em></span><time>2 min</time></span>
+            <span class="tg"><span><b lang="ja">新しいエージェント</b><em>A new agent</em></span><time>9 min</time></span>
+            <span class="tg"><span><b lang="ko">새로운 API 공개</b><em>New API opens</em></span><time>14 min</time></span>
+            <span class="tg"><span><b lang="de">Neues Modell</b><em>New model</em></span><time>33 min</time></span>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#1E3A5F;background:#E3EAF3">In development</span>
+            <h3>Tongues Search</h3>
+            <p>New AI launches from seven languages, with translated titles and first-seen times, ranked for freshness.</p>
+            <span class="card-foot">Invite-only preview coming</span>
+          </div>
+        </article>
+
+        <article class="kc card">
+          <div class="tile t-ink" aria-hidden="true">
+            <div class="sheet"><span>Dear Maya,</span><span>thank you for</span><span class="fade">the lovely…</span></div>
+            <span class="wheel"></span>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#1E3A5F;background:#E3EAF3">In development</span>
+            <h3>InkPerfect</h3>
+            <p>Handwriting that looks like you on your best day, from journals to emails. Pen first, built around the S Pen.</p>
+            <span class="card-foot">Android first, web to follow</span>
+          </div>
+        </article>
+
+        <!-- Illustration of the ledger style only: no real agent name or verdict (brief section 8). -->
+        <a class="kc card" href="https://assurance.kubeai.info">
+          <div class="tile t-assure" aria-hidden="true">
+            <div class="ledger">
+              <div class="l1"><span>ATTESTATION</span><span>#att-0007</span></div>
+              <div class="l2"><span>travel-agent</span><span>◐ partial</span></div>
+              <div class="l3"><span>3 of 4 claims · human test</span></div>
+              <div class="l4"><span>"@type": "ClaimReview"</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#0B5F5B;background:#DDF2F0">Validations on request</span>
+            <h3>Agent Assurance</h3>
+            <p>We check what AI agent cards claim, then humans test it. Every result is dated, published and traceable to its evidence.</p>
+            <span class="card-foot">assurance.kubeai.info →</span>
+          </div>
+        </a>
+
+        <!-- The only social media link on the site (brief section 7). -->
+        <a class="kc card" href="https://www.youtube.com/@KubeAI">
+          <div class="tile t-ve" aria-hidden="true">
+            <span>Creators &amp; Visionaries</span>
+            <span>Thinkers &amp; Analyzers</span>
+            <span>Strategists &amp; Leaders</span>
+            <span>Movers &amp; Healers</span>
+          </div>
+          <div class="card-body">
+            <span class="pill" style="color:#7A2E1F;background:#F6E2DD">On YouTube</span>
+            <h3>Visual Encyclopedia</h3>
+            <p>A hand-drawn map of future pathways for students deciding what to do with their lives, one field of study at a time.</p>
+            <span class="card-foot">youtube.com/@KubeAI →</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="also">
+        <h2>Also from kubeAI</h2>
+        <a href="mailto:hello@kubeai.info?subject=Working%20with%20kubeAI">Work with kubeAI <span>· governance and data readiness</span></a>
+      </div>
     </div>
   </section>
 
-  <footer style="border-top: 1px solid #26262B">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; font-size: 14px; color: #A3A09A">
-      <span>© 2026 KubeAI</span>
-      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px">
-        <a href="https://publications.kubeai.info" style="color: #C9C6BF">Publications</a>
-        <a href="https://play.kubeai.info" style="color: #C9C6BF">12 Play Testers</a>
-        <a href="https://scrollrsi.kubeai.info" style="color: #C9C6BF">ScrollRSI</a>
-        <a href="https://sphere.kubeai.info" style="color: #C9C6BF">Sphere</a>
-        <a href="https://www.youtube.com/@KubeAI" style="color: #C9C6BF">YouTube</a>
-        <a href="https://play.kubeai.info" style="color: #C9C6BF">For agents: API · MCP</a>
-      </nav>
+  <section class="principles" aria-labelledby="pr-h">
+    <div class="wrap">
+      <h2 id="pr-h" class="sr-only">How we work</h2>
+      <ul class="pr-grid">
+        <li><span class="num" aria-hidden="true">01</span><h3>Every figure sourced</h3><p>If we print a number, the source sits next to it.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Your data stays yours</h3><p>Our apps keep what you capture on your device. No ads, no tracking.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Real people in the loop</h3><p>Real testers on real phones, and a person who reads your email.</p></li>
+      </ul>
     </div>
-  </footer>
+  </section>
 
-</div>
+  <section class="subscribe dark" aria-labelledby="sub-h">
+    <div class="wrap">
+      <div class="copy">
+        <h2 id="sub-h">Two free magazines, every month.</h2>
+        <p>One practical, one strategic. Every figure sourced. Questions or an app to test? <a href="mailto:hello@kubeai.info">hello@kubeai.info</a></p>
+      </div>
+      <a class="btn btn-teal" href="https://publications.kubeai.info/subscribe/">Subscribe free</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <img src="/assets/logos/kubeai-logo-reverse.svg" alt="kubeAI" width="87" height="26">
+    <nav aria-label="Footer">
+      <a href="https://publications.kubeai.info">Publications</a>
+      <a href="https://sphere.kubeai.info">Sphere</a>
+      <a href="https://assurance.kubeai.info">Agent Assurance</a>
+      <a href="https://play.kubeai.info">12 Play Testers</a>
+      <a href="https://www.youtube.com/@KubeAI">Visual Encyclopedia on YouTube</a>
+      <a href="https://play.kubeai.info/agents.md">For agents</a>
+      <a href="mailto:hello@kubeai.info">hello@kubeai.info</a>
+    </nav>
+    <p class="legal">© 2026 kubeAI · RSS: <a href="https://publications.kubeai.info/feeds/smb-ai-accelerator.xml">SMB AI Accelerator</a> · <a href="https://publications.kubeai.info/feeds/ai-business-advantage.xml">AI Business Advantage</a></p>
+  </div>
+</footer>
+
 <script>
-(function () {
-  var now = new Date();
-  var start = new Date(now.getFullYear(), 0, 0);
-  var day = Math.floor((now - start) / 86400000);
-  var hue = (day * 137.50776) % 360;
-  var orb = 'radial-gradient(circle at 34% 30%, oklch(0.93 0.06 ' + hue + '), oklch(0.68 0.19 ' + hue + ') 55%, oklch(0.45 0.16 ' + hue + ') 100%)';
-  document.documentElement.style.setProperty('--k-orb', orb);
-  var d = document.getElementById('k-day');
-  if (d) d.textContent = 'Day ' + day;
-  var h = document.getElementById('k-hue');
-  if (h) h.textContent = 'hue ' + hue.toFixed(1) + '\u00b0';
-  function cell(parent, bg, aspect) {
-    var s = document.createElement('span');
-    s.style.borderRadius = '2px';
-    if (aspect) s.style.aspectRatio = '1';
-    s.style.background = bg;
-    parent.appendChild(s);
+/* Sphere card: same day colour as sphere.kubeai.info (hue = day of year x golden angle 137.50776, OKLCH).
+   Without JavaScript the orb stays flat teal and the label reads "Day". */
+(function(){
+  var now=new Date(),y=now.getFullYear();
+  var doy=Math.round((new Date(y,now.getMonth(),now.getDate())-new Date(y,0,1))/864e5)+1;
+  var h=((doy*137.50776)%360).toFixed(1);
+  var ok=function(l,c){return 'oklch('+l+' '+c+' '+h+')';};
+  var o=document.getElementById('day-orb');
+  if(o&&window.CSS&&CSS.supports('color','oklch(0.5 0.1 100)')){
+    o.style.background='radial-gradient(circle at 35% 30%,'+ok(0.93,0.07)+' 0%,'+ok(0.72,0.16)+' 45%,'+ok(0.52,0.13)+' 100%)';
   }
-  var cells = document.getElementById('k-cells');
-  if (cells) {
-    for (var r = 1; r <= 12; r++) {
-      for (var c = 1; c <= 14; c++) {
-        var bg = '#DCDCD6';
-        if (c <= 8) bg = '#1B7A50';
-        if ((r === 3 && c === 7) || (r === 7 && c === 4)) bg = '#D9922E';
-        cell(cells, bg, false);
-      }
-    }
-  }
-  var mini = document.getElementById('k-mini');
-  if (mini) {
-    for (var i = 0; i < 28; i++) {
-      cell(mini, (i % 7) < 4 ? '#7FD3A8' : 'rgba(255,255,255,0.18)', true);
-    }
-  }
+  var t=document.getElementById('day-num');if(t)t.textContent='Day '+doy;
 })();
 </script>
 </body>

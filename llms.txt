@@ -1,0 +1,21 @@
+# kubeAI
+
+> kubeAI is an independent AI studio in Paris. It makes two free monthly magazines where every figure is sourced, apps that keep your data on your phone, and services run by real people.
+
+Contact: hello@kubeai.info
+
+## Publications
+
+- [kubeAI Publications](https://publications.kubeai.info): two free monthly magazines
+- [SMB AI Accelerator](https://publications.kubeai.info/smb-ai-accelerator/): practical AI for owners of small firms. RSS: https://publications.kubeai.info/feeds/smb-ai-accelerator.xml
+- [AI Business Advantage](https://publications.kubeai.info/ai-business-advantage/): for AI consultants and strategic advisors. RSS: https://publications.kubeai.info/feeds/ai-business-advantage.xml
+- [Subscribe free](https://publications.kubeai.info/subscribe/)
+
+## Products
+
+- [Sphere](https://sphere.kubeai.info): a floating sphere that carries context between your AI agents. Waitlist open.
+- [12 Play Testers](https://play.kubeai.info): Google Play's 12-tester, 14-day closed test, run with real people on real phones. From $65. Agent instructions: https://play.kubeai.info/agents.md
+- Tongues Search (in development, no public site yet): new AI launches from seven languages, with translated titles and first-seen times.
+- InkPerfect (in development, no public site yet): handwriting that looks like you on your best day. Android first, web to follow.
+- [Agent Assurance](https://assurance.kubeai.info): checks what AI agent cards claim, then humans test it. Validations on request.
+- [Visual Encyclopedia](https://www.youtube.com/@KubeAI): a hand-drawn map of future pathways for students, on YouTube.
