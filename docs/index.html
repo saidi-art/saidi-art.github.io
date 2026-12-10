@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tongues Search API — kubeAI docs</title>
+<meta name="description" content="Endpoint reference for the Tongues Search API: search, today's launches, launch detail and language coverage. English index, billed per call through o11.">
+<link rel="canonical" href="https://kubeai.info/docs/">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:site_name" content="kubeAI">
+<meta property="og:title" content="Tongues Search API — kubeAI docs">
+<meta property="og:description" content="Endpoint reference for the Tongues Search API. English index, billed per call through o11.">
+<meta property="og:url" content="https://kubeai.info/docs/">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --navy:#0B1F3A;--navy2:#1E3A5F;--teal:#00A8A8;--teal-text:#007A7A;
+  --grey50:#F2F4F7;--grey200:#D9E1EA;--slate:#4A5568;--white:#FFFFFF;
+  --head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--navy);font-family:var(--body);line-height:1.6}
+header.top{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px}
+header.top a{color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.05rem}
+header.top span.k{color:var(--teal);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
+h1,h2{font-family:var(--head);font-weight:700;margin:0}
+h1{font-size:2rem;line-height:1.2}
+h2{font-size:1.2rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--grey200)}
+p{margin:.6rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--grey50);padding:2px 6px;border-radius:4px}
+pre{background:var(--grey50);border:1px solid var(--grey200);border-radius:8px;padding:14px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .6rem .55rem 0;border-top:1px solid var(--grey200);vertical-align:top}
+th{font-weight:600}
+ul{padding-left:1.25rem;margin:.6rem 0}
+li{margin:.35rem 0}
+.kicker{color:var(--teal-text);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-top:1rem}
+.lead{color:var(--slate);font-size:1.05rem}
+a{color:var(--teal-text)}
+footer{border-top:1px solid var(--grey200);max-width:760px;margin:0 auto;padding:20px 24px 48px;color:var(--slate);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/">kubeAI</a>
+  <span class="k">Docs</span>
+</header>
+<main>
+  <p class="kicker">Tongues Search</p>
+  <h1>Tongues Search API</h1>
+  <p class="lead">Tongues Search indexes fresh AI product launches and research papers from public sources and ranks them by freshness and quality. The API serves English launches.</p>
+
+  <h2>Base URL and authentication</h2>
+  <p>Base URL: <code>https://tongues-api-v2-cwktenltza-ew.a.run.app/v1</code></p>
+  <p>Every endpoint under <code>/o11/</code> requires a bearer key: <code>Authorization: Bearer YOUR_KEY</code>. API keys are issued through <a href="https://o11.ai">o11</a>. A missing or wrong key answers <code>401</code> with <code>{"error": "unauthorized"}</code>. <code>/o11/healthz</code> needs no key.</p>
+
+  <h2>Endpoints</h2>
+  <table>
+    <tr><th>Endpoint</th><th>Method and path</th><th>Price</th></tr>
+    <tr><td>Search</td><td><code>GET /o11/search?q=&amp;limit=&amp;offset=</code></td><td>$0.002 per call</td></tr>
+    <tr><td>Today's launches</td><td><code>GET /o11/launches/today?limit=&amp;timezone=</code></td><td>$0.001 per call</td></tr>
+    <tr><td>Launch detail</td><td><code>GET /o11/launches/{id}</code></td><td>$0.001 per call</td></tr>
+    <tr><td>Language coverage</td><td><code>GET /o11/languages?days=</code></td><td>Free</td></tr>
+    <tr><td>Health</td><td><code>GET /o11/healthz</code></td><td>Free, no key</td></tr>
+  </table>
+  <p>Prices are per successful call, in USD, billed through o11. A call that errors, a search that returns no results, or an unknown launch id is not charged. The full pricing page is at <a href="https://tongues.kubeai.info/pricing">tongues.kubeai.info/pricing</a>.</p>
+
+  <h2>Search</h2>
+  <p><code>GET /o11/search?q=agents&amp;limit=20&amp;offset=0</code></p>
+  <ul>
+    <li><code>q</code> is required. <code>limit</code> defaults to 20, max 20. <code>offset</code> defaults to 0.</li>
+    <li>Response: <code>query</code>, <code>dial</code> (<code>"balanced"</code>), <code>total</code>, <code>languageCount</code>, <code>results[]</code>, and <code>updatedMinutesAgo</code> (minutes since the newest result was seen).</li>
+  </ul>
+
+  <h2>Launch record</h2>
+  <p>Search results, today's launches and launch detail all return the same record shape:</p>
+  <pre>id, title, originalTitle, snippet, launchType, sourceLanguage,
+category, sourceName, sourceType, sourceUrl, firstSeenAt,
+languageCount, translationState, judgeReason (when the judge gave one)</pre>
+  <p><code>launchType</code> is one of Model, App, Feature, Research, Open source. <code>sourceType</code> says whether the launch is backed by a research paper, an official page, or neither.</p>
+
+  <h2>Today's launches</h2>
+  <p><code>GET /o11/launches/today?limit=20&amp;timezone=UTC</code></p>
+  <ul>
+    <li>Launches recorded in the last 24 hours, newest first. <code>limit</code> defaults to 20, max 50. <code>timezone</code> is an IANA name, default UTC.</li>
+    <li>Response: <code>asOf</code>, <code>language</code>, <code>items[]</code>, <code>total</code>, <code>truncated</code>.</li>
+  </ul>
+
+  <h2>Launch detail</h2>
+  <p><code>GET /o11/launches/{id}</code></p>
+  <p>The full record for one launch by id. An unknown id answers <code>404</code> with <code>{"error": "not_found"}</code>.</p>
+
+  <h2>Language coverage</h2>
+  <p><code>GET /o11/languages?days=7</code></p>
+  <p>Which languages the current window covers, with launch counts. <code>days</code> defaults to 7, max 30. Response: a list of <code>{code, label, count}</code>.</p>
+
+  <h2>Health</h2>
+  <p><code>GET /o11/healthz</code></p>
+  <p>Liveness check, no key needed. Returns <code>{"ok": true, "service": "tongues-search"}</code>.</p>
+
+  <h2>Errors</h2>
+  <p>Errors are JSON bodies <code>{"error": "..."}</code>: <code>401</code> unauthorized, <code>404</code> not_found, <code>503</code> unavailable.</p>
+
+  <h2>Rate limits</h2>
+  <p>The public endpoints the Tongues website itself uses are limited to 60 requests per minute and 1,000 per day per IP, and search is capped at 20 results per page. API calls through o11 are billed per call instead.</p>
+
+  <h2>Contact</h2>
+  <p>Questions, corrections and takedowns: <a href="mailto:quotes@kubeai.info">quotes@kubeai.info</a></p>
+</main>
+<footer>© 2026 kubeAI · <a href="https://tongues.kubeai.info">Tongues Search</a> · <a href="https://tongues.kubeai.info/pricing">API pricing</a></footer>
+</body>
+</html>
