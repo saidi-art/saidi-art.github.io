@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sphere by KubeAI - أداة التقاط عائمة لأندرويد</title>
+<meta name="description" content="Sphere by KubeAI: أداة التقاط عائمة لأندرويد. التقط هنا، بدّل، وأفلِت هناك. على هاتفك افتراضيًا؛ وSphere Cloud فقط بعد موافقة.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/ar/">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta property="og:title" content="Sphere by KubeAI">
+<meta property="og:description" content="أداة التقاط عائمة لأندرويد. التقط هنا، بدّل، وأفلِت هناك. على هاتفك افتراضيًا؛ وSphere Cloud فقط بعد موافقة.">
+<meta property="og:image" content="https://kubeai.info/sphere-staging/ar/assets/img/og.png">
+<meta property="og:url" content="https://kubeai.info/sphere-staging/ar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/sphere.css">
+<link rel="stylesheet" href="../assets/css/today.css">
+<style>
+  .vh{position:absolute;left:-9999px}
+  .brand-by{font-weight:400;font-size:.85rem;color:var(--ink2)}
+  .story{max-width:680px;margin:0 auto;padding:36px 20px 4px}
+  .story:last-of-type{padding-bottom:8px}
+  .site-foot{border-top:1px solid var(--hair);margin-top:40px;padding:20px 0 32px;color:var(--ink2);font-size:.85rem}
+  .site-foot p{margin:0}
+  .site-foot a{color:var(--link)}
+  .main{padding-bottom:8px}
+
+  /* v1 expansion components */
+  .story h2{scroll-margin-top:80px}
+  .demo-frame{margin:18px 0 4px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);
+    padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .demo-frame .df-title{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:.95rem;color:var(--ink)}
+  .demo-frame .df-note{font-size:.85rem;color:var(--ink2)}
+  .df-vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
+  .demo-frame video.df-vid{width:min(272px,86%);aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:14px;background:#0c1310}
+  .demo-frame .df-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .demo-frame .df-cap{font-size:.92rem;color:var(--ink);min-height:1.3em;max-width:272px}
+  .demo-frame .df-faster{font-size:.78rem;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
+  .demo-frame .df-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem;color:var(--ink2);text-align:left;max-width:272px}
+  .demo-frame .df-steps li{margin:2px 0}
+  .ways{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin:14px 0 4px}
+  .way{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
+  .way h3{margin:0 0 6px}
+  .way p{margin:0;font-size:.95rem;color:var(--ink2)}
+  .key{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:10px;max-width:680px}
+  .key li{margin:0;padding:0}
+  .rec-demo{margin:18px 0 4px;max-width:680px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:18px 20px}
+  .rec-demo label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:8px}
+  .rec-demo input[type=range]{width:100%;accent-color:var(--gold)}
+  .rec-readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .rec-speed{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink)}
+  .rec-note{font-size:.9rem;color:var(--ink2);flex:1 1 260px}
+  .rec-pause{margin-top:12px}
+</style>
+<style>
+:root{--c-sphere:#7A5FA0;--c-rescue:#4C8A5A;--c-scroll:#3E6FA8;--c-rec:#A85560;--c-tools:#8A8590;--c-ink:#1d1c1e}
+.g-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 8px 2px 0;vertical-align:middle;background:var(--acc,#ccc)}
+.g-card{padding:20px;border-radius:18px;background:#fff;border:1px solid #ECE8EE;display:flex;flex-direction:column;gap:8px}
+.g-card h3{margin:0;font-size:17px}
+.g-card p{margin:0;font-size:13.5px;line-height:1.5;color:#3D3932}
+.g-card small{font-size:11.5px;color:#5F5B57}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin:18px 0}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:18px;margin:20px 0}
+.tw-card{padding:22px;border-radius:20px;background:#fff;border:1px solid #ECE8EE;border-top:4px solid var(--acc,#ccc);display:flex;flex-direction:column;gap:14px}
+.tw-head{display:flex;align-items:center;justify-content:space-between}
+.tw-head h3{margin:0;font-size:19px}
+.tw-ball{width:24px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--acc),white 45%),var(--acc) 55%,color-mix(in oklch,var(--acc),black 22%))}
+.tw-art{display:flex;align-items:center;justify-content:center;gap:14px;height:190px;border-radius:14px;background:color-mix(in oklch,var(--acc),white 93%)}
+.tw-phone{position:relative;width:92px;height:160px;border-radius:14px;border:3px solid #1d1c1e;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tw-l{height:4px;border-radius:2px;background:#D9D4DC}
+.tw-dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:7px 10px;font-size:13px;line-height:1.45}
+.tw-dl dt{font-weight:600;color:#5F5B57}
+.tw-dl dd{margin:0}
+.gk-foot{font-size:13.5px;color:#5F5B57}
+.gk-lead{font-size:15px;line-height:1.55;color:#3D3932;margin:14px 0 2px}
+</style>
+<script>
+(function(){
+var now=new Date(),y=now.getFullYear();
+var doy=Math.round((new Date(y,now.getMonth(),now.getDate())-new Date(y,0,1))/864e5)+1;
+var hue=(doy*137.50776)%360;var n=function(h){return (((h%360)+360)%360).toFixed(1);};
+var r=document.documentElement.style;
+r.setProperty('--c-sphere','oklch(0.6 0.16 '+n(hue)+')');
+r.setProperty('--c-rescue','oklch(0.6 0.16 '+n(hue+120)+')');
+r.setProperty('--c-scroll','oklch(0.6 0.16 '+n(hue+240)+')');
+r.setProperty('--c-rec','oklch(0.66 0.17 '+n(hue+300)+')');
+r.setProperty('--c-tools','oklch(0.72 0.07 '+n(hue+180)+')');
+window.SPHUE=hue;window.SPHN=n;
+})();
+</script>
+<style>
+.recx-cols{display:flex;flex-wrap:wrap;gap:26px;margin:20px 0 8px;align-items:flex-start}
+.recx-side{flex:1 1 240px;max-width:340px}
+.recx-mid{flex:0 0 auto}
+.recx-try{flex:1 1 250px;max-width:380px}
+.recx-eyebrow{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:10px}
+.recx-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;counter-reset:rs}
+.recx-steps li{counter-increment:rs;display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#6E6973}
+.recx-steps li::before{content:counter(rs);font-weight:600;color:#8A8590;width:16px;flex:none}
+.recx-steps li.on{background:color-mix(in oklch,var(--c-rec),white 92%);color:#1d1c1e;font-weight:600}
+.recx-steps li.on::before{color:var(--c-rec)}
+.recx-phone{position:relative;width:320px;height:620px;border-radius:40px;padding:11px;background:#1d1c1e;box-shadow:0 24px 50px rgba(29,28,30,.22);margin:0 auto}
+.recx-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F4F2F6}
+.recx-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #ECE8EE;box-sizing:border-box}
+.recx-head span:first-child{font-size:12px;font-weight:600;color:#3D3932}
+.recx-chip{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c-rec)}
+.recx-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-rec);animation:recxBlink 1.4s ease-in-out infinite}
+.recx-chip.paused::before{animation:none;opacity:.4}
+.recx-scroll{position:relative;height:490px;overflow:hidden;touch-action:none}
+.recx-msgs{display:flex;flex-direction:column;gap:8px;padding:10px 12px;will-change:transform}
+.recx-m{max-width:86%;padding:7px 10px;border-radius:12px;background:#fff;font-size:11px;line-height:1.35;color:#1d1c1e}
+.recx-m.them{background:color-mix(in oklch,var(--c-rec),white 88%)}
+.recx-m b{display:block;font-size:9.5px;color:#5F5B57}
+.recx-ball{position:absolute;right:9px;top:150px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%));box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.recx-manual{position:absolute;left:20px;right:20px;top:220px;padding:10px 12px;border-radius:12px;background:rgba(29,28,30,.86);color:#fff;font-size:12px;line-height:1.45;text-align:center}
+.recx-bar{position:absolute;left:18px;right:18px;bottom:66px;height:44px;padding:5px 7px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.16);box-sizing:border-box}
+.recx-track{position:relative;width:100%;height:34px}
+.recx-track::before{content:"";position:absolute;left:0;right:0;top:13px;height:8px;border-radius:4px;background:color-mix(in oklch,var(--c-rec),white 82%)}
+.recx-fill{position:absolute;left:0;top:13px;height:8px;border-radius:4px;background:var(--c-rec)}
+.recx-thumb{position:absolute;top:0;width:48px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--c-rec);display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box}
+.recx-thumb span{width:3px;height:12px;border-radius:1px;background:var(--c-rec)}
+.recx-thumb span:last-child{display:none}
+.recx-thumb.paused span{display:block}
+.recx-thumb.paused span:first-child{display:none}
+.recx-range{position:absolute;inset:0;width:100%;height:34px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+.recx-range:focus-visible{outline:2px solid #1d1c1e;outline-offset:4px;border-radius:17px}
+.recx-pill{position:absolute;left:12px;right:12px;bottom:12px;height:50px;padding:0 5px 0 14px;border-radius:25px;background:#1d1c1e;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.recx-pill-dot{width:10px;height:10px;border-radius:50%;background:var(--c-rec);flex:none}
+.recx-pill-t{font-size:12px;font-weight:600;color:#F3EBDD;flex:1}
+.recx-pill button{height:38px;padding:0 13px;border-radius:19px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.recx-pill button+button{border:0;background:#F3EBDD;color:#1d1c1e}
+.recx-proc{position:absolute;inset:0;background:rgba(244,242,246,.8);display:flex;align-items:center;justify-content:center}
+.recx-proc[hidden]{display:none}
+.recx-proc-card{width:230px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px}
+.recx-proc-card strong{font-size:15px}
+.recx-proc-card p{margin:0;font-size:12px;line-height:1.45;color:#3D3932}
+.recx-shimmer{position:relative;height:6px;border-radius:3px;background:color-mix(in oklch,var(--c-rec),white 85%);overflow:hidden}
+.recx-shimmer::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:3px;background:var(--c-rec);animation:recxShim 1.6s ease-in-out infinite}
+.recx-text{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.recx-text[hidden]{display:none}
+.recx-ncard{margin:10px;padding:11px 13px;border-radius:14px;background:#F4F2F6;display:flex;flex-direction:column;gap:8px}
+.recx-nhead{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:#5F5B57}
+.recx-nball{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%))}
+.recx-ncard strong{font-size:12px}
+.recx-nacts{display:flex;gap:7px}
+.recx-nacts span{padding:5px 11px;border-radius:12px;font-size:11.5px;font-weight:600;color:#3D3932;background:#fff}
+.recx-nacts span:first-child{background:color-mix(in oklch,var(--c-rec),white 88%);color:var(--c-rec)}
+.recx-lines{flex:1;overflow:hidden;padding:4px 16px;display:flex;flex-direction:column;gap:8px}
+.recx-lines span{font-size:11px;line-height:1.45}
+.recx-label{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
+.recx-num strong{font-size:64px;font-weight:600;line-height:1;color:var(--c-rec);font-variant-numeric:tabular-nums}
+.recx-num span{font-size:15px;color:#5F5B57;margin-left:10px}
+.recx-tip{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #ECE8EE;margin:12px 0}
+.recx-tip strong{display:block;font-size:11.5px;color:var(--c-rec);margin-bottom:4px}
+.recx-tip p{margin:0;font-size:13.5px;line-height:1.5}
+.recx-btns{display:flex;flex-wrap:wrap;gap:10px}
+.recx-btns button{height:42px;padding:0 16px;border-radius:21px;border:1px solid #C9C4CC;background:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.recx-btns button.wide{border:0;background:#1d1c1e;color:#fff;padding:0 20px}
+.recx-btns button[hidden]{display:none}
+@keyframes recxBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes recxShim{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){.recx-chip::before{animation:none}.recx-shimmer::after{animation:none}}
+</style>
+<style>
+.ui-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.ui-left{flex:1 1 260px;max-width:380px}
+.ui-mid{flex:0 0 auto}
+.ui-right{flex:1 1 250px;max-width:380px}
+.ui-btn{cursor:pointer}
+.ui-btn:focus-visible{outline:2px solid #1d1c1e;outline-offset:3px}
+.ui-pillbtn{height:42px;padding:0 16px;border-radius:21px;font:600 13.5px Inter,sans-serif}
+.ui-themes{display:flex;gap:8px;margin:14px 0}
+.ui-list{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:#1d1c1e}
+.ui-list b{font-weight:600}
+.ui-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ui-act{height:40px;padding:0 14px;border-radius:20px;border:1px solid #C9C4CC;background:#fff;font:600 13px Inter,sans-serif}
+.ui-phone{position:relative;width:330px;height:640px;border-radius:42px;padding:11px;background:#1d1c1e;box-shadow:0 28px 56px rgba(29,28,30,.24);margin:0 auto;box-sizing:border-box}
+.ui-screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;box-sizing:border-box}
+.ui-msgs{display:flex;flex-direction:column;gap:9px;padding:16px 14px;will-change:transform}
+.ui-m{max-width:78%;padding:8px 11px;border-radius:13px;font-size:11px;line-height:1.4}
+.ui-glow{position:absolute;left:96px;top:140px;width:250px;height:250px;border-radius:50%;pointer-events:none}
+.ui-tool,.ui-mini{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-sizing:border-box}
+.ui-pop{animation:uiPop .38s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes uiPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.ui-sphere{position:absolute;left:238px;top:246px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+.ui-sphere span{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;line-height:1;pointer-events:none}
+.ui-bar{position:absolute;left:30px;right:30px;bottom:98px;height:32px;border-radius:16px;overflow:hidden}
+.ui-barfill{position:absolute;left:0;top:0;bottom:0;width:58%}
+.ui-thumb2{position:absolute;left:142px;bottom:92px;width:52px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
+.ui-thumb2 span{width:4px;height:14px;border-radius:1px;background:#fff}
+.ui-pill{position:absolute;left:11px;right:11px;bottom:18px;height:58px;padding:0 7px 0 16px;border-radius:29px;background:#1A1A1A;display:flex;align-items:center;gap:9px;box-sizing:border-box}
+.ui-pill-dot{width:11px;height:11px;border-radius:50%;flex:none}
+.ui-pill-t{flex:1;display:flex;flex-direction:column;min-width:0}
+.ui-pill-t strong{font-size:13px;font-weight:600;color:#F3EBDD}
+.ui-pill-t small{font-size:10.5px;color:#B8AE9C}
+.ui-pill button{height:42px;padding:0 13px;border-radius:21px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.ui-pill button+button{border:0;background:#F3EBDD;color:#1A1A1A}
+.ui-toast{position:absolute;left:36px;right:36px;top:64px;padding:9px 13px;border-radius:12px;background:rgba(26,26,26,.9);color:#F3EBDD;font-size:12.5px;text-align:center;animation:uiToast 1.9s ease both}
+@keyframes uiToast{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.ui-cap{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
+.ui-legend-t{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:8px}
+.ui-parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ui-parts span{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#1d1c1e;border:1px solid rgba(29,28,30,.12);background:#fff}
+.ui-note{font-size:12px;line-height:1.5;color:#6E6973}
+@media (prefers-reduced-motion: reduce){.ui-pop{animation:none}.ui-toast{animation:none}}
+</style>
+<style>
+/* unified upgrade: projects, framing, sorting, cloud, languages */
+.proj-tree{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px;font-size:14px}
+.pt-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.pt-fold{width:16px;height:12px;border:1.6px solid currentColor;border-radius:2px 4px 2px 2px;position:relative;flex:none;opacity:.75}
+.pt-fold::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:4px;border:1.6px solid currentColor;border-bottom:0;border-radius:2px 3px 0 0}
+.pt-root{font-weight:600}
+.pt-n1{padding-left:18px}
+.pt-n2{padding-left:36px}
+.pt-n3{padding-left:54px}
+.pt-n4{padding-left:72px;color:#6E6973;font-size:13px}
+.pt-proj{font-weight:600}
+.pt-proj small,.pt-acct small{margin-left:8px;font-weight:400;color:#6E6973;font-size:11.5px}
+.pt-uncertain{color:color-mix(in oklch,var(--c-rec),black 30%)}
+.frx{margin:18px 0 4px}
+.frx-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.frx-card{flex:1 1 320px;max-width:470px;border-radius:18px;background:#151816;border:1px solid #26302B;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(10,40,28,.25)}
+.frx-chathead{display:flex;align-items:center;gap:9px}
+.frx-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#20180A;background:radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)}
+.frx-who{display:flex;flex-direction:column;line-height:1.25}
+.frx-who strong{font-size:13.5px;color:#E9E4DA}
+.frx-who small{font-size:10.5px;color:#9BA69E}
+.frx-filed{margin-left:auto;font-size:10.5px;font-weight:600;color:#D9B56E;border:1px solid rgba(217,181,110,.4);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.frx-capture{background:#1E2220;border-radius:12px;padding:10px 12px}
+.frx-capture b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA69E;margin-bottom:4px}
+.frx-capture p{margin:0;font-size:13.5px;line-height:1.55;color:#E9E4DA}
+.frx-capture small{display:block;margin-top:4px;font-size:11px;color:#9BA69E}
+.frx-msg{background:#232A26;border:1px solid rgba(201,164,92,.35);border-radius:12px;padding:10px 12px}
+.frx-msg b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#D9B56E;margin-bottom:4px}
+.frx-msg p{margin:0;font-size:14px;line-height:1.55;color:#F3EBDD}
+.frx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frx-step{width:38px;height:38px;border-radius:50%;border:1.5px solid #C9A45C;background:transparent;color:#E9C878;font-size:18px;font-weight:600;cursor:pointer}
+.frx-len{min-width:104px;text-align:center;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;color:#F3EBDD}
+.frx-accept{height:38px;padding:0 14px;border-radius:19px;border:0;background:linear-gradient(90deg,#B8924A,#E9C878);color:#1A1508;font:600 13px Inter,sans-serif;cursor:pointer}
+.frx-reread{height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#D9B56E;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.frx-reread:disabled{opacity:.55;cursor:default}
+.frx-saved{min-height:18px;margin:0;font-size:12.5px;color:#9BD8B4}
+.frx-side{flex:1 1 240px;max-width:360px;font-size:14px;line-height:1.55;color:#3D3932}
+.frx-side p{margin:8px 0 0}
+.frx-desc{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:12px 14px;margin-top:4px}
+.frx-desc strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.frx-desc p{margin:4px 0 0;font-size:13.5px;color:#5F5B57}
+.sort-card{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px}
+.sort-head{display:flex;align-items:center;gap:10px}
+.sort-head strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.sort-head>span:first-of-type{font-size:12.5px;color:#6E6973}
+.sort-switch{margin-left:auto;width:46px;height:26px;border-radius:13px;background:color-mix(in oklch,var(--c-rescue),white 30%);position:relative;flex:none}
+.sort-knob{position:absolute;left:22px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sort-card p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#3D3932}
+.cloud-grid{display:grid;grid-template-columns:1fr auto 1.25fr;gap:14px;align-items:stretch;margin:18px 0 8px}
+.cloud-col{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
+.cloud-col h3{margin:0;font-size:17px}
+.cloud-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:4px 0 10px}
+.cloud-col ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3D3932;display:flex;flex-direction:column;gap:6px}
+.cloud-col dl{margin:0;font-size:13.5px;line-height:1.5}
+.cloud-col dt{font-weight:600;margin-top:8px}
+.cloud-col dt:first-child{margin-top:0}
+.cloud-col dd{margin:2px 0 0;color:#5F5B57}
+.cloud-gate{display:flex;align-items:center;justify-content:center}
+.cloud-gate span{display:inline-block;padding:10px 7px;border-radius:999px;border:1.5px dashed var(--c-scroll);color:var(--c-scroll);font-weight:600;font-size:12px;writing-mode:vertical-rl;background:color-mix(in oklch,var(--c-scroll),white 92%)}
+.mode-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 8px}
+.mode-chips span{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:10px 12px;font-size:13.5px;line-height:1.45;color:#3D3932}
+.mode-chips b{display:block;font-family:Sora,Inter,sans-serif;font-size:13.5px}
+@media (max-width:640px){.cloud-grid{grid-template-columns:1fr}.cloud-gate{padding:2px 0}.cloud-gate span{writing-mode:horizontal-tb;padding:6px 14px}}
+</style>
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">الانتقال إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">من KubeAI</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="app/">عن Sphere</a>
+      <a href="privacy/">سياسة الخصوصية</a>
+      <a class="btn" href="#join">انضم إلى القائمة</a>
+    </nav>
+  </div>
+<div class="lang-sw" id="lang-sw"></div>
+  </header>
+<main id="main" class="main">
+  <section class="today" aria-label="Today on Sphere: date, time and the day's colour">
+    <div class="today-date">
+      <div>
+        <span class="t-weekday">اليوم</span>
+        <span class="t-datelong"></span>
+      </div>
+    </div>
+    <div class="today-clockwrap">
+      <svg class="t-dial" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="ساعة اليوم"></svg>
+    </div>
+    <div class="today-time">
+      <span class="t-time">--:--:--</span>
+      <span class="t-tz"></span>
+    </div>
+    <div class="t-park">
+      <div class="t-park-circle"></div>
+      <span>أوقف كرتك هنا</span>
+    </div>
+    <div class="today-palette">
+      <span class="t-label">ألوان اليوم</span>
+      <div class="t-chips"></div>
+    </div>
+    <div class="today-meta">
+      <span class="t-dayhue"></span>
+      <span class="t-testlabel"></span>
+    </div>
+    <div class="t-streak" aria-hidden="true"></div>
+    <noscript><p class="t-tz" style="text-align:center">فعّل JavaScript لرؤية ساعة اليوم ولونه الحيّين.</p></noscript>
+  </section>
+
+  <section class="story">
+    <h1 class="vh">Sphere by KubeAI، أداة التقاط عائمة لأندرويد</h1>
+    <h2>التقط هنا، بدّل، وأفلِت هناك.</h2>
+    <p>كرة صغيرة تطفو فوق تطبيقاتك. التقط ما على شاشتك. تحوّله Sphere إلى نص مرتّب بعنوان وتحفظه في مجلدك. ويمكنها أيضًا إيداعه في مشروع وكتابة الرسالة المرافقة له.</p>
+  </section>
+
+  <section class="story" id="interface">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>الكرة الحقيقية، هنا أمامك.</h2>
+    <div class="ui-cols">
+      <div class="ui-left">
+        <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>تعرّف على الواجهة</span>
+        <p>هذه واجهة Sphere نفسها، مستمدة من تصميم التطبيق: الكرة بحرفك الأول، وأدواتها، والنافذة الصغيرة بعد كل التقاط، وشريط السرعة وشريط Cancel/Done. جرّبها كما تفعل على هاتفك.</p>
+        <div class="ui-themes" role="group" aria-label="المظهر">
+          <button type="button" class="ui-btn ui-pillbtn" id="ui-night" aria-pressed="true">Night desk</button>
+          <button type="button" class="ui-btn ui-pillbtn" id="ui-day" aria-pressed="false">Day &middot; today&rsquo;s colour</button>
+        </div>
+        <ul class="ui-list">
+          <li><b>انقر نقرتين</b>  على الكرة: نافذة الالتقاط، ثم Framing.</li>
+          <li><b>اضغط مطولًا</b> : تفتح الأدوات حولها.</li>
+          <li><b>انقر مرة</b> : لا يحدث شيء، وهذا مقصود.</li>
+          <li>أثناء تشغيل أداة: <b>نقرة واحدة</b>  تعني Done، <b>نقرتان</b>  تعني Cancel.</li>
+        </ul>
+        <div class="ui-actions">
+          <button type="button" class="ui-btn ui-act" id="ui-double">انقر نقرتين</button>
+          <button type="button" class="ui-btn ui-act" id="ui-hold">اضغط مطولًا</button>
+          <button type="button" class="ui-btn ui-act" id="ui-reset">Reset</button>
+        </div>
+      </div>
+      <div class="ui-mid">
+        <div class="ui-phone"><div class="ui-screen" id="ui-screen">
+          <div class="ui-msgs" id="ui-msgs" aria-hidden="true"></div>
+          <div class="ui-glow" id="ui-glow" aria-hidden="true"></div>
+          <div id="ui-tools" hidden></div>
+          <div id="ui-popup" hidden></div>
+          <div id="ui-framing" hidden style="position:absolute;left:0;top:0;right:0;bottom:0"></div>
+          <button type="button" class="ui-sphere" id="ui-sphere" aria-label="Sphere: انقر نقرتين للالتقاط، واضغط مطولًا للأدوات"><span id="ui-letter">Y</span></button>
+          <div id="ui-bar" hidden><div class="ui-bar"><div class="ui-barfill" id="ui-barfill"></div></div><div class="ui-thumb2" id="ui-thumb2"><span></span><span></span></div></div>
+          <div class="ui-pill" id="ui-pill" hidden><span class="ui-pill-dot" id="ui-pill-dot"></span><span class="ui-pill-t"><strong id="ui-pill-t">REC</strong><small id="ui-pill-s">recording</small></span><button type="button" id="ui-cancel">Cancel</button><button type="button" id="ui-done">Done</button></div>
+          <div class="ui-toast" id="ui-toast" role="status" hidden></div>
+        </div></div>
+        <span class="ui-cap">Interactive preview with invented content <span class="lang-note" lang="en">(in English)</span></span>
+      </div>
+      <div class="ui-right">
+        <span class="ui-legend-t">ما تراه</span>
+        <h3 id="ui-leg-t" style="margin:0;font-size:22px">الكرة</h3>
+        <p id="ui-leg-x" style="margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#3D3932"></p>
+        <div class="ui-parts" id="ui-parts"></div>
+        <p class="ui-note">مستمدة من لوحات تصميم التطبيق. الإجراءات الأربع في النافذة تتبع التصميم الحالي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="quick-capture">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>لقطة شاشة فورية، تمامًا حيث تُفلِتها.</h2>
+    <p>انقر نقرتين على الكرة الساكنة فتأخذ اللقطة. النقرة الواحدة على الكرة الساكنة لا تفعل شيئًا عمدًا، كي لا يحدث الالتقاط بالخطأ أبدًا. يظهر الناتج في نافذة لها أفعالها الخاصة، تبقى نحو خمس ثوانٍ؛ والنقر خارجها يغلقها ويصل في الوقت نفسه إلى التطبيق تحتها.</p>
+    <p>من هناك، مرِّر الالتقاط إلى تطبيق آخر: التقط هنا، بدّل، وأفلِت هناك.</p>
+    <figure class="demo-frame" data-demo="D1">
+      <span class="df-title">عرض · التقاط سريع ونقل</span>
+      <video class="df-vid" data-demo-id="D1" src="../assets/anim/rtl/sphere-D1-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D1-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: التقاط سريع ونقل"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">18.5 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story">
+    <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>موضوع كامل، انقر واذهب.</h2>
+    <p>اضغط مطولًا على الكرة واختر Rescue: تعود نحو أعلى المحادثة، ثم تلتقط وهي تنزل أثناء انشغالك بشيء آخر. يبقى شريط Cancel/Done متاحًا طوال الوقت، ويبقى هاتفك صاحيًا أثناء العملية.</p>
+    <p>تسلّمك Sphere ما التقطته تمامًا: بلا إعادة صياغة ولا تلخيص.</p>
+  <figure class="demo-frame" data-demo="D2">
+      <span class="df-title">عرض · Rescue لمحادثة</span>
+      <video class="df-vid" data-demo-id="D2" src="../assets/anim/rtl/sphere-D2-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D2-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Rescue لمحادثة"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">20.5 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="rec">
+    <h2><span class="g-dot" style="--acc:var(--c-rec)" aria-hidden="true"></span>REC: سجّل موضوعًا طويلًا واحتفظ بالكلمات.</h2>
+    <p>اضغط مطولًا على الكرة واختر REC. تشرح Sphere ما سيحدث بتصميمها الخاص، ثم يطلب أندرويد الموافقة على تسجيل الشاشة. يسير التسجيل مع الكرة وشريط السرعة وشريط Cancel/Done على الشاشة، والـ Auto-scroll يعمل أصلًا.</p>
+    <p>REC للالتقاطات الكبيرة: مواضيع طويلة ونصوص كثيرة. يضبط شريط السرعة الإيقاع من 0 إلى 10. تنصح نصيحة الاستخدام الأولى في التطبيق بالسرعة 10 لنتائج أسرع في المواضيع الطويلة المتحركة، وتنبّه إلى أن التمرير الأبطأ يعني معالجة أطول.</p>
+    <p>عند السرعة 0، تمرّر بنفسك ويستمر التسجيل. يجمع الإبهام البيضوي الإيقاف والتشغيل: نقرة مقصودة توقف أو تستأنف التمرير والتسجيل معًا، وسحب الإبهام يغيّر السرعة. ويمكن إعادة تموضع شريط السرعة مثل الكرة، بمساحة سحب سخية.</p>
+    <p>أنهِ بنقرة واحدة (Done) أو بشريط Cancel/Done. تتبع المعالجة كمرحلة مستقلة، مع نغمة قصيرة قرب النهاية. ويصل الناتج في إشعار يعرض Text / Open / Share.</p>
+    <div class="recx" id="recx" role="group" aria-label="Interactive REC illustration with invented content">
+      <div class="recx-cols">
+        <div class="recx-side">
+          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-rec)" aria-hidden="true"></span>REC · تسجيل الشاشة</span>
+          <ol class="recx-steps" id="recx-steps"></ol>
+        </div>
+        <div class="recx-mid">
+          <div class="recx-phone">
+            <div class="recx-screen">
+              <div class="recx-head"><span>خطط المطبخ</span><span class="recx-chip" id="recx-chip">تسجيل</span></div>
+              <div class="recx-scroll" id="recx-scroll" tabindex="0" aria-label="الخيط قيد التسجيل. عند السرعة 0، مرّره بعجلة الفأرة.">
+                <div class="recx-msgs" id="recx-msgs"></div>
+              </div>
+              <div class="recx-ball" id="recx-ball" aria-hidden="true"></div>
+              <div class="recx-manual" id="recx-manual" hidden>السرعة 0: تمرّر بيدك. التسجيل مستمر.</div>
+              <div class="recx-bar" id="recx-bar">
+                <div class="recx-track">
+                  <div class="recx-fill" id="recx-fill"></div>
+                  <div class="recx-thumb" id="recx-thumb"><span></span><span></span></div>
+                </div>
+                <input type="range" class="recx-range" id="recx-speed" min="0" max="10" step="1" value="5" aria-label="سرعة REC، من 0 إلى 10">
+              </div>
+              <div class="recx-pill" id="recx-pill"><span class="recx-pill-dot" aria-hidden="true"></span><span class="recx-pill-t">REC</span>
+                <button type="button" id="recx-cancel">Cancel</button><button type="button" id="recx-done">Done</button>
+              </div>
+              <div class="recx-proc" id="recx-proc" hidden>
+                <div class="recx-proc-card"><strong>معالجة</strong><p>انتهى التسجيل. قراءة الكلمات خطوة مستقلة، على الهاتف. يُسمع صوت قصير قرب النهاية.</p><div class="recx-shimmer" aria-hidden="true"></div></div>
+              </div>
+              <div class="recx-text" id="recx-text" hidden>
+                <div class="recx-ncard">
+                  <div class="recx-nhead"><span class="recx-nball" aria-hidden="true"></span><span>Sphere · REC</span></div>
+                  <strong>تجديد المطبخ: البلاط والميزانية والمواعيد</strong>
+                  <div class="recx-nacts"><span>Text</span><span>Open</span><span>Share</span></div>
+                </div>
+                <div class="recx-lines" id="recx-lines"></div>
+              </div>
+            </div>
+          </div>
+          <span class="recx-label">رسم توضيحي بمحتوى مُختلق. السرعة ليست حقيقية.</span>
+        </div>
+        <div class="recx-try">
+          <div class="recx-num"><strong id="recx-num" aria-live="polite">5</strong><span id="recx-num-l">السرعة، من 0 إلى 10</span></div>
+          <p>اسحب الإبهام البيضوي لتغيير الإيقاع. انقره مرة للإيقاف المؤقت أو الاستئناف. أوصله إلى 0 ومرّر الموضوع بنفسك؛ ويستمر التسجيل.</p>
+          <div class="recx-tip"><strong>من نصيحة الاستخدام الأولى في التطبيق</strong><p>السرعة 10 تعطي نتائج أسرع في المواضيع الطويلة المتحركة. التمرير الأبطأ يعني معالجة أطول.</p></div>
+          <div class="recx-btns" id="recx-btns"></div>
+        </div>
+      </div>
+    </div>
+    <figure class="demo-frame" data-demo="D3">
+      <span class="df-title">عرض · REC، الرسمة الأساسية</span>
+      <video class="df-vid" data-demo-id="D3" src="../assets/anim/rtl/sphere-D3-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D3-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC، تسجيل الشاشة"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">31 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="three-ways">
+    <h2>ثلاثة طرق إلى أسفل الصفحة.</h2>
+    <p>ثلاث أدوات مختلفة تتقاسم التمرير نفسه، فهي هنا جنبًا إلى جنب.</p>
+    <div class="tw-grid">
+      <div class="tw-card" style="--acc:var(--c-scroll)">
+        <div class="tw-head"><h3>Auto-scroll</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-scroll)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-scroll);border-bottom:3px solid var(--c-scroll);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="width:84px;height:110px;border-radius:11px;border:2px dashed #A39EA8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#6E6973;text-align:center">لا شيء<br>محفوظ</div>
+        </div>
+        <dl class="tw-dl"><dt>ابدأ</dt><dd>اضغط مطولًا واختر Auto-scroll</dd><dt>تحرّك</dt><dd>تمرّر الصفحة عنك</dd><dt>تحفظ</dt><dd>لا شيء. إنها مساعدة على القراءة.</dd><dt>استعملها لـ</dt><dd>قراءة صفحة طويلة دون إبهامك</dd></dl>
+      </div>
+      <div class="tw-card" style="--acc:var(--c-sphere)">
+        <div class="tw-head"><h3>Auto capture</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-sphere)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-sphere);border-bottom:3px solid var(--c-sphere);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="width:56px;display:flex;flex-direction:column;gap:2px"><div style="height:40px;border-radius:6px 6px 1px 1px;background:var(--c-sphere);opacity:.9"></div><div style="height:40px;background:var(--c-sphere);opacity:.7"></div><div style="height:40px;background:var(--c-sphere);opacity:.55"></div><div style="height:40px;border-radius:1px 1px 6px 6px;background:var(--c-sphere);opacity:.4"></div></div>
+        </div>
+        <dl class="tw-dl"><dt>ابدأ</dt><dd>اسحب الكرة إلى هدفها الأسفل</dd><dt>تحرّك</dt><dd>تمرّر وتجمّع الشاشات أثناء العمل؛ ثم تعود الكرة إلى مكانها</dd><dt>تحفظ</dt><dd>لقطة طويلة مجمّعة واحدة</dd><dt>استعملها لـ</dt><dd>صفحة طويلة تريدها صورة</dd></dl>
+      </div>
+      <div class="tw-card" style="--acc:var(--c-rec)">
+        <div class="tw-head"><h3>REC</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-rec)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-rec);border-bottom:3px solid var(--c-rec);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:38px;border-radius:6px;border:3px solid var(--c-rec);display:flex;justify-content:space-around;align-items:center;padding:0 4px"><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span></div><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1 V13 M2 9 L7 14 L12 9" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:64px;height:50px;border-radius:6px;background:#fff;border:2px solid #1d1c1e;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:19px">Aa</div></div>
+        </div>
+        <dl class="tw-dl"><dt>ابدأ</dt><dd>اضغط مطولًا، اختر REC، وافق على موافقة أندرويد</dd><dt>تحرّك</dt><dd>Auto-scroll بسرعتك، من 0 إلى 10، أو بيدك عند 0</dd><dt>تحفظ</dt><dd>تسجيل، ثم كلماته نصًا</dd><dt>استعملها لـ</dt><dd>مواضيع طويلة كثيفة النص</dd></dl>
+      </div>
+    </div>
+    <p>Auto-scroll لا يلتقط شيئًا. Auto capture يصنع لقطة طويلة. REC يسجل ثم يعطي النص.</p>
+    <figure class="demo-frame" data-demo="D4 D5">
+      <span class="df-title">عرض · Auto capture و Auto-scroll</span>
+            <div class="df-vids"><div class="df-col"><video class="df-vid" data-demo-id="D4" src="../assets/anim/rtl/sphere-D4-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D4-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div><div class="df-col"><video class="df-vid" data-demo-id="D5" src="../assets/anim/rtl/sphere-D5-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D5-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div></div>
+      <span class="df-note">عرضان، 17 و12.5 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="projects">
+    <span class="recx-eyebrow">المشاريع</span>
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>التقاطاتك مرتّبة بحسب المشروع.</h2>
+    <p>تحفظ Sphere كل التقاط في مجلد مشروع، مع صورته ونصه. وعندما لا تتأكد Sphere أين ينتمي التقاط، تحفظه في مجلد اسمه «Uncertain project’s capture» لتراجعه.</p>
+    <p>الملفات الموجودة أصلًا على هاتفك لا تنقلها Sphere ولا تحذفها أبدًا.</p>
+    <div class="proj-tree" role="img" aria-label="Folder tree: Download, then Sphere, then the account folder Alex, with the project folders Deliveries, Kitchen plans, and Uncertain project&rsquo;s capture for review">
+      <div class="pt-row pt-root"><span class="pt-fold" aria-hidden="true"></span>Download</div>
+      <div class="pt-row pt-n1"><span class="pt-fold" aria-hidden="true"></span>Sphere</div>
+      <div class="pt-row pt-n2 pt-acct"><span class="pt-fold" aria-hidden="true"></span>Alex <small>مجلد حسابك</small></div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>التسليمات <small>ملفان</small></div>
+      <div class="pt-row pt-n4 pt-file">إشعار تسليم المورّد – التاريخ وإعادة التسليم.png</div>
+      <div class="pt-row pt-n4 pt-file">إشعار تسليم المورّد – التاريخ وإعادة التسليم.txt</div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>خطط المطبخ <small>3 ملفات</small></div>
+      <div class="pt-row pt-n4 pt-file">خطط المطبخ – ترتيب الأعمال والمواعيد.txt</div>
+      <div class="pt-row pt-n4 pt-file">عينات البلاط – أخضر مطفي.png</div>
+      <div class="pt-row pt-n4 pt-file">عينات البلاط – أخضر مطفي.txt</div>
+      <div class="pt-row pt-n3 pt-proj pt-uncertain"><span class="pt-fold" aria-hidden="true"></span>Uncertain project&rsquo;s capture <small>لكي تراجعها</small></div>
+      <div class="pt-row pt-n4 pt-file">مواعيد القطار – من ليون إلى أنسي.png</div>
+      <div class="pt-row pt-n4 pt-file">مواعيد القطار – من ليون إلى أنسي.txt</div>
+    </div>
+    <span class="recx-label">مجلدات وعناوين أمثلة مُختلقة. العناوين تأتي مما التُقط، لا من التاريخ.</span>
+  </section>
+
+  <section class="story" id="framing">
+    <span class="recx-eyebrow">Framing</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>الرسالة التي ترافق التقاطك.</h2>
+    <p>يكتب Framing رسالة قصيرة لروبوت المحادثة التالي. يعتمد على التقاطك ومشروعك. تقرأها، تعدّلها إن أردت، ثم تنقر Accept &amp; Copy أو Share.</p>
+    <p>اختر طولها: Brief أو Standard أو Detailed أو Comprehensive.</p>
+    <p>التقاطك لا يتغير أبدًا. يكتب Framing رسالة منفصلة، ويمكنك دائمًا النسخ بدونه.</p>
+    <p>عندما تقبل رسالة، تحفظها Sphere في المشروع وتحدّث ملخص المشروع. فتبدأ رسالتك التالية بسياق أكثر.</p>
+    <p>يستخدم Framing Sphere Cloud. ويطلب قبل أن يرسل أي شيء أول مرة.</p>
+    <div class="frx" role="group" aria-label="Interactive Framing illustration with invented content">
+      <div class="frx-cols">
+        <div class="frx-card">
+          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Dev agent</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Deliveries</span></div>
+          <div class="frx-capture"><b>The capture</b><p lang="ja">&#37197;&#36865;&#20104;&#23450;&#26085;&#65306;12&#26376;18&#26085;&#12290;&#19981;&#22312;&#12398;&#22580;&#21512;&#12399;&#20877;&#37197;&#36948;&#12434;&#12372;&#20381;&#38972;&#12367;&#12384;&#12373;&#12356;&#12290;</p><small>The supplier&rsquo;s delivery note, in Japanese.</small></div>
+          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Check the supplier&rsquo;s delivery note and confirm the delivery date and what to do if nobody is in.</p></div>
+          <div class="frx-row">
+            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter message">&minus;</button>
+            <span class="frx-len" id="frx-len">Standard</span>
+            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer message">+</button>
+            <button type="button" class="frx-accept" id="frx-accept">Accept &amp; Copy</button>
+            <button type="button" class="frx-reread" id="frx-reread">&#8635; Read again</button>
+          </div>
+          <p class="frx-saved" id="frx-saved" role="status"></p>
+        </div>
+        <div class="frx-side">
+          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>جرّبها</span>
+          <div class="frx-desc"><strong id="frx-dlen">Standard</strong><p id="frx-ddesc">من جملة إلى ثلاث. تُفتح البطاقة دائمًا هنا.</p></div>
+          <p>− Shorter و + Longer تتنقّل بين الأطوال الأربعة.</p>
+          <p>يعيد ↻ Read again قراءة الالتقاط مرة أخرى عبر Sphere Cloud. ويرسل نص الالتقاط وأسماء مشاريعك.</p>
+          <span class="recx-label">Interactive illustration. Invented chat and messages.</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="demo-frame" data-demo="F1">
+      <span class="df-title">عرض · Framing</span>
+      <video class="df-vid" data-demo-id="F1" src="../assets/anim/rtl/sphere-F1-framing-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-F1-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing، من نقرتين إلى Accept and Copy"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">15 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="sorting">
+    <span class="recx-eyebrow">Sorting</span>
+    <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>يمكن لـ Sphere أن ترتّب التقاطاتك عنك.</h2>
+    <p>يضع Sorting كل التقاط في مشروعه الصحيح. ويذهب الوضع المستقل أبعد: يودّع ويصوغ كل التقاط بنفسه. تبقى أنت المتحكم، ويمكنك إيقافه في أي وقت.</p>
+    <div class="sort-card">
+      <div class="sort-head"><strong>الوضع المستقل</strong><span>يودّع ويصوغ كل التقاط</span><span class="sort-switch" aria-hidden="true"><span class="sort-knob"></span></span></div>
+      <p>بعد تشغيل Sorting، يمكنه العمل في الخلفية. ويرسل نص التقاط إلى Sphere Cloud.</p>
+    </div>
+    <span class="recx-label">المفتاح مرسوم كرسم توضيحي. التحكم الحقيقي في البناء سيحلّ مكانه.</span>
+  </section>
+
+  <section class="story" id="cloud">
+    <span class="recx-eyebrow">الخصوصية</span>
+    <h2><span class="g-dot" style="--acc:var(--c-scroll)" aria-hidden="true"></span>على هاتفك افتراضيًا. وSphere Cloud فقط بعد موافقة.</h2>
+    <p>تحفظ Sphere التقاطاتك على هاتفك. ثلاث ميزات يمكنها استخدام Sphere Cloud: Framing وSorting وCloud reading. كل واحدة تطلب قبل أن ترسل أي شيء أول مرة. لا شيء يترك هاتفك قبل موافقتك. ويمكنك إيقاف كل واحدة في Settings.</p>
+    <div class="cloud-grid">
+      <div class="cloud-col">
+        <h3>على هاتفك</h3>
+        <span class="cloud-sub">دائمًا، افتراضيًا</span>
+        <ul>
+          <li>لقطات الشاشة، اللقطات الطويلة والتسجيلات</li>
+          <li>قراءة النص</li>
+          <li>ملفاتك، في Download/Sphere، مجلد لكل مشروع</li>
+          <li>ما تتعلمه Sphere من Framing لديك</li>
+        </ul>
+      </div>
+      <div class="cloud-gate" aria-hidden="true"><span>تطلب أولًا</span></div>
+      <div class="cloud-col cloud-cloud">
+        <h3>Sphere Cloud</h3>
+        <span class="cloud-sub">اختياري، ميزة واحدة في كل مرة</span>
+        <dl>
+          <dt>Framing</dt><dd>يرسل نص الالتقاط وأسماء مشاريعك. ويكتب الرسالة التي ترافق التقاطًا.</dd>
+          <dt>Sorting</dt><dd>يرسل نص الالتقاط. وبعد تشغيله يمكنه العمل في الخلفية.</dd>
+          <dt>Cloud reading</dt><dd>يرسل صورة الالتقاط. للكتابة اليدوية، وللغات لا يستطيع هاتفك قراءتها.</dd>
+        </dl>
+      </div>
+    </div>
+    <p>يعمل Sphere Cloud على Google Cloud. تعالج نماذج Gemini من Google النصوص والصور عبر Vertex AI. وبموجب شروط Google Cloud، لا تُستخدم بياناتك لتدريب نماذج الذكاء الاصطناعي. لا يحتفظ Sphere Cloud بنص التقاطك ولا بصورته. وقد تُعالج بياناتك خارج بلدك.</p>
+    <p>تسجيل الدخول يستخدم Firebase Authentication، وهي خدمة من Google. <a href="privacy/">اقرأ سياسة الخصوصية</a>.</p>
+  </section>
+
+  <section class="story" id="languages">
+    <span class="recx-eyebrow">اللغات</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>التقط بعدة لغات.</h2>
+    <p>تقرأ Sphere عدة لغات على هاتفك. ومع تشغيل Cloud reading تقرأ أكثر بكثير، ويحفظ النص المحفوظ اللغة كاملة. وبدونه يحفظ النص فقط اللغات التي يستطيع هاتفك قراءتها.</p>
+    <p>يقرأ Cloud reading الخط اليدوي أيضًا. ويرسل صورة الالتقاط إلى Sphere Cloud، ويطلب أولًا.</p>
+    <p>يكتب Framing بلغة الالتقاط، أو بلغة تختارها. وللغات مكانها الخاص في Settings.</p>
+  </section>
+
+  <section class="story" id="controls">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>كل نقرة مقصودة.</h2>
+    <p class="gk-lead">الرموز نفسها تعلّم كل قسم وتجلس في ركن كل عرض، ليتعلم الزائر التطبيق دون صوت.</p>
+    <div class="g-grid">
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="22" cy="20" r="10" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/><circle cx="42" cy="20" r="10" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/><circle cx="22" cy="20" r="5.5" fill="currentColor"/><circle cx="42" cy="20" r="5.5" fill="currentColor"/></svg><h3>انقر نقرتين على الكرة الساكنة</h3><p>تأخذ لقطة شاشة. النقرة الواحدة على الكرة الساكنة لا تفعل شيئًا، عمدًا.</p><small>نبضة اهتزاز خفيفة عند تسجيل النقرة الأولى</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="32" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/><circle cx="32" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4"/><circle cx="32" cy="20" r="6" fill="currentColor"/></svg><h3>الضغط المطوّل</h3><p>يفتح الأدوات: Rescue وREC وAuto-scroll، مع Settings وClose.</p><small>تنبثق الأدوات حول الكرة</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="12" cy="20" r="6" fill="currentColor"/><path d="M21 20 H40" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M38 16 L43 20 L38 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="53" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg><h3>اسحبها إلى الهدف الأسفل</h3><p>يبدأ Auto capture، لقطة طويلة مجمّعة بلا يدين. وتعود الكرة إلى مكانها الذي أوقفْتَها فيه.</p><small>لا REC ولا Auto-scroll</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><path d="M8 34 H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="32" cy="17" r="10" fill="none" stroke="#2F7A55" stroke-opacity="0.4" stroke-width="1.4"/><circle cx="32" cy="17" r="5.5" fill="#2F7A55"/></svg><h3>نقرة واحدة، أثناء التشغيل</h3><p>Done. تنهي Rescue أو Auto capture أو REC.</p><small>استجابة Done الخاصة بها</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><path d="M8 34 H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="22" cy="17" r="10" fill="none" stroke="#8A3B2E" stroke-opacity="0.4" stroke-width="1.4"/><circle cx="42" cy="17" r="10" fill="none" stroke="#8A3B2E" stroke-opacity="0.4" stroke-width="1.4"/><circle cx="22" cy="17" r="5.5" fill="#8A3B2E"/><circle cx="42" cy="17" r="5.5" fill="#8A3B2E"/></svg><h3>نقرتان، أثناء التشغيل</h3><p>Cancel. توقف ويتخلص.</p><small>استجابة Cancel الخاصة بها، كي لا تكلفك النقرة المسيئة عملًا أبدًا</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><rect x="4" y="17" width="56" height="6" rx="3" fill="currentColor" fill-opacity="0.25"/><rect x="4" y="17" width="34" height="6" rx="3" fill="currentColor"/><rect x="27" y="11" width="22" height="18" rx="9" fill="#FFFFFF" stroke="currentColor" stroke-width="1.6"/><rect x="34.5" y="16" width="2.4" height="8" rx="1" fill="currentColor"/><rect x="39.2" y="16" width="2.4" height="8" rx="1" fill="currentColor"/></svg><h3>اسحب الإبهام · انقره</h3><p>السحب يضبط سرعة REC من 0 إلى 10. والنقرة المقصودة توقف أو تستأنف التمرير والتسجيل معًا.</p><small>يمكن نقل الشريط، مثل الكرة</small></div>
+    </div>
+    <ul class="key">
+      <li><b>ساكنة:</b> نقرتان تلتقطان؛ والنقرة الواحدة لا تفعل شيئًا.</li>
+      <li><b>ضغط مطوّل:</b> الأدوات: Rescue وREC وAuto-scroll وTools.</li>
+      <li><b>أثناء Rescue أو Auto capture أو REC:</b> نقرة تنهي (Done)، ونقرتان تلغيان.</li>
+      <li><b>شريط Cancel/Done</b> يفعل الاثنين بشكل مرئي، وهو الطريق المتاح (TalkBack).</li>
+      <li><b>النقرات مقصودة الإحكام:</b> نبضة اهتزاز خفيفة عند تسجيل النقرة الأولى، واستجابتا Done وCancel متمايزتان، كي لا تخسر عملًا بسبب نقرة مُساءة القراءة أبدًا.</li>
+      <li><b>الأصوات:</b> صوت للـ Auto-scroll ونغمة لنهاية المعالجة، كلٌّ منهما قابل للإيقاف في Settings.</li>
+    </ul>
+  </section>
+
+  <section class="story" id="results">
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>التقاطاتك، ومجلدك أنت.</h2>
+    <p>تصل النتائج إشعارات بأفعال: التقاطات REC تعرض Text / Open / Share؛ وغيرها تعرض Image / Open / Share. ويظل مركز الإشعارات دائمًا الطريق البديل للعودة إلى التقاط.</p>
+    <p>تُحفظ التقاطات ملفات عادية في Download/Sphere، مجلد فرعي لكل حساب، بعناوين مستمدة مما فيها لا من أختام التاريخ. والملفات الموجودة أصلًا على هاتفك لا ينقلها التطبيق ولا يحذفها.</p>
+    <p>لكل مشروع مجلده الخاص. العناوين تأتي مما التقطت، لا من التاريخ.</p>
+    <p>صوتان يخبرانك بما تفعله Sphere: واحد أثناء التمرير، وواحد عند الانتهاء. ويمكنك إيقاف كل منهما في Settings.</p>
+    <p>تمرير التقاط إلى تطبيق آخر يبقى دائمًا فعلًا مقصودًا منك.</p>
+    <p>الـ Direct text، الذي يقرأ الشاشة عبر واجهة إمكانية الوصول في أندرويد بدل البكسلات، اختياري وتجريبي ومغلق افتراضيًا وموافقته منفصلة.</p>
+    <figure class="demo-frame" data-demo="D6">
+      <span class="df-title">عرض · النتائج والنقل</span>
+      <video class="df-vid" data-demo-id="D6" src="../assets/anim/rtl/sphere-D6-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D6-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: النتائج والنقل"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">17 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="account">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>مسجّل الدخول، وهو لك.</h2>
+    <p>تسجيل الدخول مطلوب قبل الالتقاط: بريد وكلمة مرور، أو Google. ويمر عبر Firebase Authentication، وهي خدمة من Google. بعد أول تسجيل، تطلب بطاقة صغيرة ما نناديك به، مرة واحدة، مع اسمك في Google مملوءًا سلفًا إن وُجد وقابلًا للتعديل لاحقًا في Settings.</p>
+    <p>يوفر ذلك الاسم حرف الكرة الأول، مرسومًا بحرف مسنن (serif)، نحاسيًا على Night desk. وتُحفظ التقاطاتك في المجلد الفرعي لحسابك في Download/Sphere.</p>
+    <p>يحفظ حسابك في Sphere تسجيل دخولك وأسماء مشاريعك والرسائل والملخصات التي تحفظها. وتظل التقاطاتك على هاتفك.</p>
+    <p>تسجيل الخروج أو حذف حسابك يوقف الكرة والالتقاطات الجديدة؛ وتبقى ملفات الالتقاط الموجودة أصلًا على هاتفك. الحذف في Settings، ويُستوفى أيضًا عبر البريد.</p>
+    <figure class="demo-frame" data-demo="D7">
+      <span class="df-title">عرض · الحساب والتخصيص</span>
+      <video class="df-vid" data-demo-id="D7" src="../assets/anim/rtl/sphere-D7-textfree-rtl.mp4" poster="../assets/anim/rtl/poster-D7-rtl.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: الحساب والتخصيص"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">16.5 ثانية.</span>
+    </figure>
+  </section>
+
+  <section class="story">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>لون جديد كل يوم</h2>
+    <p>يُولَّد موضوع النهار، ولا يُختار من قائمة. لون الكرة يأتي من يوم السنة: درجة لونه هي رقم اليوم مضروبًا في الزاوية الذهبية (137.50776 درجة)، مرسومًا بنظام OKLCH، فتكون لكل يوم من أيام السنة الـ365 لونه الخاص. لا يتشابه يومان، ويتشابه التاريخ نفسه كل عام.</p>
+    <p>Night desk طقم مواد ثابت: زجاج مُطوَّق زمردي ونحاس مصقول، مثل مصباح مصرفي على مكتب معتم. ولا يتغير حسب اليوم. ويُظهر المقياس أعلاه ألوان اليوم عند إزاحات الغلاف الحقيقية: Rescue على بعد 120 درجة، وAuto-scroll على 240، وزر التسجيل على 300، وTools على المتممة 180، مخففة.</p>
+  </section>
+
+  <section class="story">
+    <span class="recx-eyebrow">ليس في Sphere بعد</span>
+    <h2>ما يأتي لاحقًا</h2>
+    <p>ستتبع كلمات Sphere نفسها لغة هاتفك، لغة واحدة في كل مرة.</p>
+  </section>
+
+  <section class="story" id="join">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>انضم إلى القائمة</h2>
+    <p>بريد واحد عند الإطلاق، ثم تُحذف القائمة. <a href="waitlist-notice/">كيف تُعالَج العنوان</a>.</p>
+    <form class="wl" id="wl-join" data-source="home">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+      <input type="text" name="website_field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" >
+      <button class="btn" type="submit">انضم إلى القائمة</button>
+      <p class="state" aria-live="polite"></p>
+    </form>
+    <p class="meta">قريبًا على Google Play. أندرويد 11 أو أحدث.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>قريبًا على Google Play. أندرويد 11 أو أحدث. بلا إعلانات ولا تحليلات ولا تتبع.</p>
+    <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="app/">عن Sphere</a> &middot; <a href="privacy/">سياسة الخصوصية</a> &middot; <a href="deletion/">احذف حسابك</a> &middot; <a href="waitlist-notice/">إشعار خصوصية قائمة الانتظار</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var r=document.getElementById('rec-speed'); if(!r) return;
+  var lab=document.getElementById('rec-speed-label'), note=document.getElementById('rec-speed-note');
+  function upd(){
+    var v=parseInt(r.value,10);
+    lab.textContent='Speed '+v;
+    note.textContent = v===0 ? 'Speed 0: you scroll yourself; recording keeps running.'
+      : v===10 ? 'Speed 10: the app\u2019s own tip for long scroll threads. Slower scrolling means longer processing.'
+      : 'Drag the thumb to set the pace while recording continues.';
+  }
+  r.addEventListener('input',upd); upd();
+  var p=document.getElementById('rec-pause'), paused=false;
+  p.addEventListener('click',function(){ paused=!paused; p.textContent=paused?'Resume':'Pause';
+    note.textContent=paused?'One deliberate tap pauses or resumes scrolling and recording together.':note.textContent; });
+})();
+</script>
+<script src="../assets/js/sphere.js" defer></script>
+<script src="../assets/js/today.js" defer></script>
+<script>
+(function(){
+// ---------- shared ----------
+var now=new Date(),yr=now.getFullYear();
+var doy=Math.round((new Date(yr,now.getMonth(),now.getDate())-new Date(yr,0,1))/864e5)+1;
+var hue=(doy*137.50776)%360;
+var nh=function(h){return (((h%360)+360)%360).toFixed(1);};
+var ok=function(l,c,h){return 'oklch('+l+' '+c+' '+nh(h)+')';};
+var ball=function(h){return 'radial-gradient(circle at 35% 30%,'+ok(0.93,0.07,h)+' 0%,'+ok(0.72,0.16,h)+' 45%,'+ok(0.52,0.13,h)+' 100%)';};
+
+// ---------- REC (board C) ----------
+var REC_BASE=[['Mira','Measured the wall again: 3.4 m from the window to the corner, so the long run of cabinets fits if we lose the narrow shelf.'],['Tom','Fine by me. Can the tiles go up to the ceiling behind the hob, or only to the extractor? The quote assumed the extractor.'],['Mira','Up to the ceiling looks calmer. It adds about two boxes. I asked the shop to hold the matte green ones until Friday.'],['Tom','Then the electrician should come before the tiler, not after. Sockets move 20 cm left, plus one by the window.'],['Mira','Agreed. Order is: electrics, plaster, tiles, worktop. The worktop needs templating once the cabinets are fixed.'],['Tom','Templating is a separate visit, about a week before fitting. I will ask whether they can do a Saturday.'],['Mira','Budget check: cabinets and worktop are within the plan, tiles slightly over, lighting not priced yet.'],['Tom','Let us keep the pendant we already have and add strip lights under the wall units. Cheaper and easier to clean.'],['Mira','Good. Sink stays where it is so the plumbing does not move. That saves a day and a lot of dust.'],['Tom','Dates: electrics on the 3rd, plaster dries over the weekend, tiles from the 8th. Worktop the week after.'],['Mira','I will write all of this on the fridge too. And we need somewhere to cook for two weeks: the camping stove?'],['Tom','Camping stove on the balcony, kettle in the living room. We have survived worse. Sending the tile order now.']];
+var rS={phase:'rec',speed:5,paused:false,offset:0};
+var $=function(id){return document.getElementById(id);};
+var msgsEl=$('recx-msgs');
+if(msgsEl){
+  var loopH=REC_BASE.length*84;
+  msgsEl.innerHTML=REC_BASE.concat(REC_BASE).map(function(m,i){return '<div style="display:flex;justify-content:'+(m[0]==='Tom'?'flex-end':'flex-start')+'"><div class="recx-m'+(m[0]==='Tom'?' them':'')+'"><b>'+m[0]+'</b>'+m[1]+'</div></div>';}).join('');
+  $('recx-lines').innerHTML=REC_BASE.slice(0,9).map(function(m){return '<span><b>'+m[0]+':</b> '+m[1]+'</span>';}).join('');
+  var STEPS=['Long-press the sphere, choose REC','Sphere explains, then Android asks for consent','Recording starts; auto-scroll is already running','Set the pace on the speed bar, 0 to 10','Finish with one tap, or Done on the bar','Processing, as its own step','The words, kept as text'];
+  function recRender(){
+    var active=rS.phase==='rec'?[3,4]:rS.phase==='proc'?[6]:[7];
+    var done=rS.phase==='rec'?2:rS.phase==='proc'?5:6;
+    $('recx-steps').innerHTML=STEPS.map(function(t,i){var n=i+1;return '<li class="'+(active.indexOf(n)>=0?'on':'')+'">'+t+'</li>';}).join('');
+    $('recx-bar').hidden=$('recx-pill').hidden=$('recx-ball').hidden=(rS.phase!=='rec');
+    $('recx-proc').hidden=(rS.phase!=='proc');
+    $('recx-text').hidden=(rS.phase!=='text');
+    var manual=rS.phase==='rec'&&rS.speed===0;
+    $('recx-manual').hidden=!manual;
+    $('recx-chip').textContent=rS.paused?'Paused':'Recording';
+    $('recx-chip').classList.toggle('paused',rS.paused);
+    $('recx-num').textContent=rS.speed;
+    $('recx-num-l').textContent='speed, 0 to 10'+(rS.paused?' \u00b7 paused':'');
+    var b=$('recx-btns');
+    if(rS.phase==='rec'){b.innerHTML='';var p=document.createElement('button');p.type='button';p.textContent=rS.paused?'Resume':'Pause';p.onclick=function(){rS.paused=!rS.paused;recApply();recRender();};b.appendChild(p);
+      if(manual){[['\u2191',-84],['\u2193',84]].forEach(function(d){var sb=document.createElement('button');sb.type='button';sb.textContent=d[0];sb.setAttribute('aria-label',d[0]==='\u2191'?'Scroll the thread up':'Scroll the thread down');sb.onclick=function(){rS.offset+=d[1];recApply();};b.appendChild(sb);});}}
+    else if(rS.phase==='proc'){b.innerHTML='<button type="button" class="wide" id="recx-next">See the result</button>';$('recx-next').onclick=function(){rS.phase='text';recRender();};}
+    else{b.innerHTML='<button type="button" class="wide" id="recx-again">Start again</button>';$('recx-again').onclick=function(){rS.phase='rec';rS.speed=5;rS.paused=false;rS.offset=0;$('recx-speed').value=5;recRender();recApply();};}
+    recApply();
+  }
+  function recApply(){
+    var sh=((rS.offset%loopH)+loopH)%loopH;
+    $('recx-msgs').style.transform='translateY(-'+sh.toFixed(1)+'px)';
+    var pct=rS.speed/10;
+    $('recx-fill').style.width='calc((100% - 48px) * '+pct+' + 24px)';
+    $('recx-thumb').style.left='calc((100% - 48px) * '+pct+')';
+    $('recx-thumb').classList.toggle('paused',rS.paused);
+  }
+  setInterval(function(){if(rS.phase==='rec'&&!rS.paused&&rS.speed>0){rS.offset+=rS.speed*0.9;recApply();}},40);
+  $('recx-speed').addEventListener('input',function(){rS.speed=Number(this.value);recRender();});
+  var rDown=null;
+  $('recx-speed').addEventListener('pointerdown',function(e){rDown={x:e.clientX,v:rS.speed};});
+  $('recx-speed').addEventListener('pointerup',function(e){
+    var d=rDown;rDown=null;
+    if(!d||Math.abs(e.clientX-d.x)>5||rS.speed!==d.v)return;
+    var r=this.getBoundingClientRect();
+    var cx=r.left+(r.width-48)*(rS.speed/10)+24;
+    if(Math.abs(e.clientX-cx)<=26){rS.paused=!rS.paused;recRender();}
+  });
+  $('recx-scroll').addEventListener('wheel',function(e){if(rS.phase==='rec'&&rS.speed===0){rS.offset+=e.deltaY*0.6;recApply();e.preventDefault();}},{passive:false});
+  $('recx-done').onclick=function(){rS.phase='proc';recRender();};
+  $('recx-cancel').onclick=function(){rS.phase='rec';rS.paused=false;rS.offset=0;recRender();recApply();};
+  recRender();
+}
+
+// ---------- Meet the interface (board F) ----------
+var I_BASE=['Can you send the tile sizes again?','Sure: 10 by 30, matte, laid in a straight stack.','And the grout colour?','Warm grey, the sample on the left.','Electrician is booked for the 3rd.','Then plaster, then tiles from the 8th.','Worktop templating once the cabinets are in.','I will ask about a Saturday visit.','Keep the old pendant light?','Yes, plus strips under the wall units.','Sink stays where it is.','Good, no new plumbing.','Camping stove on the balcony for two weeks?','We have survived worse.'];
+var ui=$('ui-sphere');
+if(ui){
+  var iS={theme:'night',mode:'idle',toast:'',offset:0,held:false,count:0};
+  var loopI=I_BASE.length*48;
+  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away.',['Image','Text','Open','Share']],
+framing:['The framing card','Framing drafts a short message from the capture. Pick a length, read it, then Accept & Copy saves it in the project. Framing uses Sphere Cloud, and asks before it first sends anything.',['Brief','Standard','Detailed','Accept & Copy']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
+  var gold='radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)';
+  var emer='radial-gradient(circle at 35% 30%,#4FC994 0%,#17865A 45%,#0A4D33 100%)';
+  var nightBall='radial-gradient(circle at 34% 28%,#A8F2CF 0%,#1C9A68 38%,#05291B 100%)';
+  $('ui-msgs').innerHTML=I_BASE.concat(I_BASE).map(function(t,i){return '<div style="display:flex;justify-content:'+(i%2?'flex-end':'flex-start')+'"><div class="ui-m" id="um'+i+'">'+t+'</div></div>';}).join('');
+  function say(t){clearTimeout(say.t);$('ui-toast').textContent=t;$('ui-toast').hidden=false;clearTimeout(say.x);say.x=setTimeout(function(){$('ui-toast').hidden=true;},1900);}
+  function setMode(m){clearTimeout(setMode.p);iS.mode=m;if(m==='framing'&&iS.flen==null)iS.flen=1;uiRender();if(m==='popup')setMode.p=setTimeout(function(){if(iS.mode==='popup')setMode('framing');},2600);else if(m==='framing')setMode.p=setTimeout(function(){if(iS.mode==='framing')setMode('idle');},2600);}
+  function taps(n){var m=iS.mode;var running=m==='rec'||m==='rescue'||m==='scroll';
+    if(running){if(n===1){setMode('idle');say('Done. Saved to Download/Sphere.');}else{setMode('idle');say('Cancelled. Nothing kept.');}return;}
+    if(m==='framing'){setMode('idle');return;}
+    if(m==='tools'){setMode('idle');return;}
+    if(n>=2){setMode('popup');return;}
+    say('A single tap does nothing, on purpose.');}
+  function uiRender(){
+    var night=iS.theme==='night',m=iS.mode,running=m==='rec'||m==='rescue'||m==='scroll';
+    var scr=$('ui-screen');scr.style.background=night?'#151816':'#F4F2F6';
+    for(var i=0;i<I_BASE.length*2;i++){var el=$('um'+i);if(el){el.style.background=night?(i%2?'#2A2F2C':'#1E2220'):(i%2?'#E7E3EA':'#FFFFFF');el.style.color=night?'#E9E4DA':'#1d1c1e';}}
+    $('ui-glow').style.background=night?'radial-gradient(circle,rgba(232,184,106,.26) 0%,rgba(232,184,106,0) 65%)':'radial-gradient(circle,'+ok(0.8,0.12,hue)+' 0%,rgba(255,255,255,0) 65%)';
+    var sb=$('ui-sphere');sb.style.background=night?nightBall:ball(hue);sb.style.border=night?'3px solid #C9A45C':'1.5px solid '+ok(0.62,0.12,hue);sb.style.boxShadow=night?'0 0 24px 6px rgba(232,184,106,.28), inset -6px -8px 14px rgba(0,0,0,.4)':'0 0 22px 6px '+ok(0.8,0.12,hue)+' / .45, inset -6px -8px 14px rgba(0,0,0,.15)';
+    sb.setAttribute('aria-label',running?'Sphere: tap once for Done, twice for Cancel':'Sphere: double-tap to capture, press and hold for tools');
+    $('ui-letter').style.color=night?'#D9B56E':ok(0.4,0.12,hue);
+    var rim=night?'#C9A45C':'rgba(29,28,30,.12)';
+    var tools=$('ui-tools');
+    if(m==='tools'){
+      var mk=function(l,t,bg,ic,fn){return '<button type="button" class="ui-tool ui-pop ui-btn" data-fn="'+fn+'" aria-label="'+l+'" style="left:'+t[0]+'px;top:'+t[1]+'px;width:'+t[2]+'px;height:'+t[3]+'px;border:2px solid '+rim+';background:'+bg+'">'+ic+'</button>';};
+      var icSet='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 5 H14 M2 11 H14" stroke="#2A2418" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="5" r="2.2" fill="currentColor" stroke="#2A2418" stroke-width="1.6"/><circle cx="6" cy="11" r="2.2" fill="currentColor" stroke="#2A2418" stroke-width="1.6"/></svg>';
+      var icRes='<svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 2.5 H13 M8 14 V5.5 M4.5 9 L8 5.5 L11.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var icRec='<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFFFFF" stroke="#2A2418" stroke-width="1.2"/><circle cx="10" cy="10" r="4.6" fill="#E0353B"/></svg>';
+      var icScr='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 3.5 L8 7.5 L12 3.5 M4 8.5 L8 12.5 L12 8.5" fill="none" stroke="#2A2418" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var icX='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 3 L11 11 M11 3 L3 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      tools.innerHTML=mk('Settings',[176,196,40,32],night?gold:'#FFFFFF',night?'#B8924A':'#FFFFFF','noop')
+        +mk('Rescue chat',[150,246,62,50],night?emer:ball(hue+120),night?'#FFFFFF':'#1d1c1e','rescue')
+        +mk('REC, screen recording',[168,314,50,40],night?gold:ball(hue+300),'#FFFFFF','rec')
+        +mk('Auto-scroll',[206,374,50,40],night?gold:ball(hue+240),'#FFFFFF','scroll')
+        +mk('Close',[254,318,40,32],night?'#1E1E1C':'#FFFFFF',night?'#F3EBDD':'#1d1c1e','close');
+      tools.hidden=false;
+    }else{tools.hidden=true;tools.innerHTML='';}
+    var pop=$('ui-popup');
+    if(m==='popup'){
+      var miBg=night?gold:ball(hue+180,0,0);miBg=night?gold:ok(0.88,0.07,hue+180);
+      var mk2=function(t,ic){return '<button type="button" class="ui-mini ui-pop ui-btn" tabindex="-1" aria-label="'+t+'" style="left:'+t[1]+'px;top:'+t[2]+'px;width:40px;height:32px;border:2px solid '+(night?'#C9A45C':'rgba(29,28,30,.1)')+';background:'+miBg+'">'+ic+'</button>';};
+      var i1='<svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="#2A2418" stroke-width="1.5"/><path d="M3 12 L6.5 8 L9 10.5 L11 8.5 L13 11" fill="none" stroke="#2A2418" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      var i2='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4.5 H13 M3 8 H13 M3 11.5 H10" stroke="#2A2418" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      var i3='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M7 3 H3.5 A1 1 0 0 0 2.5 4 V12.5 A1 1 0 0 0 3.5 13.5 H12 A1 1 0 0 0 13 12.5 V9 M9 2.5 H13.5 V7 M13.5 2.5 L7.5 8.5" fill="none" stroke="#2A2418" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var i4='<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4" cy="8" r="2" fill="#2A2418"/><circle cx="12" cy="3.5" r="2" fill="#2A2418"/><circle cx="12" cy="12.5" r="2" fill="#2A2418"/><path d="M5.8 7 L10.2 4.5 M5.8 9 L10.2 11.5" stroke="#2A2418" stroke-width="1.4"/></svg>';
+      pop.innerHTML=mk2('Image',[214,200],0,i1)+mk2('Text',[186,246],0,i2)+mk2('Open',[180,296],0,i3)+mk2('Share',[204,346],0,i4);
+      pop.hidden=false;
+    }else{pop.hidden=true;pop.innerHTML='';}
+    var fc=$('ui-framing');
+    if(m==='framing'){
+      var LEN=['Brief','Standard','Detailed','Comprehensive'];
+      var MSG='Confirm the kitchen plan. Electrician on the 3rd, then plaster, then tiles from the 9th. Tiles are 10 by 30, matte, in a straight stack, with warm grey grout.';
+      var dots='';for(var d=0;d<4;d++){dots+='<span style="width:'+(d===iS.flen?7:5)+'px;height:'+(d===iS.flen?7:5)+'px;border-radius:50%;background:'+(d===iS.flen?(night?'#D9B56E':'#17865A'):(night?'#575043':'#D8D3DE'))+'"></span>';}
+      var step=function(l,fn){return '<button type="button" class="ui-btn" data-fn="'+fn+'" aria-label="'+l+'" style="width:24px;height:24px;border-radius:50%;border:1.5px solid '+(night?'#C9A45C':'rgba(29,28,30,.22)')+';background:transparent;color:inherit;font-size:14px;line-height:1;cursor:pointer;padding:0">'+(fn==='f-plus'?'+':'&minus;')+'</button>';};
+      fc.innerHTML='<div style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:238px;border-radius:18px;padding:13px 14px 12px;box-sizing:border-box;background:'+(night?'#1E2220':'#FFFFFF')+';border:'+(night?'2px solid #C9A45C':'1.5px solid rgba(29,28,30,.12)')+';box-shadow:0 16px 34px rgba(0,0,0,'+(night?'.5':'.18')+');font-size:11.5px;line-height:1.5;color:'+(night?'#E9E4DA':'#1d1c1e')+';text-align:left">'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:7px"><span style="font-weight:700;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:'+(night?'#D9B56E':'#17865A')+'">Framing</span><span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:9px;background:'+(night?'#2A2F2C':'#F0EDE3')+';color:'+(night?'#BFB9AD':'#6B675F')+'">Kitchen plans</span></div>'
+        +'<div style="margin:0 0 9px">'+MSG+'</div>'
+        +'<div style="display:flex;align-items:center;gap:7px;margin:0 0 9px">'+step('Shorter framing','f-minus')+'<span style="display:flex;align-items:center;gap:3px">'+dots+'</span><span style="font-size:10.5px;font-weight:600">'+LEN[iS.flen]+'</span>'+step('Longer framing','f-plus')+'</div>'
+        +'<button type="button" class="ui-btn" data-fn="f-copy" style="display:block;width:100%;padding:9px 0;border:none;border-radius:999px;background:'+(night?'linear-gradient(90deg,#B8924A,#E3C27E)':'#1d1c1e')+';color:'+(night?'#1d1c1e':'#FFFFFF')+';font-weight:700;font-size:12px;cursor:pointer">Accept &amp; Copy</button>'
+        +'<div style="display:flex;justify-content:center;margin-top:8px"><button type="button" class="ui-btn" data-fn="f-again" aria-label="Read again" style="width:26px;height:26px;border-radius:50%;border:1.5px solid '+(night?'#C9A45C':'rgba(29,28,30,.22)')+';background:transparent;color:inherit;cursor:pointer;padding:0;font-size:13px">&#8635;</button></div>'
+        +'</div>';
+      fc.hidden=false;
+    }else{fc.hidden=true;fc.innerHTML='';}
+    $('ui-bar').hidden=!(m==='rec'||m==='scroll');
+    var recC=ok(0.66,0.17,hue+300);
+    $('ui-barfill').style.background=night?'linear-gradient(90deg,#8C6B33,#E3C27E)':recC;
+    var bar=$('ui-bar').querySelector('.ui-bar');bar.style.background=night?'#1A1714':'rgba(255,255,255,.94)';bar.style.border='1.5px solid '+rim;
+    var th=$('ui-thumb2');th.style.background=night?emer:ball(hue+300);th.style.border='2px solid '+rim;th.style.boxShadow='0 0 16px '+(night?'rgba(232,184,106,.45)':'rgba(0,0,0,.15)');
+    $('ui-pill').hidden=!(m==='rec'||m==='rescue');
+    var pill=m==='rec'?['REC','recording','#E0353B']:['Rescue chat','auto-scrolling','#E9A23B'];
+    $('ui-pill-t').textContent=pill[0];$('ui-pill-s').textContent=pill[1];$('ui-pill-dot').style.background=pill[2];
+    var lg=LM[m]||LM.idle;
+    $('ui-leg-t').textContent=lg[0];$('ui-leg-x').textContent=lg[1];
+    $('ui-parts').innerHTML=lg[2].map(function(nm){return '<span>'+nm+'</span>';}).join('');
+    $('ui-night').setAttribute('aria-pressed',night?'true':'false');$('ui-day').setAttribute('aria-pressed',night?'false':'true');
+    $('ui-night').style.cssText=night?'background:#1d1c1e;color:#F3EBDD;border-color:#1d1c1e':'background:#fff;color:#1d1c1e;border-color:#C9C4CC';
+    $('ui-day').style.cssText=night?'background:#fff;color:#1d1c1e;border-color:#C9C4CC':'background:#1d1c1e;color:#fff;border-color:#1d1c1e';
+  }
+  setInterval(function(){if(iS.mode==='rec'||iS.mode==='rescue'||iS.mode==='scroll'){iS.offset+=2.2;var sh=((iS.offset%loopI)+loopI)%loopI;$('ui-msgs').style.transform='translateY(-'+sh.toFixed(1)+'px);';$('ui-msgs').style.transform='translateY(-'+sh.toFixed(1)+'px)';}},40);
+  ui.addEventListener('pointerdown',function(){iS.held=false;clearTimeout(ui.hT);ui.hT=setTimeout(function(){iS.held=true;setMode('tools');},500);});
+  ui.addEventListener('pointerup',function(){clearTimeout(ui.hT);});
+  ui.addEventListener('pointerleave',function(){clearTimeout(ui.hT);});
+  ui.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))return;if(iS.held){iS.held=false;return;}iS.count=(iS.count||0)+1;clearTimeout(ui.tT);ui.tT=setTimeout(function(){var n=iS.count;iS.count=0;taps(n);},320);});
+  ui.addEventListener('contextmenu',function(e){e.preventDefault();});
+  $('ui-double').onclick=function(){taps(2);};
+  $('ui-hold').onclick=function(){setMode('tools');};
+  $('ui-reset').onclick=function(){iS.offset=0;setMode('idle');};
+  $('ui-night').onclick=function(){iS.theme='night';uiRender();};
+  $('ui-day').onclick=function(){iS.theme='day';uiRender();};
+  $('ui-screen').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var fn=t.getAttribute('data-fn');if(!fn)return;
+    if(fn==='f-copy')say('Framing saved to project.');
+    else if(fn==='f-again')say('Reading the capture again.');
+    else if(fn==='f-minus'||fn==='f-plus'){iS.flen=Math.max(0,Math.min(3,iS.flen+(fn==='f-plus'?1:-1)));uiRender();}
+    if(fn==='noop')say('Settings live in the app.');
+    else if(fn==='close')setMode('idle');
+    else setMode(fn);});
+  $('ui-done').onclick=function(){taps(1);};
+  $('ui-cancel').onclick=function(){taps(2);};
+  uiRender();
+}
+})();
+  var vids=[].slice.call(document.querySelectorAll('.df-vid'));
+  var rmMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && vids.length){
+    var vio=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(!v)return;
+      if(en.isIntersecting&&!rmMotion){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});
+    vids.forEach(function(v){vio.observe(v);});
+  }
+</script>
+<script>
+(function(){
+  var V=[].slice.call(document.querySelectorAll('video.df-vid[data-demo-id]'));
+  if(!V.length)return;
+  fetch('../assets/anim/sphere-demo-strings.'+(document.documentElement.getAttribute('lang')||'en')+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.demos)return;
+    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bt=(j.shared&&j.shared.badge_faster)||'Shown faster than real time';
+    V.forEach(function(v){
+      var d=j.demos[v.getAttribute('data-demo-id')]; if(!d)return;
+      if(d.alt)v.setAttribute('aria-label',d.alt);
+      var box=v.parentNode;
+      var cap=box.querySelector('.df-cap'),badge=box.querySelector('.df-faster');
+      if(rm){
+        if(cap)cap.parentNode.removeChild(cap);
+        if(badge)badge.parentNode.removeChild(badge);
+        var ul=document.createElement('ul');ul.className='df-steps';
+        (d.steps||[]).forEach(function(s){var t=s.text||'';if(t.indexOf('{{')===0)return;var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+        box.appendChild(ul);
+        return;
+      }
+      if(!cap)return;
+      if(badge)badge.textContent=bt;
+      function tick(){
+        var t=v.currentTime||0,txt='',fast=false;
+        (d.steps||[]).forEach(function(s){var st=s.text||'';if(st.indexOf('{{')===0)return;if(t>=s.start&&t<s.end)txt=st;});
+        (d.faster||[]).forEach(function(f){if(t>=f[0]&&t<f[1])fast=true;});
+        if(cap.textContent!==txt)cap.textContent=txt;
+        if(badge)badge.hidden=!fast;
+      }
+      v.addEventListener('timeupdate',tick);
+      v.addEventListener('seeked',tick);
+      tick();
+    });
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var FRX=[
+    'Check the supplier\u2019s delivery note: the date, and what to do if nobody is in.',
+    'Check the supplier\u2019s delivery note and confirm the delivery date and what to do if nobody is in.',
+    'Here is the supplier\u2019s delivery note, in Japanese: \u914d\u9001\u4e88\u5b9a\u65e5\uff1a12\u670818\u65e5\u3002\u4e0d\u5728\u306e\u5834\u5408\u306f\u518d\u914d\u9054\u3092\u3054\u4f9d\u983c\u304f\u3060\u3055\u3044\u3002 Confirm the delivery date and what happens if nobody is in. Tell me what to arrange for redelivery.',
+    'Our kitchen renovation is at the supplier stage. The supplier\u2019s delivery note is in Japanese: \u914d\u9001\u4e88\u5b9a\u65e5\uff1a12\u670818\u65e5\u3002\u4e0d\u5728\u306e\u5834\u5408\u306f\u518d\u914d\u9054\u3092\u3054\u4f9d\u983c\u304f\u3060\u3055\u3044\u3002 Confirm the delivery date, what happens if nobody is in, and whether redelivery can be booked for a Saturday. Reply with exactly what I need to arrange, and flag anything the note leaves out.'
+  ];
+  var LEN=['Brief','Standard','Detailed','Comprehensive'];
+  var DESC=['One short line.','One to three sentences. The card always opens here.','More context from the capture and the project.','The fullest message: context, the capture, and what to do next.'];
+  var i=1,t=null;
+  var tx=document.getElementById('frx-text'); if(!tx) return;
+  var len=document.getElementById('frx-len'), dl=document.getElementById('frx-dlen'), dd=document.getElementById('frx-ddesc'), sv=document.getElementById('frx-saved'), rr=document.getElementById('frx-reread');
+  function show(){ tx.textContent=FRX[i]; len.textContent=LEN[i]; dl.textContent=LEN[i]; dd.textContent=DESC[i]; sv.textContent=''; }
+  document.getElementById('frx-minus').onclick=function(){ i=(i+3)%4; show(); };
+  document.getElementById('frx-plus').onclick=function(){ i=(i+1)%4; show(); };
+  rr.onclick=function(){ clearTimeout(t); sv.textContent='Reading again with Sphere Cloud\u2026'; rr.disabled=true;
+    t=setTimeout(function(){ rr.disabled=false; show(); sv.textContent='Read again. The message is rebuilt from the capture and the project.'; },900); };
+  document.getElementById('frx-accept').onclick=function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(FRX[i]).then(function(){},function(){}); sv.textContent='Framing saved to project.'; }
+    else{ sv.textContent='Saved to the project. Select the text to copy it.'; } };
+  show();
+})();
+</script>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>

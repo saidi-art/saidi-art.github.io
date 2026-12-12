@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اليوم - Sphere by KubeAI</title>
+<meta name="description" content="Today on Sphere: the date, the time, and the day's colour.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/ar/today/">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/sphere.css">
+<link rel="stylesheet" href="../assets/css/today.css">
+<style>
+  .brand-by{font-weight:400;font-size:.85rem;color:var(--ink2)}
+  .site-foot{border-top:1px solid var(--hair);margin-top:40px;padding:20px 0 32px;color:var(--ink2);font-size:.85rem}
+  .site-foot p{margin:0}
+  .site-foot a{color:var(--link)}
+</style>
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">من KubeAI</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../app/">عن Sphere</a>
+      <a href="../privacy/">سياسة الخصوصية</a>
+      <a class="btn" href="../#join">انضم إلى القائمة</a>
+    </nav>
+  </div>
+<div class="lang-sw" id="lang-sw"></div>
+  </header>
+<main>
+  <section class="today" aria-label="Today on Sphere: date, time and the day's colour">
+    <div class="today-date">
+      <div>
+        <span class="t-weekday">اليوم</span>
+        <span class="t-datelong"></span>
+      </div>
+      <div class="t-park">
+        <div class="t-park-circle"></div>
+        <span>أوقف كرتك هنا</span>
+      </div>
+    </div>
+    <div class="today-clockwrap">
+      <svg class="t-dial" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="ساعة اليوم"></svg>
+    </div>
+    <div class="today-time">
+      <span class="t-time">--:--:--</span>
+      <span class="t-tz"></span>
+    </div>
+    <div class="today-palette">
+      <span class="t-label">ألوان اليوم</span>
+      <div class="t-chips"></div>
+    </div>
+    <div class="today-meta">
+      <span class="t-dayhue"></span>
+      <span class="t-testlabel"></span>
+    </div>
+    <div class="t-streak" aria-hidden="true"></div>
+    <noscript><p class="t-tz" style="text-align:center">فعّل JavaScript لرؤية ساعة اليوم ولونه الحيّين.</p></noscript>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="../app/">عن Sphere</a> &middot; <a href="../privacy/">سياسة الخصوصية</a> &middot; <a href="../deletion/">احذف حسابك</a> &middot; <a href="../waitlist-notice/">إشعار خصوصية قائمة الانتظار</a></p>
+  </div>
+</footer>
+<script src="../assets/js/sphere.js" defer></script>
+<script src="../assets/js/today.js" defer></script>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>

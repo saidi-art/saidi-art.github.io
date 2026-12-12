@@ -1,0 +1,325 @@
+{
+ "_about": "Chaînes anglaises maîtresses pour les vidéos de démo sans texte. Les vidéos ne contiennent aucun mot. La page affiche ces chaînes sous chaque vidéo et synchronise la légende d’étape sur le temps vidéo (secondes). Traduisez ce fichier comme tout autre fichier de chaînes. Vidéos : sphere-<id>-textfree.mp4 (gauche à droite) et sphere-<id>-textfree-rtl.mp4 (pages droite à gauche). Mêmes minutages.",
+ "shared": {
+  "badge_illustration": "Illustration animée",
+  "badge_faster": "Montré plus vite qu’en temps réel",
+  "step_of": "Étape {n} sur {total}",
+  "invented_content": "Tout le contenu est inventé.",
+  "play": "Lecture",
+  "pause": "Pause",
+  "replay": "Rejouer"
+ },
+ "symbols": {
+  "_about": "Libellés accessibles des symboles utilisés dans les vidéos et sur la page.",
+  "sphere": "Sphere",
+  "mini_image": "Image",
+  "mini_text": "Texte",
+  "mini_open": "Ouvrir",
+  "mini_share": "Partager",
+  "tool_settings": "Settings",
+  "tool_rescue": "Rescue",
+  "tool_rec": "REC",
+  "tool_autoscroll": "Auto-scroll",
+  "tool_close": "Close",
+  "bar_cancel": "Cancel",
+  "bar_done": "Done",
+  "speed_bar": "Vitesse, de 0 à 10",
+  "faster_badge": "Montré plus vite qu’en temps réel",
+  "folder_project": "Dossier de projet",
+  "folder_uncertain": "Uncertain project’s capture",
+  "reading_only": "Lecture seule. Rien n’est enregistré.",
+  "framing_less": "Plus court",
+  "framing_more": "Plus long",
+  "framing_reread": "Read again",
+  "accept_copy": "Accept & Copy",
+  "step_progress": "Progression des étapes"
+ },
+ "demos": {
+  "D1": {
+   "title": "Capture rapide et transfert",
+   "alt": "Une conversation sur un téléphone. Un double-tap sur la sphère ouvre quatre petits boutons. La personne en choisit un, passe à une autre conversation et y dépose la capture.",
+   "duration": 18.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3,
+     "text": "La sphère attend au-dessus de n’importe quelle application."
+    },
+    {
+     "start": 3,
+     "end": 6.5,
+     "text": "Double-tapez. Un seul tap ne fait rien."
+    },
+    {
+     "start": 6.5,
+     "end": 10.5,
+     "text": "Choisissez une action dans la fenêtre."
+    },
+    {
+     "start": 10.5,
+     "end": 14.5,
+     "text": "Changez d’application. Déposez-la là."
+    },
+    {
+     "start": 14.5,
+     "end": 18.5,
+     "text": "Elle atterrit où vous la déposez."
+    }
+   ],
+   "faster": [],
+   "tagline": "Capturez ici. Changez. Déposez là-bas."
+  },
+  "D2": {
+   "title": "Rescue d’une longue conversation",
+   "alt": "Un appui long sur la sphère ouvre ses outils. La personne choisit Rescue. La conversation remonte jusqu’en haut, puis redescend pendant qu’elle est capturée. Une notification montre le résultat.",
+   "duration": 20.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.2,
+     "text": "Appuyez sans relâcher pour les outils."
+    },
+    {
+     "start": 3.2,
+     "end": 5,
+     "text": "Choisissez Rescue."
+    },
+    {
+     "start": 5,
+     "end": 9,
+     "text": "Elle remonte jusqu’en haut."
+    },
+    {
+     "start": 9,
+     "end": 13,
+     "text": "Puis elle capture en redescendant."
+    },
+    {
+     "start": 13,
+     "end": 16.5,
+     "text": "Vous pouvez faire autre chose."
+    },
+    {
+     "start": 16.5,
+     "end": 20.5,
+     "text": "Enregistré. Retrouvez-la dans la notification."
+    }
+   ],
+   "faster": [
+    [
+     5,
+     16.5
+    ]
+   ],
+   "tagline": "Rescue d’une longue conversation, sans les mains."
+  },
+  "D3": {
+   "title": "REC : de l’écran au texte",
+   "alt": "La personne choisit REC dans les outils de la sphère. Sphere explique, puis le téléphone demande la permission. La conversation défile pendant l’enregistrement. La personne change la vitesse, met en pause, puis tape la sphère pour terminer. Le résultat s’ouvre en texte.",
+   "duration": 31,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.4,
+     "text": "Appuyez sans relâcher. Choisissez REC."
+    },
+    {
+     "start": 3.4,
+     "end": 7,
+     "text": "Sphere explique. Puis votre téléphone demande."
+    },
+    {
+     "start": 7,
+     "end": 9.5,
+     "text": "L’enregistrement démarre et la page défile."
+    },
+    {
+     "start": 9.5,
+     "end": 13.5,
+     "text": "Mettez 10 pour les longues conversations."
+    },
+    {
+     "start": 13.5,
+     "end": 16.5,
+     "text": "À 0, vous faites défiler à la main."
+    },
+    {
+     "start": 16.5,
+     "end": 19.5,
+     "text": "Tapez le pouce pour mettre en pause."
+    },
+    {
+     "start": 19.5,
+     "end": 22,
+     "text": "Tapez la sphère une fois pour terminer."
+    },
+    {
+     "start": 22,
+     "end": 25.5,
+     "text": "Le traitement est une étape à part."
+    },
+    {
+     "start": 25.5,
+     "end": 31,
+     "text": "Les mots ressortent en texte."
+    }
+   ],
+   "faster": [
+    [
+     9.5,
+     13.5
+    ],
+    [
+     22,
+     25.5
+    ]
+   ],
+   "tagline": "De l’écran au texte, sur votre téléphone."
+  },
+  "D4": {
+   "title": "Auto capture",
+   "alt": "La personne fait glisser la sphère vers une cible en bas. La conversation défile toute seule et les écrans sont assemblés en une longue image. La sphère retourne à sa place. Un tap termine et enregistre.",
+   "duration": 17,
+   "steps": [
+    {
+     "start": 0,
+     "end": 4,
+     "text": "Faites glisser la sphère vers la cible en bas."
+    },
+    {
+     "start": 4,
+     "end": 10.5,
+     "text": "Elle défile et assemble les écrans pour vous."
+    },
+    {
+     "start": 10.5,
+     "end": 13,
+     "text": "La sphère retourne à sa place."
+    },
+    {
+     "start": 13,
+     "end": 17,
+     "text": "Tapez une fois pour terminer. C’est enregistré."
+    }
+   ],
+   "faster": [
+    [
+     4,
+     10.5
+    ]
+   ],
+   "tagline": "Une longue capture d’écran, sans les mains."
+  },
+  "D5": {
+   "title": "Auto-scroll",
+   "alt": "La personne choisit Auto-scroll dans les outils de la sphère. Une barre de vitesse apparaît et la page défile. Un message indique que rien n’est enregistré.",
+   "duration": 12.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.4,
+     "text": "Appuyez sans relâcher. Choisissez Auto-scroll."
+    },
+    {
+     "start": 3.4,
+     "end": 8.5,
+     "text": "La page défile pour vous."
+    },
+    {
+     "start": 8.5,
+     "end": 12.5,
+     "text": "Rien n’est capturé. Vous lisez, c’est tout."
+    }
+   ],
+   "faster": [],
+   "tagline": "Lisez les longues pages, sans les mains."
+  },
+  "D6": {
+   "title": "Résultats, dossiers de projet et partage",
+   "alt": "Une capture se termine. Deux résultats arrivent, chacun avec ses boutons. La vue des fichiers montre le dossier du compte avec les dossiers de projets à l’intérieur. Les nouveaux fichiers vont dans leur dossier de projet. Une capture attend dans le dossier des incertains. La personne partage un fichier vers une autre conversation.",
+   "duration": 17,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3,
+     "text": "Une capture se termine."
+    },
+    {
+     "start": 3,
+     "end": 7.5,
+     "text": "Chaque résultat arrive avec ses actions."
+    },
+    {
+     "start": 7.5,
+     "end": 12,
+     "text": "Il est enregistré dans son dossier de projet, avec un titre clair."
+    },
+    {
+     "start": 12,
+     "end": 17,
+     "text": "Vous décidez quand partager."
+    }
+   ],
+   "folder_path": "Download/Sphere/{account}/{project}",
+   "tagline": "Vos dossiers. À vous de partager."
+  },
+  "D7": {
+   "title": "Le compte et votre initiale",
+   "alt": "La personne se connecte. Sphere demande un nom une fois, et la première lettre apparaît sur la sphère. Une petite fenêtre montre le dossier de la personne.",
+   "duration": 16.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 4,
+     "text": "Connectez-vous par e-mail ou Google."
+    },
+    {
+     "start": 4,
+     "end": 8.5,
+     "text": "Sphere demande votre nom une fois."
+    },
+    {
+     "start": 8.5,
+     "end": 12,
+     "text": "Votre initiale est sur la sphère."
+    },
+    {
+     "start": 12,
+     "end": 16.5,
+     "text": "Vos captures ont leur propre dossier."
+    }
+   ],
+   "faster": [],
+   "tagline": "Connectez-vous une fois. Mettez-vous dessus."
+  },
+  "F1": {
+   "title": "Framing",
+   "alt": "Un double-tap sur la sphère capture une conversation. Une carte s’ouvre avec un court message sur la conversation et le projet où elle est classée. La personne la raccourcit et l’allonge, puis tape Accept and Copy.",
+   "duration": 15,
+   "steps": [
+    {
+     "start": 0,
+     "end": 2.2,
+     "text": "Double-tapez la sphère."
+    },
+    {
+     "start": 2.2,
+     "end": 4.7,
+     "text": "Sphere rédige un court message pour votre prochaine conversation."
+    },
+    {
+     "start": 4.7,
+     "end": 11,
+     "text": "Rendez-le plus court ou plus long."
+    },
+    {
+     "start": 11,
+     "end": 15,
+     "text": "Accept & Copy. La sphère pulse une fois. « Framing saved to project »."
+    }
+   ],
+   "_note": "Étape 4 de F1 : la vraie chaîne Accept & Copy de l’application (0.10.4) — la sphère pulse une fois et la bulle dit « Framing saved to project » (petite puce « Copied » sur Android 12 et avant). Ne rien inventer d’autre.",
+   "footnote": "Framing utilise Sphere Cloud. Il demande d’abord."
+  }
+ }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Supprimer votre compte Sphere</title>
+<meta name="description" content="How to delete your Sphere by KubeAI account.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/fr/deletion/">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/sphere.css">
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body class="legal">
+<nav class="top" style="max-width:680px;margin:0 auto;padding:24px 20px 0"><a href="../privacy/">Politique de confidentialité</a> &nbsp;&middot;&nbsp; <a href="./">Supprimer votre compte</a><div class="lang-sw" id="lang-sw"></div>
+  </nav>
+<main>
+<h1>Supprimer votre compte Sphere</h1>
+
+<h2>Dans l’application</h2>
+<p>Ouvrez Settings, puis tapez Delete account. Vous devrez peut-être vous reconnecter pour confirmer que c’est bien vous.</p>
+
+<h2>Si vous avez Sphere Plus</h2>
+<p>Annulez-la d’abord dans Google Play. Supprimer votre compte n’annule pas un abonnement.</p>
+
+<h2>Ce qui est supprimé</h2>
+<p>Sphere supprime votre offre, vos compteurs d’usage, les noms de vos projets, ainsi que les messages et résumés de projet que vous avez enregistrés.</p>
+<p>Votre connexion est supprimée de Firebase Authentication. Google la retire de ses systèmes actifs et de sauvegarde sous 180 jours.</p>
+
+<h2>Ce qui n’est pas supprimé</h2>
+<p>Vos captures. Ce sont des fichiers sur votre téléphone, dans Download/Sphere, et ils restent jusqu’à ce que vous les supprimiez.</p>
+<p>Votre historique d’achat. Google Play conserve son propre enregistrement des achats.</p>
+<p>Ce que Sphere a appris de votre Framing, sur votre téléphone. Effacez-le dans Settings, ou désinstallez Sphere.</p>
+
+<h2>Par e-mail</h2>
+<p>Si vous ne pouvez pas utiliser l’application, écrivez à <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a> depuis l’adresse e-mail de votre compte. Nous supprimerons le compte pour vous.</p>
+
+<footer>&copy; 2026 KubeAI &middot; <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a> &middot; <a href="../privacy/">Politique de confidentialité</a></footer>
+</main>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sphere by KubeAI - إشعار خصوصية قائمة الانتظار</title>
+<meta name="description" content="How KubeAI handles the email address you leave on the Sphere waiting list.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/ar/waitlist-notice/">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/sphere.css">
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body class="legal">
+<nav class="top" style="max-width:680px;margin:0 auto;padding:24px 20px 0"><a href="../">Sphere</a> &nbsp;&middot;&nbsp; <a href="../privacy/">سياسة الخصوصية</a><div class="lang-sw" id="lang-sw"></div>
+  </nav>
+<main>
+<h1>إشعار خصوصية قائمة الانتظار</h1>
+<p class="meta">آخر تحديث: 29 أكتوبر 2026</p>
+
+<h2>من</h2>
+<p>KubeAI (support@kubeai.info).</p>
+
+<h2>ما نجمعه</h2>
+<p>بريدك الإلكتروني، ووقت تسجيلك، والنموذج الذي استعملته (hero أو join).</p>
+
+<h2>لماذا</h2>
+<p>لدعوتك لتجربة Sphere قبل الإطلاق، ولإرسال بريد واحد إليك عندما يصل Sphere إلى Google Play. الأساس القانوني: موافقتك.</p>
+
+<h2>أين تُخزَّن</h2>
+<p>ورقة Google Sheets في حساب Google الخاص بـ KubeAI؛ وGoogle هو المعالج.</p>
+
+<h2>كم من الوقت</h2>
+<p>تُحذف بعد بريد الإطلاق، أو أسرع إن طلبت – اكتب إلى <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a>.</p>
+
+<h2>Your rights</h2>
+<p>الوصول والتصحيح والحذف، والشكوى إلى CNIL. يمكنك سحب موافقتك في أي وقت بمراسلة <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a>; that doesn&rsquo;t affect anything sent before.</p>
+</main>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>

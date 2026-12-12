@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>احذف حسابك في Sphere</title>
+<meta name="description" content="How to delete your Sphere by KubeAI account.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/ar/deletion/">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/sphere.css">
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body class="legal">
+<nav class="top" style="max-width:680px;margin:0 auto;padding:24px 20px 0"><a href="../privacy/">سياسة الخصوصية</a> &nbsp;&middot;&nbsp; <a href="./">احذف حسابك</a><div class="lang-sw" id="lang-sw"></div>
+  </nav>
+<main>
+<h1>احذف حسابك في Sphere</h1>
+
+<h2>في التطبيق</h2>
+<p>افتح Settings ثم انقر Delete account. وقد تحتاج إلى تسجيل الدخول من جديد للتأكد أنك أنت.</p>
+
+<h2>إن كان لديك Sphere Plus</h2>
+<p>ألغِه في Google Play أولًا. حذف حسابك لا يلغي اشتراكًا.</p>
+
+<h2>ما يُحذف</h2>
+<p>تحذف Sphere خطتك وعدّادات استخدامك وأسماء مشاريعك والرسائل وملخصات المشاريع التي حفظتها.</p>
+<p>يُحذف تسجيل دخولك من Firebase Authentication. ويزيله Google من أنظمته الحية والاحتياطية خلال 180 يومًا.</p>
+
+<h2>ما لا يُحذف</h2>
+<p>التقاطاتك. إنها ملفات على هاتفك، في Download/Sphere، وتبقى حتى تحذفها.</p>
+<p>سجل مشترياتك. يحتفظ Google Play بسجله الخاص للمشتريات.</p>
+<p>ما تعلمته Sphere من Framing لديك، على هاتفك. امحوه في Settings، أو أزل تثبيت Sphere.</p>
+
+<h2>عبر البريد</h2>
+<p>إن لم تستطع استعمال التطبيق، اكتب إلى <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a> من عنوان بريد حسابك. سنحذف الحساب عنك.</p>
+
+<footer>&copy; 2026 KubeAI &middot; <a href="mailto:privacy@kubeai.info">privacy@kubeai.info</a> &middot; <a href="../privacy/">سياسة الخصوصية</a></footer>
+</main>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>
