@@ -188,6 +188,7 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
   uiRender();
 }
 })();
+(function(){
   var vids=[].slice.call(document.querySelectorAll('.df-vid'));if(!vids.length)return;
   var rmMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window && vids.length){
@@ -195,6 +196,7 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
       if(en.isIntersecting&&!rmMotion){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});
     vids.forEach(function(v){vio.observe(v);});
   }
+})();
 (function(){
   var V=[].slice.call(document.querySelectorAll('video.df-vid[data-demo-id]'));
   if(!V.length)return;
