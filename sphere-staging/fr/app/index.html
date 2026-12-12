@@ -3,22 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sphere by KubeAI - un outil de capture flottant pour Android</title>
-<meta name="description" content="Sphere by KubeAI: a floating capture tool for Android. A new colour every day, Night desk in emerald and brass, captures that stay on your phone.">
+<meta name="robots" content="noindex">
+<title>À propos de Sphere par KubeAI - un outil de capture flottant pour Android</title>
+<meta name="description" content="À propos de Sphere par KubeAI : la sphère, les gestes, REC, les projets, Framing, Sorting, les thèmes et les langues. Sur votre téléphone par défaut ; Sphere Cloud seulement après un oui.">
+<link rel="canonical" href="https://kubeai.info/sphere-staging/fr/app/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:title" content="Sphere by KubeAI">
+<meta property="og:description" content="Un outil de capture flottant pour Android. Capturez ici, changez d’application, déposez là-bas. Sur votre téléphone par défaut ; Sphere Cloud seulement après un oui.">
+<meta property="og:image" content="https://kubeai.info/sphere-staging/fr/assets/img/og.png">
+<meta property="og:url" content="https://kubeai.info/sphere-staging/fr/app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/css/sphere.css">
+
+<link rel="stylesheet" href="../../assets/css/today.css">
 <style>
-  :root { --ink:#1d1c1e; --ink2:#55525a; --gold:#b98a1e; --green:#1f5c3d; --hair:#e5e2e8; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#faf9fb; }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 1.9rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--hair); }
-  .meta { color: var(--ink2); font-size: .9rem; margin-bottom: 8px; }
-  p { margin: 0 0 14px; }
-  a { color: var(--green); }
-  nav.top { margin: 0 0 28px; font-size: .95rem; }
-  nav.top a { text-decoration: none; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--ink2); font-size: .85rem; }
-  .brand { color: var(--gold); }
+  .vh{position:absolute;left:-9999px}
+  .brand-by{font-weight:400;font-size:.85rem;color:var(--ink2)}
+  .story{max-width:680px;margin:0 auto;padding:36px 20px 4px}
+  .story:last-of-type{padding-bottom:8px}
+  .site-foot{border-top:1px solid var(--hair);margin-top:40px;padding:20px 0 32px;color:var(--ink2);font-size:.85rem}
+  .site-foot p{margin:0}
+  .site-foot a{color:var(--link)}
+  .main{padding-bottom:8px}
+
+  /* v1 expansion components */
+  .story h2{scroll-margin-top:80px}
+  .demo-frame{margin:18px 0 4px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);
+    padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .demo-frame .df-title{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:.95rem;color:var(--ink)}
+  .demo-frame .df-note{font-size:.85rem;color:var(--ink2)}
+  .df-vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
+  .demo-frame video.df-vid{width:min(272px,86%);aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:14px;background:#0c1310}
+  .demo-frame .df-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .demo-frame .df-cap{font-size:.92rem;color:var(--ink);min-height:1.3em;max-width:272px}
+  .demo-frame .df-faster{font-size:.78rem;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
+  .demo-frame .df-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem;color:var(--ink2);text-align:left;max-width:272px}
+  .demo-frame .df-steps li{margin:2px 0}
+  .ways{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin:14px 0 4px}
+  .way{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
+  .way h3{margin:0 0 6px}
+  .way p{margin:0;font-size:.95rem;color:var(--ink2)}
+  .key{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:10px;max-width:680px}
+  .key li{margin:0;padding:0}
+  .rec-demo{margin:18px 0 4px;max-width:680px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:18px 20px}
+  .rec-demo label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:8px}
+  .rec-demo input[type=range]{width:100%;accent-color:var(--gold)}
+  .rec-readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .rec-speed{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink)}
+  .rec-note{font-size:.9rem;color:var(--ink2);flex:1 1 260px}
+  .rec-pause{margin-top:12px}
+</style>
+<style>
+:root{--c-sphere:#7A5FA0;--c-rescue:#4C8A5A;--c-scroll:#3E6FA8;--c-rec:#A85560;--c-tools:#8A8590;--c-ink:#1d1c1e}
+.g-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 8px 2px 0;vertical-align:middle;background:var(--acc,#ccc)}
+.g-card{padding:20px;border-radius:18px;background:#fff;border:1px solid #ECE8EE;display:flex;flex-direction:column;gap:8px}
+.g-card h3{margin:0;font-size:17px}
+.g-card p{margin:0;font-size:13.5px;line-height:1.5;color:#3D3932}
+.g-card small{font-size:11.5px;color:#5F5B57}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin:18px 0}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:18px;margin:20px 0}
+.tw-card{padding:22px;border-radius:20px;background:#fff;border:1px solid #ECE8EE;border-top:4px solid var(--acc,#ccc);display:flex;flex-direction:column;gap:14px}
+.tw-head{display:flex;align-items:center;justify-content:space-between}
+.tw-head h3{margin:0;font-size:19px}
+.tw-ball{width:24px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--acc),white 45%),var(--acc) 55%,color-mix(in oklch,var(--acc),black 22%))}
+.tw-art{display:flex;align-items:center;justify-content:center;gap:14px;height:190px;border-radius:14px;background:color-mix(in oklch,var(--acc),white 93%)}
+.tw-phone{position:relative;width:92px;height:160px;border-radius:14px;border:3px solid #1d1c1e;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tw-l{height:4px;border-radius:2px;background:#D9D4DC}
+.tw-dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:7px 10px;font-size:13px;line-height:1.45}
+.tw-dl dt{font-weight:600;color:#5F5B57}
+.tw-dl dd{margin:0}
+.gk-foot{font-size:13.5px;color:#5F5B57}
+.gk-lead{font-size:15px;line-height:1.55;color:#3D3932;margin:14px 0 2px}
+</style>
+<script>
+(function(){
+var now=new Date(),y=now.getFullYear();
+var doy=Math.round((new Date(y,now.getMonth(),now.getDate())-new Date(y,0,1))/864e5)+1;
+var hue=(doy*137.50776)%360;var n=function(h){return (((h%360)+360)%360).toFixed(1);};
+var r=document.documentElement.style;
+r.setProperty('--c-sphere','oklch(0.6 0.16 '+n(hue)+')');
+r.setProperty('--c-rescue','oklch(0.6 0.16 '+n(hue+120)+')');
+r.setProperty('--c-scroll','oklch(0.6 0.16 '+n(hue+240)+')');
+r.setProperty('--c-rec','oklch(0.66 0.17 '+n(hue+300)+')');
+r.setProperty('--c-tools','oklch(0.72 0.07 '+n(hue+180)+')');
+window.SPHUE=hue;window.SPHN=n;
+})();
+</script>
+<style>
+.recx-cols{display:flex;flex-wrap:wrap;gap:26px;margin:20px 0 8px;align-items:flex-start}
+.recx-side{flex:1 1 240px;max-width:340px}
+.recx-mid{flex:0 0 auto}
+.recx-try{flex:1 1 250px;max-width:380px}
+.recx-eyebrow{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:10px}
+.recx-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;counter-reset:rs}
+.recx-steps li{counter-increment:rs;display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#6E6973}
+.recx-steps li::before{content:counter(rs);font-weight:600;color:#8A8590;width:16px;flex:none}
+.recx-steps li.on{background:color-mix(in oklch,var(--c-rec),white 92%);color:#1d1c1e;font-weight:600}
+.recx-steps li.on::before{color:var(--c-rec)}
+.recx-phone{position:relative;width:320px;height:620px;border-radius:40px;padding:11px;background:#1d1c1e;box-shadow:0 24px 50px rgba(29,28,30,.22);margin:0 auto}
+.recx-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F4F2F6}
+.recx-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #ECE8EE;box-sizing:border-box}
+.recx-head span:first-child{font-size:12px;font-weight:600;color:#3D3932}
+.recx-chip{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c-rec)}
+.recx-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-rec);animation:recxBlink 1.4s ease-in-out infinite}
+.recx-chip.paused::before{animation:none;opacity:.4}
+.recx-scroll{position:relative;height:490px;overflow:hidden;touch-action:none}
+.recx-msgs{display:flex;flex-direction:column;gap:8px;padding:10px 12px;will-change:transform}
+.recx-m{max-width:86%;padding:7px 10px;border-radius:12px;background:#fff;font-size:11px;line-height:1.35;color:#1d1c1e}
+.recx-m.them{background:color-mix(in oklch,var(--c-rec),white 88%)}
+.recx-m b{display:block;font-size:9.5px;color:#5F5B57}
+.recx-ball{position:absolute;right:9px;top:150px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%));box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.recx-manual{position:absolute;left:20px;right:20px;top:220px;padding:10px 12px;border-radius:12px;background:rgba(29,28,30,.86);color:#fff;font-size:12px;line-height:1.45;text-align:center}
+.recx-bar{position:absolute;left:18px;right:18px;bottom:66px;height:44px;padding:5px 7px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.16);box-sizing:border-box}
+.recx-track{position:relative;width:100%;height:34px}
+.recx-track::before{content:"";position:absolute;left:0;right:0;top:13px;height:8px;border-radius:4px;background:color-mix(in oklch,var(--c-rec),white 82%)}
+.recx-fill{position:absolute;left:0;top:13px;height:8px;border-radius:4px;background:var(--c-rec)}
+.recx-thumb{position:absolute;top:0;width:48px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--c-rec);display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box}
+.recx-thumb span{width:3px;height:12px;border-radius:1px;background:var(--c-rec)}
+.recx-thumb span:last-child{display:none}
+.recx-thumb.paused span{display:block}
+.recx-thumb.paused span:first-child{display:none}
+.recx-range{position:absolute;inset:0;width:100%;height:34px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+.recx-range:focus-visible{outline:2px solid #1d1c1e;outline-offset:4px;border-radius:17px}
+.recx-pill{position:absolute;left:12px;right:12px;bottom:12px;height:50px;padding:0 5px 0 14px;border-radius:25px;background:#1d1c1e;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.recx-pill-dot{width:10px;height:10px;border-radius:50%;background:var(--c-rec);flex:none}
+.recx-pill-t{font-size:12px;font-weight:600;color:#F3EBDD;flex:1}
+.recx-pill button{height:38px;padding:0 13px;border-radius:19px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.recx-pill button+button{border:0;background:#F3EBDD;color:#1d1c1e}
+.recx-proc{position:absolute;inset:0;background:rgba(244,242,246,.8);display:flex;align-items:center;justify-content:center}
+.recx-proc[hidden]{display:none}
+.recx-proc-card{width:230px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px}
+.recx-proc-card strong{font-size:15px}
+.recx-proc-card p{margin:0;font-size:12px;line-height:1.45;color:#3D3932}
+.recx-shimmer{position:relative;height:6px;border-radius:3px;background:color-mix(in oklch,var(--c-rec),white 85%);overflow:hidden}
+.recx-shimmer::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:3px;background:var(--c-rec);animation:recxShim 1.6s ease-in-out infinite}
+.recx-text{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.recx-text[hidden]{display:none}
+.recx-ncard{margin:10px;padding:11px 13px;border-radius:14px;background:#F4F2F6;display:flex;flex-direction:column;gap:8px}
+.recx-nhead{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:#5F5B57}
+.recx-nball{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%))}
+.recx-ncard strong{font-size:12px}
+.recx-nacts{display:flex;gap:7px}
+.recx-nacts span{padding:5px 11px;border-radius:12px;font-size:11.5px;font-weight:600;color:#3D3932;background:#fff}
+.recx-nacts span:first-child{background:color-mix(in oklch,var(--c-rec),white 88%);color:var(--c-rec)}
+.recx-lines{flex:1;overflow:hidden;padding:4px 16px;display:flex;flex-direction:column;gap:8px}
+.recx-lines span{font-size:11px;line-height:1.45}
+.recx-label{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
+.recx-num strong{font-size:64px;font-weight:600;line-height:1;color:var(--c-rec);font-variant-numeric:tabular-nums}
+.recx-num span{font-size:15px;color:#5F5B57;margin-left:10px}
+.recx-tip{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #ECE8EE;margin:12px 0}
+.recx-tip strong{display:block;font-size:11.5px;color:var(--c-rec);margin-bottom:4px}
+.recx-tip p{margin:0;font-size:13.5px;line-height:1.5}
+.recx-btns{display:flex;flex-wrap:wrap;gap:10px}
+.recx-btns button{height:42px;padding:0 16px;border-radius:21px;border:1px solid #C9C4CC;background:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.recx-btns button.wide{border:0;background:#1d1c1e;color:#fff;padding:0 20px}
+.recx-btns button[hidden]{display:none}
+@keyframes recxBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes recxShim{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){.recx-chip::before{animation:none}.recx-shimmer::after{animation:none}}
+</style>
+<style>
+.ui-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.ui-left{flex:1 1 260px;max-width:380px}
+.ui-mid{flex:0 0 auto}
+.ui-right{flex:1 1 250px;max-width:380px}
+.ui-btn{cursor:pointer}
+.ui-btn:focus-visible{outline:2px solid #1d1c1e;outline-offset:3px}
+.ui-pillbtn{height:42px;padding:0 16px;border-radius:21px;font:600 13.5px Inter,sans-serif}
+.ui-themes{display:flex;gap:8px;margin:14px 0}
+.ui-list{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:#1d1c1e}
+.ui-list b{font-weight:600}
+.ui-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ui-act{height:40px;padding:0 14px;border-radius:20px;border:1px solid #C9C4CC;background:#fff;font:600 13px Inter,sans-serif}
+.ui-phone{position:relative;width:330px;height:640px;border-radius:42px;padding:11px;background:#1d1c1e;box-shadow:0 28px 56px rgba(29,28,30,.24);margin:0 auto;box-sizing:border-box}
+.ui-screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;box-sizing:border-box}
+.ui-msgs{display:flex;flex-direction:column;gap:9px;padding:16px 14px;will-change:transform}
+.ui-m{max-width:78%;padding:8px 11px;border-radius:13px;font-size:11px;line-height:1.4}
+.ui-glow{position:absolute;left:96px;top:140px;width:250px;height:250px;border-radius:50%;pointer-events:none}
+.ui-tool,.ui-mini{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-sizing:border-box}
+.ui-pop{animation:uiPop .38s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes uiPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.ui-sphere{position:absolute;left:238px;top:246px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+.ui-sphere span{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;line-height:1;pointer-events:none}
+.ui-bar{position:absolute;left:30px;right:30px;bottom:98px;height:32px;border-radius:16px;overflow:hidden}
+.ui-barfill{position:absolute;left:0;top:0;bottom:0;width:58%}
+.ui-thumb2{position:absolute;left:142px;bottom:92px;width:52px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
+.ui-thumb2 span{width:4px;height:14px;border-radius:1px;background:#fff}
+.ui-pill{position:absolute;left:11px;right:11px;bottom:18px;height:58px;padding:0 7px 0 16px;border-radius:29px;background:#1A1A1A;display:flex;align-items:center;gap:9px;box-sizing:border-box}
+.ui-pill-dot{width:11px;height:11px;border-radius:50%;flex:none}
+.ui-pill-t{flex:1;display:flex;flex-direction:column;min-width:0}
+.ui-pill-t strong{font-size:13px;font-weight:600;color:#F3EBDD}
+.ui-pill-t small{font-size:10.5px;color:#B8AE9C}
+.ui-pill button{height:42px;padding:0 13px;border-radius:21px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.ui-pill button+button{border:0;background:#F3EBDD;color:#1A1A1A}
+.ui-toast{position:absolute;left:36px;right:36px;top:64px;padding:9px 13px;border-radius:12px;background:rgba(26,26,26,.9);color:#F3EBDD;font-size:12.5px;text-align:center;animation:uiToast 1.9s ease both}
+@keyframes uiToast{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.ui-cap{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
+.ui-legend-t{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:8px}
+.ui-parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ui-parts span{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#1d1c1e;border:1px solid rgba(29,28,30,.12);background:#fff}
+.ui-note{font-size:12px;line-height:1.5;color:#6E6973}
+@media (prefers-reduced-motion: reduce){.ui-pop{animation:none}.ui-toast{animation:none}}
+</style>
+<style>
+/* unified upgrade: projects, framing, sorting, cloud, languages */
+.proj-tree{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px;font-size:14px}
+.pt-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.pt-fold{width:16px;height:12px;border:1.6px solid currentColor;border-radius:2px 4px 2px 2px;position:relative;flex:none;opacity:.75}
+.pt-fold::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:4px;border:1.6px solid currentColor;border-bottom:0;border-radius:2px 3px 0 0}
+.pt-root{font-weight:600}
+.pt-n1{padding-left:18px}
+.pt-n2{padding-left:36px}
+.pt-n3{padding-left:54px}
+.pt-n4{padding-left:72px;color:#6E6973;font-size:13px}
+.pt-proj{font-weight:600}
+.pt-proj small,.pt-acct small{margin-left:8px;font-weight:400;color:#6E6973;font-size:11.5px}
+.pt-uncertain{color:color-mix(in oklch,var(--c-rec),black 30%)}
+.frx{margin:18px 0 4px}
+.frx-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.frx-card{flex:1 1 320px;max-width:470px;border-radius:18px;background:#151816;border:1px solid #26302B;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(10,40,28,.25)}
+.frx-chathead{display:flex;align-items:center;gap:9px}
+.frx-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#20180A;background:radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)}
+.frx-who{display:flex;flex-direction:column;line-height:1.25}
+.frx-who strong{font-size:13.5px;color:#E9E4DA}
+.frx-who small{font-size:10.5px;color:#9BA69E}
+.frx-filed{margin-left:auto;font-size:10.5px;font-weight:600;color:#D9B56E;border:1px solid rgba(217,181,110,.4);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.frx-capture{background:#1E2220;border-radius:12px;padding:10px 12px}
+.frx-capture b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA69E;margin-bottom:4px}
+.frx-capture p{margin:0;font-size:13.5px;line-height:1.55;color:#E9E4DA}
+.frx-capture small{display:block;margin-top:4px;font-size:11px;color:#9BA69E}
+.frx-msg{background:#232A26;border:1px solid rgba(201,164,92,.35);border-radius:12px;padding:10px 12px}
+.frx-msg b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#D9B56E;margin-bottom:4px}
+.frx-msg p{margin:0;font-size:14px;line-height:1.55;color:#F3EBDD}
+.frx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frx-step{width:38px;height:38px;border-radius:50%;border:1.5px solid #C9A45C;background:transparent;color:#E9C878;font-size:18px;font-weight:600;cursor:pointer}
+.frx-len{min-width:104px;text-align:center;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;color:#F3EBDD}
+.frx-accept{height:38px;padding:0 14px;border-radius:19px;border:0;background:linear-gradient(90deg,#B8924A,#E9C878);color:#1A1508;font:600 13px Inter,sans-serif;cursor:pointer}
+.frx-reread{height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#D9B56E;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.frx-reread:disabled{opacity:.55;cursor:default}
+.frx-saved{min-height:18px;margin:0;font-size:12.5px;color:#9BD8B4}
+.frx-side{flex:1 1 240px;max-width:360px;font-size:14px;line-height:1.55;color:#3D3932}
+.frx-side p{margin:8px 0 0}
+.frx-desc{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:12px 14px;margin-top:4px}
+.frx-desc strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.frx-desc p{margin:4px 0 0;font-size:13.5px;color:#5F5B57}
+.sort-card{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px}
+.sort-head{display:flex;align-items:center;gap:10px}
+.sort-head strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.sort-head>span:first-of-type{font-size:12.5px;color:#6E6973}
+.sort-switch{margin-left:auto;width:46px;height:26px;border-radius:13px;background:color-mix(in oklch,var(--c-rescue),white 30%);position:relative;flex:none}
+.sort-knob{position:absolute;left:22px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sort-card p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#3D3932}
+.cloud-grid{display:grid;grid-template-columns:1fr auto 1.25fr;gap:14px;align-items:stretch;margin:18px 0 8px}
+.cloud-col{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
+.cloud-col h3{margin:0;font-size:17px}
+.cloud-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:4px 0 10px}
+.cloud-col ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3D3932;display:flex;flex-direction:column;gap:6px}
+.cloud-col dl{margin:0;font-size:13.5px;line-height:1.5}
+.cloud-col dt{font-weight:600;margin-top:8px}
+.cloud-col dt:first-child{margin-top:0}
+.cloud-col dd{margin:2px 0 0;color:#5F5B57}
+.cloud-gate{display:flex;align-items:center;justify-content:center}
+.cloud-gate span{display:inline-block;padding:10px 7px;border-radius:999px;border:1.5px dashed var(--c-scroll);color:var(--c-scroll);font-weight:600;font-size:12px;writing-mode:vertical-rl;background:color-mix(in oklch,var(--c-scroll),white 92%)}
+.mode-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 8px}
+.mode-chips span{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:10px 12px;font-size:13.5px;line-height:1.45;color:#3D3932}
+.mode-chips b{display:block;font-family:Sora,Inter,sans-serif;font-size:13.5px}
+@media (max-width:640px){.cloud-grid{grid-template-columns:1fr}.cloud-gate{padding:2px 0}.cloud-gate span{writing-mode:horizontal-tb;padding:6px 14px}}
 </style>
 <style>
 .lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
@@ -26,31 +278,343 @@
 .lang-sw .cur{opacity:.5}
 .lang-note{font-size:.72rem;opacity:.7;font-weight:400}
 </style>
+<style>
+.hero-sub{font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:2px 0 8px}
+.hero .demo-frame{max-width:620px;margin:14px auto 0}
+.lang-wrap{display:inline-flex;align-items:center;gap:.4rem}
+.lang-lab{font-size:.8rem;opacity:.75}
+</style>
 </head>
 <body>
-<main>
-<nav class="top"><a href="./">À propos de Sphere</a> &nbsp;&middot;&nbsp; <a href="../privacy/">Politique de confidentialité</a> &nbsp;&middot;&nbsp; <a href="../deletion/">Supprimer votre compte</a><div class="lang-sw" id="lang-sw"></div>
-  </nav>
-<h1><span class="brand">Sphere</span> par KubeAI</h1>
-<p class="meta">Un outil de capture flottant pour Android.</p>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">par KubeAI</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="./" aria-current="page">À propos de Sphere</a>
+      <a href="../privacy/">Politique de confidentialité</a>
+      <span class="lang-wrap"><span class="lang-lab">Langue</span><span class="lang-sw" id="lang-sw"></span></span>
+    </nav>
+  </div>
+  </header>
 
-<p>Une petite sphère flotte au-dessus de vos autres applications. Double-tapez-la pour une capture instantanée ; un simple appui au repos ne fait rien, pour que les captures ne soient jamais accidentelles. Faites-la glisser sur sa cible en bas et elle réalise une longue capture assemblée, sans les mains. Un appui long ouvre ses outils, dont REC pour les longs fils denses en texte.</p>
+<main id="main" class="main">
+<section class="story">
+    <h1 class="vh">À propos de Sphere par KubeAI, un outil de capture flottant pour Android</h1>
+    <span class="recx-eyebrow">À propos</span>
+    <p>Une petite sphère flotte au-dessus de vos autres applications. Double-tapez-la pour une capture instantanée ; un simple appui au repos ne fait rien, pour que les captures ne soient jamais accidentelles. Faites-la glisser sur sa cible en bas et elle réalise une longue capture assemblée, sans les mains. Un appui long ouvre ses outils, dont REC pour les longs fils denses en texte.</p>
+    <p>REC transforme ce qu’il enregistre en texte consultable sur votre téléphone ; les autres captures reviennent en images (Image / Open / Share). Les captures sont traitées sur votre téléphone par défaut. Chaque fonction Sphere Cloud demande avant d’envoyer quoi que ce soit pour la première fois. Pas de publicité, pas d’analyse, pas de pistage.</p>
+    <p>Double-tapez la sphère au repos et elle prend la capture. Un simple appui au repos ne fait délibérément rien, pour qu’une capture n’arrive jamais par accident. Le résultat s’affiche dans une fenêtre avec ses propres actions, visible environ cinq secondes ; un appui à l’extérieur la ferme et atteint quand même l’application en dessous.</p>
+    <p>De là, passez la capture à une autre application : capturez ici, changez, déposez là-bas.</p>
+    <p>Sphere rend exactement ce qu’elle a capturé : aucune réécriture, aucun résumé. Direct text, qui lit l’écran via l’API d’accessibilité d’Android plutôt que les pixels, est optionnel, expérimental, désactivé par défaut et soumis à un consentement séparé.</p>
+  </section>
 
-<p>REC transforme ce qu’il enregistre en texte consultable sur votre téléphone ; les autres captures reviennent en images (Image / Open / Share). Les captures sont traitées sur votre téléphone par défaut. Chaque fonction Sphere Cloud demande avant d’envoyer quoi que ce soit pour la première fois. Pas de publicité, pas d’analyse, pas de pistage.</p>
+  <section class="story" id="controls">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Chaque appui est délibéré.</h2>
+    <p class="gk-lead">Les mêmes glyphes marquent chaque section et se placent dans le coin de chaque démo, pour que le visiteur apprenne l’application sans le son.</p>
+    <div class="g-grid">
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="22" cy="20" r="10" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/></circle><circle cx="42" cy="20" r="10" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/></circle><circle cx="22" cy="20" r="5.5" fill="currentColor"/></circle><circle cx="42" cy="20" r="5.5" fill="currentColor"/></circle></svg><h3>Double-tapez la sphère au repos</h3><p>Elle prend une capture d’écran. Un simple appui au repos ne fait rien, c’est voulu.</p><small>Un léger tick haptique quand le premier appui est détecté</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="32" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/></circle><circle cx="32" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4"/></circle><circle cx="32" cy="20" r="6" fill="currentColor"/></circle></svg><h3>Appui long</h3><p>Ouvre les outils : Rescue, REC et Auto-scroll, avec Settings et Close.</p><small>Les outils jaillissent autour de la sphère</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-sphere)"><circle cx="12" cy="20" r="6" fill="currentColor"/></circle><path d="M21 20 H40" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/></path><path d="M38 16 L43 20 L38 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></path><circle cx="53" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/></circle></svg><h3>Faites-la glisser sur la cible du bas</h3><p>Lance Auto capture, une longue capture d’écran assemblée sans les mains. La sphère retourne à l’endroit où elle était posée.</p><small>Ni REC, ni Auto-scroll</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><path d="M8 34 H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/></path><circle cx="32" cy="17" r="10" fill="none" stroke="#2F7A55" stroke-opacity="0.4" stroke-width="1.4"/></circle><circle cx="32" cy="17" r="5.5" fill="#2F7A55"/></circle></svg><h3>Un appui, pendant l’exécution</h3><p>Done. Termine Rescue, Auto capture ou REC.</p><small>Son retour Done propre</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><path d="M8 34 H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/></path><circle cx="22" cy="17" r="10" fill="none" stroke="#8A3B2E" stroke-opacity="0.4" stroke-width="1.4"/></circle><circle cx="42" cy="17" r="10" fill="none" stroke="#8A3B2E" stroke-opacity="0.4" stroke-width="1.4"/></circle><circle cx="22" cy="17" r="5.5" fill="#8A3B2E"/></circle><circle cx="42" cy="17" r="5.5" fill="#8A3B2E"/></circle></svg><h3>Deux appuis, pendant l’exécution</h3><p>Cancel. Stoppe et abandonne.</p><small>Son retour Cancel propre, pour qu’un appui mal lu ne coûte jamais de travail</small></div>
+      <div class="g-card"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 64 40" style="color:var(--c-rec)"><rect x="4" y="17" width="56" height="6" rx="3" fill="currentColor" fill-opacity="0.25"/></rect><rect x="4" y="17" width="34" height="6" rx="3" fill="currentColor"/></rect><rect x="27" y="11" width="22" height="18" rx="9" fill="#FFFFFF" stroke="currentColor" stroke-width="1.6"/></rect><rect x="34.5" y="16" width="2.4" height="8" rx="1" fill="currentColor"/></rect><rect x="39.2" y="16" width="2.4" height="8" rx="1" fill="currentColor"/></rect></svg><h3>Glissez le pouce · tapez-le</h3><p>Le glissement règle la vitesse de REC de 0 à 10. Un appui délibéré met en pause ou reprend défilement et enregistrement ensemble.</p><small>La barre peut être déplacée, comme la sphère</small></div>
+    </div>
+    <ul class="key">
+      <li><b>Au repos :</b> un double-tap capture ; un appui simple ne fait rien.</li>
+      <li><b>Appui long :</b> les outils : Rescue, REC, Auto-scroll et Tools.</li>
+      <li><b>Pendant Rescue, Auto capture ou REC :</b> un appui termine (Done), deux appuis annulent.</li>
+      <li><b>La barre Cancel/Done</b> fait les deux visiblement, et c’est la voie accessible (TalkBack).</li>
+      <li><b>Les appuis sont délibérément fermes :</b> un léger tick haptique quand le premier appui est détecté, et des retours Done et Cancel distincts, pour ne jamais perdre un travail à un appui mal lu.</li>
+      <li><b>Sons :</b> un son d’auto-scroll et un signal de fin de traitement, chacun désactivable dans Settings.</li>
+    </ul>
+  </section>
+    <p>Voici l’interface même de Sphere, tirée du design de l’application : la sphère avec votre initiale, ses outils, la petite fenêtre après une capture, la barre de vitesse et la barre Cancel/Done. Essayez-la comme vous le feriez sur votre téléphone.</p>
+    <p>L’aperçu interactif se trouve sur la <a href="../">page d’accueil</a>.</p>
+<ul class="ui-list">
+          <li><b>Double-tapez</b>  la sphère : la fenêtre de capture, puis Framing.</li>
+          <li><b>Appuyez sans relâcher</b> : les outils s’ouvrent autour.</li>
+          <li><b>Tapez une fois</b> : rien ne se passe, c’est voulu.</li>
+          <li>Pendant qu’un outil tourne : <b>un appui</b>  vaut Done, <b>deux appuis</b>  Cancel.</li>
+        </ul>
+  </section>
 
-<h2>Une nouvelle couleur chaque jour</h2>
-<p>Le thème du jour est généré, pas choisi dans une liste. La couleur de la sphère vient du jour de l’année : sa teinte est le numéro du jour multiplié par l’angle d’or (137,50776 degrés ; un 137,5 arrondi se répéterait tous les 144 jours), dessiné en OKLCH, pour que chacun des 365 jours de l’année ait sa propre couleur. Aucun jour ne se ressemble, et une même date se ressemble d’une année sur l’autre.</p>
-<p>Le reste de la coque suit cette teinte à décalages fixes : Rescue à 120 degrés, Auto-scroll à 240, le bouton d’enregistrement à 300, et les petits outils prennent le complément à 180, adouci.</p>
-<p>Night desk est un ensemble de matériaux fixe : verre cerclé émeraude et laiton poli, comme une lampe de banquier sur un bureau sombre. Il ne change jamais selon le jour. Le suivi du téléphone associe le mode clair à Day et le mode sombre à Night desk, et le nouveau thème s’applique dès que vous choisissez.</p>
+  <section class="story" id="rec">
+    <h2><span class="g-dot" style="--acc:var(--c-rec)" aria-hidden="true"></span>REC : enregistrez un long fil, gardez les mots.</h2>
+    <p>Appuyez sans relâcher sur la sphère et choisissez REC. Sphere explique ce qui va se produire dans son propre design, puis Android demande le consentement pour l’enregistrement d’écran. L’enregistrement tourne avec la sphère, une barre de vitesse et la barre Cancel/Done à l’écran, et l’auto-scroll est déjà lancé.</p>
+    <p>REC est fait pour les grandes captures : longs fils et beaucoup de texte. La barre de vitesse règle le rythme de 0 à 10. L’astuce de première utilisation de l’application recommande la vitesse 10 pour des résultats plus rapides sur les longs fils qui défilent, et note qu’un défilement plus lent allonge le traitement.</p>
+    <p>À vitesse 0, vous faites défiler vous-même pendant que l’enregistrement continue. Le pouce ovale réunit pause et lecture : un appui délibéré met en pause ou reprend défilement et enregistrement ensemble, et faire glisser le pouce change la vitesse. La barre de vitesse se repositionne comme la sphère, avec une zone de glissement généreuse.</p>
+    <p>Terminez d’un seul appui (Done) ou avec la barre Cancel/Done. Le traitement suit comme une phase à part, avec un court signal sonore vers la fin. Le résultat arrive dans une notification proposant Text / Open / Share.</p>
+    <div class="recx" id="recx" role="group" aria-label="Interactive REC illustration with invented content">
+      <div class="recx-cols">
+        <div class="recx-side">
+          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-rec)" aria-hidden="true"></span>REC · enregistrement d’écran</span>
+          <ol class="recx-steps" id="recx-steps"></ol>
+        </div>
+        <div class="recx-mid">
+          <div class="recx-phone">
+            <div class="recx-screen">
+              <div class="recx-head"><span>Plans de cuisine</span><span class="recx-chip" id="recx-chip">Enregistrement</span></div>
+              <div class="recx-scroll" id="recx-scroll" tabindex="0" aria-label="Le fil en cours d’enregistrement. À vitesse 0, faites-le défiler avec votre molette.">
+                <div class="recx-msgs" id="recx-msgs"></div>
+              </div>
+              <div class="recx-ball" id="recx-ball" aria-hidden="true"></div>
+              <div class="recx-manual" id="recx-manual" hidden>Vitesse 0 : vous faites défiler à la main. L’enregistrement continue.</div>
+              <div class="recx-bar" id="recx-bar">
+                <div class="recx-track">
+                  <div class="recx-fill" id="recx-fill"></div>
+                  <div class="recx-thumb" id="recx-thumb"><span></span><span></span></div>
+                </div>
+                <input type="range" class="recx-range" id="recx-speed" min="0" max="10" step="1" value="5" aria-label="Vitesse REC, de 0 à 10">
+              </div>
+              <div class="recx-pill" id="recx-pill"><span class="recx-pill-dot" aria-hidden="true"></span><span class="recx-pill-t">REC</span>
+                <button type="button" id="recx-cancel">Cancel</button><button type="button" id="recx-done">Done</button>
+              </div>
+              <div class="recx-proc" id="recx-proc" hidden>
+                <div class="recx-proc-card"><strong>Traitement</strong><p>L’enregistrement est terminé. Lire les mots est une étape à part, sur le téléphone. Un court son retentit vers la fin.</p><div class="recx-shimmer" aria-hidden="true"></div></div>
+              </div>
+              <div class="recx-text" id="recx-text" hidden>
+                <div class="recx-ncard">
+                  <div class="recx-nhead"><span class="recx-nball" aria-hidden="true"></span><span>Sphere · REC</span></div>
+                  <strong>Rénovation cuisine : carrelage, budget et dates</strong>
+                  <div class="recx-nacts"><span>Text</span><span>Open</span><span>Share</span></div>
+                </div>
+                <div class="recx-lines" id="recx-lines"></div>
+              </div>
+            </div>
+          </div>
+          <span class="recx-label">Illustration au contenu inventé. Vitesse non réelle.</span>
+        </div>
+        <div class="recx-try">
+          <div class="recx-num"><strong id="recx-num" aria-live="polite">5</strong><span id="recx-num-l">vitesse, de 0 à 10</span></div>
+          <p>Faites glisser le pouce ovale pour changer le rythme. Tapez-le une fois pour mettre en pause ou reprendre. Ramenez-le à 0 et faites défiler le fil vous-même ; l’enregistrement continue.</p>
+          <div class="recx-tip"><strong>D’après l’astuce de première utilisation de l’application</strong><p>La vitesse 10 donne des résultats plus rapides sur les longs fils qui défilent. Un défilement plus lent allonge le traitement.</p></div>
+          <div class="recx-btns" id="recx-btns"></div>
+        </div>
+      </div>
+    </div>
+    <figure class="demo-frame" data-demo="D3">
+      <span class="df-title">Démo · REC, l’animation prioritaire</span>
+      <video class="df-vid" data-demo-id="D3" src="../../assets/anim/D3.mp4" poster="../../assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, enregistrement d’écran"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">31 secondes.</span>
+    </figure>
+  </section>
 
-<h2>Honnête par conception</h2>
-<p>Sphere rend exactement ce qu’elle a capturé : aucune réécriture, aucun résumé. Direct text, qui lit l’écran via l’API d’accessibilité d’Android plutôt que les pixels, est optionnel, expérimental, désactivé par défaut et soumis à un consentement séparé.</p>
+  <section class="story" id="three-ways">
+    <h2>Trois chemins vers le bas d’une page.</h2>
+    <p>Trois outils différents partagent le même défilement ; les voici côte à côte.</p>
+    <div class="tw-grid">
+      <div class="tw-card" style="--acc:var(--c-scroll)">
+        <div class="tw-head"><h3>Auto-scroll</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-scroll)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-scroll);border-bottom:3px solid var(--c-scroll);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></path></svg>
+          <div style="width:84px;height:110px;border-radius:11px;border:2px dashed #A39EA8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#6E6973;text-align:center">Rien<br>d’enregistré</div>
+        </div>
+        <dl class="tw-dl"><dt>Départ</dt><dd>Appui long, choisissez Auto-scroll</dd><dt>Déplace</dt><dd>Fait défiler la page pour vous</dd><dt>Enregistre</dt><dd>Rien. C’est une aide à la lecture.</dd><dt>À utiliser pour</dt><dd>Lire une longue page sans votre pouce</dd></dl>
+      </div>
+      <div class="tw-card" style="--acc:var(--c-sphere)">
+        <div class="tw-head"><h3>Auto capture</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-sphere)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-sphere);border-bottom:3px solid var(--c-sphere);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></path></svg>
+          <div style="width:56px;display:flex;flex-direction:column;gap:2px"><div style="height:40px;border-radius:6px 6px 1px 1px;background:var(--c-sphere);opacity:.9"></div><div style="height:40px;background:var(--c-sphere);opacity:.7"></div><div style="height:40px;background:var(--c-sphere);opacity:.55"></div><div style="height:40px;border-radius:1px 1px 6px 6px;background:var(--c-sphere);opacity:.4"></div></div>
+        </div>
+        <dl class="tw-dl"><dt>Départ</dt><dd>Faites glisser la sphère sur sa cible en bas</dd><dt>Déplace</dt><dd>Fait défiler et assemble les écrans au fil de l’eau ; la sphère retourne ensuite à sa place</dd><dt>Enregistre</dt><dd>Une longue capture d’écran assemblée</dd><dt>À utiliser pour</dt><dd>Une longue page que vous voulez en image</dd></dl>
+      </div>
+      <div class="tw-card" style="--acc:var(--c-rec)">
+        <div class="tw-head"><h3>REC</h3><span class="tw-ball" aria-hidden="true"></span></div>
+        <div class="tw-art" aria-hidden="true">
+          <div class="tw-phone"><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:70%"></div><div class="tw-l" style="width:84%"></div><div class="tw-l" style="width:60%"></div><div class="tw-l" style="width:88%"></div><div class="tw-l" style="width:66%"></div><div class="tw-l" style="width:80%"></div><div class="tw-l" style="width:52%"></div><div style="position:absolute;right:6px;top:34px;bottom:26px;width:3px;border-radius:2px;background:var(--c-rec)"></div><div style="position:absolute;right:1px;bottom:14px;width:13px;height:13px;border-right:3px solid var(--c-rec);border-bottom:3px solid var(--c-rec);transform:rotate(45deg)"></div></div>
+          <svg width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H28 M22 4 L29 10 L22 16" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></path></svg>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:38px;border-radius:6px;border:3px solid var(--c-rec);display:flex;justify-content:space-around;align-items:center;padding:0 4px"><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span><span style="width:7px;height:7px;border-radius:2px;background:var(--c-rec)"></span></div><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1 V13 M2 9 L7 14 L12 9" fill="none" stroke="#1d1c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></path></svg><div style="width:64px;height:50px;border-radius:6px;background:#fff;border:2px solid #1d1c1e;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:19px">Aa</div></div>
+        </div>
+        <dl class="tw-dl"><dt>Départ</dt><dd>Appui long, choisissez REC, acceptez le consentement d’Android</dd><dt>Déplace</dt><dd>Auto-scroll à votre rythme, de 0 à 10, ou à la main à 0</dd><dt>Enregistre</dt><dd>Un enregistrement, puis ses mots en texte</dd><dt>À utiliser pour</dt><dd>Longs fils denses en texte</dd></dl>
+      </div>
+    </div>
+    <p>Auto-scroll ne capture rien. Auto capture fait une longue capture d’écran. REC enregistre, puis donne le texte.</p>
+    <figure class="demo-frame" data-demo="D4 D5">
+      <span class="df-title">Démo · Auto capture et Auto-scroll</span>
+            <div class="df-vids"><div class="df-col"><video class="df-vid" data-demo-id="D4" src="../../assets/anim/D4.mp4" poster="../../assets/anim/D4.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div><div class="df-col"><video class="df-vid" data-demo-id="D5" src="../../assets/anim/D5.mp4" poster="../../assets/anim/D5.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div></div>
+      <span class="df-note">Deux démos, 17 et 12,5 secondes.</span>
+    </figure>
+  </section>
 
-<h2>Votre compte</h2>
-<p>Sphere exige un compte avant de pouvoir capturer. La connexion passe par Firebase Authentication ; vos captures elles-mêmes restent sur votre téléphone. Vous pouvez supprimer votre compte depuis Settings à tout moment.</p>
+  <section class="story" id="projects">
+    <span class="recx-eyebrow">Projets</span>
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Vos captures, classées par projet.</h2>
+    <p>Sphere enregistre chaque capture dans un dossier de projet, avec son image et son texte. Quand Sphere ne sait pas à quel projet une capture appartient, elle l’enregistre dans un dossier nommé « Uncertain project’s capture » pour que vous l’examiniez.</p>
+    <p>Les fichiers déjà présents sur votre téléphone ne sont jamais déplacés ni supprimés par Sphere.</p>
+    <div class="proj-tree" role="img" aria-label="Folder tree: Download, then Sphere, then the account folder Alex, with the project folders Deliveries, Kitchen plans, and Uncertain project&rsquo;s capture for review">
+      <div class="pt-row pt-root"><span class="pt-fold" aria-hidden="true"></span>Download</div>
+      <div class="pt-row pt-n1"><span class="pt-fold" aria-hidden="true"></span>Sphere</div>
+      <div class="pt-row pt-n2 pt-acct"><span class="pt-fold" aria-hidden="true"></span>Alex <small>Le dossier de votre compte</small></div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>Livraisons <small>2 fichiers</small></div>
+      <div class="pt-row pt-n4 pt-file">Bon de livraison du fournisseur – date et seconde livraison.png</div>
+      <div class="pt-row pt-n4 pt-file">Bon de livraison du fournisseur – date et seconde livraison.txt</div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>Plans de cuisine <small>3 fichiers</small></div>
+      <div class="pt-row pt-n4 pt-file">Plans de cuisine – ordre des travaux et dates.txt</div>
+      <div class="pt-row pt-n4 pt-file">Échantillons de carrelage – vert mat.png</div>
+      <div class="pt-row pt-n4 pt-file">Échantillons de carrelage – vert mat.txt</div>
+      <div class="pt-row pt-n3 pt-proj pt-uncertain"><span class="pt-fold" aria-hidden="true"></span>Uncertain project&rsquo;s capture <small>À examiner par vous</small></div>
+      <div class="pt-row pt-n4 pt-file">Horaires de train – Lyon à Annecy.png</div>
+      <div class="pt-row pt-n4 pt-file">Horaires de train – Lyon à Annecy.txt</div>
+    </div>
+    <span class="recx-label">Dossiers et titres d’exemple inventés. Les titres viennent de ce qui a été capturé, pas de la date.</span>
+  </section>
 
-<footer>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="../privacy/">Politique de confidentialité</a> &middot; <a href="../deletion/">Supprimer votre compte</a></footer>
+  <section class="story" id="results">
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Vos captures, votre dossier.</h2>
+    <p>Les résultats arrivent en notifications avec des actions : les captures REC proposent Text / Open / Share ; les autres proposent Image / Open / Share. Le volet de notifications reste toujours la voie de secours vers une capture.</p>
+    <p>Les captures s’enregistrent en fichiers ordinaires dans Download/Sphere, un sous-dossier par compte, avec des titres tirés de leur contenu plutôt que de dates. Les fichiers déjà présents sur votre téléphone ne sont jamais déplacés ni supprimés par l’application.</p>
+    <p>Chaque projet a son propre dossier. Les titres viennent de ce que vous avez capturé, pas de la date.</p>
+    <p>Deux sons vous disent ce que fait Sphere : un pendant qu’elle fait défiler, un quand elle termine. Vous pouvez désactiver chacun dans Settings.</p>
+    <p>Passer une capture à une autre application est toujours votre geste délibéré.</p>
+    <p>Direct text, qui lit l’écran via l’API d’accessibilité d’Android plutôt que les pixels, est optionnel, expérimental, désactivé par défaut et soumis à un consentement séparé.</p>
+    <figure class="demo-frame" data-demo="D6">
+      <span class="df-title">Démo · Résultats et transfert</span>
+      <video class="df-vid" data-demo-id="D6" src="../../assets/anim/D6.mp4" poster="../../assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: résultats et transfert"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">17 secondes.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="framing">
+    <span class="recx-eyebrow">Framing</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Le message qui accompagne votre capture.</h2>
+    <p>Framing rédige un court message pour le prochain chatbot. Il utilise votre capture et votre projet. Vous le lisez, le modifiez si vous voulez, puis tapez Accept &amp; Copy ou Share.</p>
+    <p>Choisissez sa longueur : Brief, Standard, Detailed ou Comprehensive.</p>
+    <p>Votre capture ne change jamais. Framing rédige un message à part, et vous pouvez toujours copier sans lui.</p>
+    <p>Quand vous acceptez un message, Sphere l’enregistre dans le projet et met à jour le résumé du projet. Votre prochain message part avec plus de contexte.</p>
+    
+    <div class="frx" role="group" aria-label="Interactive Framing illustration with invented content">
+      <div class="frx-cols">
+        <div class="frx-card">
+          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Dev agent</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Deliveries</span></div>
+          <div class="frx-capture"><b>The capture</b><p lang="ja">&#37197;&#36865;&#20104;&#23450;&#26085;&#65306;12&#26376;18&#26085;&#12290;&#19981;&#22312;&#12398;&#22580;&#21512;&#12399;&#20877;&#37197;&#36948;&#12434;&#12372;&#20381;&#38972;&#12367;&#12384;&#12373;&#12356;&#12290;</p><small>The supplier&rsquo;s delivery note, in Japanese.</small></div>
+          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Check the supplier&rsquo;s delivery note and confirm the delivery date and what to do if nobody is in.</p></div>
+          <div class="frx-row">
+            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter message">&minus;</button>
+            <span class="frx-len" id="frx-len">Standard</span>
+            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer message">+</button>
+            <button type="button" class="frx-accept" id="frx-accept">Accept &amp; Copy</button>
+            <button type="button" class="frx-reread" id="frx-reread">&#8635; Read again</button>
+          </div>
+          <p class="frx-saved" id="frx-saved" role="status"></p>
+        </div>
+        <div class="frx-side">
+          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Essayez</span>
+          <div class="frx-desc"><strong id="frx-dlen">Standard</strong><p id="frx-ddesc">Une à trois phrases. La carte s’ouvre toujours ici.</p></div>
+          <p>− Shorter et + Longer parcourent les quatre longueurs.</p>
+          <p>↻ Read again relit la capture une fois de plus avec Sphere Cloud. Il envoie le texte de la capture et les noms de vos projets.</p>
+          <span class="recx-label">Interactive illustration. Invented chat and messages.</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="demo-frame" data-demo="F1">
+      <span class="df-title">Démo · Framing</span>
+      <video class="df-vid" data-demo-id="F1" src="../../assets/anim/F1.mp4" poster="../../assets/anim/F1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, du double-tap à Accept and Copy"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">15 secondes.</span>
+    </figure>
+  </section>
+
+  <section class="story" id="sorting">
+    <span class="recx-eyebrow">Sorting</span>
+    <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Sphere peut classer vos captures pour vous.</h2>
+    <p>Sorting place chaque capture dans le bon projet. Le mode autonome va plus loin : il classe et met en forme chaque capture tout seul. Vous gardez le contrôle, et vous pouvez le désactiver à tout moment.</p>
+    <div class="sort-card">
+      <div class="sort-head"><strong>Mode autonome</strong><span>Classe et met en forme chaque capture</span><span class="sort-switch" aria-hidden="true"><span class="sort-knob"></span></span></div>
+      <p>Une fois Sorting activé, il peut tourner en arrière-plan. Il envoie le texte d’une capture à Sphere Cloud.</p>
+    </div>
+    <span class="recx-label">L’interrupteur est dessiné comme une illustration. La vraie commande du build le remplace.</span>
+  </section>
+
+  <section class="story" id="account">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Connecté, et c’est le vôtre.</h2>
+    <p>La connexion est exigée avant de capturer : e-mail et mot de passe, ou Google. Elle passe par Firebase Authentication, un service Google. Après la première connexion, une petite carte demande comment vous appeler, une seule fois, avec votre nom Google prérempli quand il est disponible et modifiable plus tard dans Settings.</p>
+    <p>Ce nom fournit l’initiale de la sphère, dessinée comme une lettre serif, laiton sur Night desk. Vos captures s’enregistrent dans le sous-dossier de votre compte dans Download/Sphere.</p>
+    <p>Votre compte Sphere garde votre connexion, les noms de vos projets, et les messages et résumés que vous enregistrez. Vos captures restent sur votre téléphone.</p>
+    <p>Se déconnecter ou supprimer votre compte arrête la sphère et les nouvelles captures ; les fichiers déjà sur votre téléphone restent. La suppression se trouve dans Settings et est aussi honorée par e-mail.</p>
+    <figure class="demo-frame" data-demo="D7">
+      <span class="df-title">Démo · Compte et personnalisation</span>
+      <video class="df-vid" data-demo-id="D7" src="../../assets/anim/D7.mp4" poster="../../assets/anim/D7.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: compte et personnalisation"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">16,5 secondes.</span>
+    </figure>
+  </section>
+
+  <section class="today" aria-label="Today on Sphere: date, time and the day's colour">
+    <div class="today-date">
+      <div>
+        <span class="t-weekday">Aujourd’hui</span>
+        <span class="t-datelong"></span>
+      </div>
+    </div>
+    <div class="today-clockwrap">
+      <svg class="t-dial" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Horloge du jour"></svg>
+    </div>
+    <div class="today-time">
+      <span class="t-time">--:--:--</span>
+      <span class="t-tz"></span>
+    </div>
+    <div class="t-park">
+      <div class="t-park-circle"></div>
+      <span>Garez votre sphère ici</span>
+    </div>
+    <div class="today-palette">
+      <span class="t-label">Palette du jour</span>
+      <div class="t-chips"></div>
+    </div>
+    <div class="today-meta">
+      <span class="t-dayhue"></span>
+      <span class="t-testlabel"></span>
+    </div>
+    <div class="t-streak" aria-hidden="true"></div>
+    <noscript><p class="t-tz" style="text-align:center">Activez JavaScript pour voir l’horloge et la couleur du jour.</p></noscript>
+  </section>
+
+  <section class="story">
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Une nouvelle couleur chaque jour</h2>
+    <p>Le thème du jour est généré, pas choisi dans une liste. La couleur de la sphère vient du jour de l’année : sa teinte est le numéro du jour multiplié par l’angle d’or (137,50776 degrés), dessiné en OKLCH, pour que chacun des 365 jours de l’année ait sa propre couleur. Aucun jour ne se ressemble, et une même date se ressemble d’une année sur l’autre.</p>
+    <p>Night desk est un ensemble de matériaux fixe : verre cerclé émeraude et laiton poli, comme une lampe de banquier sur un bureau sombre. Il ne change jamais selon le jour. Le cadran ci-dessus montre la palette du jour aux décalages réels de la coque : Rescue à 120 degrés, Auto-scroll à 240, le bouton d’enregistrement à 300, Tools au complément à 180, adouci.</p>
+  </section>
+
+  <section class="story" id="languages">
+    <span class="recx-eyebrow">Langues</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Capturer dans beaucoup de langues.</h2>
+    <p>Sphere lit plusieurs langues sur votre téléphone. Avec Cloud reading activé, elle en lit beaucoup plus, et le texte enregistré garde la langue entière. Sans lui, le texte enregistré ne garde que les langues que votre téléphone sait lire.</p>
+    <p>Cloud reading lit aussi l’écriture manuscrite. Il envoie l’image de la capture à Sphere Cloud, et il demande d’abord.</p>
+    <p>Framing rédige dans la langue de la capture, ou dans une langue que vous choisissez. Les langues ont leur place dans Settings.</p>
+  </section>
+
+  <section class="story">
+    <span class="recx-eyebrow">Pas encore dans Sphere</span>
+    <h2>Ce qui vient ensuite</h2>
+    <p>Les mots de Sphere suivront la langue de votre téléphone, une langue à la fois.</p>
+  </section>
+
+<section class="story">
+    <span class="recx-eyebrow">Confidentialité</span>
+    <p>Consentement Sphere Cloud, ce que chaque fonction envoie, compte et traitement des données : <a href="../privacy/">Lire la politique de confidentialité</a>.</p>
+  </section>
+
 </main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Bientôt sur Google Play. Android 11 ou plus récent. Sans publicité, sans analyse, sans pistage.</p>
+    <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="./">À propos de Sphere</a> &middot; <a href="../privacy/">Politique de confidentialité</a> &middot; <a href="../deletion/">Supprimer votre compte</a> &middot; <a href="../waitlist-notice/">Avis de liste d’attente</a></p>
+  </div>
+</footer>
+<script src="../../assets/js/sphere.js" defer></script>
+<script src="../../assets/js/today.js" defer></script>
+<script src="../../assets/js/interactions.js" defer></script>
 <script>
 (function(){
   var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
