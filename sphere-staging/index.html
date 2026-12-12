@@ -778,7 +778,7 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
   var nightBall='radial-gradient(circle at 34% 28%,#A8F2CF 0%,#1C9A68 38%,#05291B 100%)';
   $('ui-msgs').innerHTML=I_BASE.concat(I_BASE).map(function(t,i){return '<div style="display:flex;justify-content:'+(i%2?'flex-end':'flex-start')+'"><div class="ui-m" id="um'+i+'">'+t+'</div></div>';}).join('');
   function say(t){clearTimeout(say.t);$('ui-toast').textContent=t;$('ui-toast').hidden=false;clearTimeout(say.x);say.x=setTimeout(function(){$('ui-toast').hidden=true;},1900);}
-  function setMode(m){clearTimeout(setMode.p);iS.mode=m;uiRender();if(m==='framing'&&iS.flen==null)iS.flen=1;if(m==='popup')setMode.p=setTimeout(function(){if(iS.mode==='popup')setMode('framing');},2600);else if(m==='framing')setMode.p=setTimeout(function(){if(iS.mode==='framing')setMode('idle');},2600);}
+  function setMode(m){clearTimeout(setMode.p);iS.mode=m;if(m==='framing'&&iS.flen==null)iS.flen=1;uiRender();if(m==='popup')setMode.p=setTimeout(function(){if(iS.mode==='popup')setMode('framing');},2600);else if(m==='framing')setMode.p=setTimeout(function(){if(iS.mode==='framing')setMode('idle');},2600);}
   function taps(n){var m=iS.mode;var running=m==='rec'||m==='rescue'||m==='scroll';
     if(running){if(n===1){setMode('idle');say('Done. Saved to Download/Sphere.');}else{setMode('idle');say('Cancelled. Nothing kept.');}return;}
     if(m==='framing'){setMode('idle');return;}
