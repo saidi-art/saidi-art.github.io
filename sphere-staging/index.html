@@ -34,6 +34,11 @@
   .demo-frame .df-note{font-size:.85rem;color:var(--ink2)}
   .df-vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
   .demo-frame video.df-vid{width:min(272px,86%);aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:14px;background:#0c1310}
+  .demo-frame .df-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .demo-frame .df-cap{font-size:.92rem;color:var(--ink);min-height:1.3em;max-width:272px}
+  .demo-frame .df-faster{font-size:.78rem;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
+  .demo-frame .df-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem;color:var(--ink2);text-align:left;max-width:272px}
+  .demo-frame .df-steps li{margin:2px 0}
   .ways{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin:14px 0 4px}
   .way{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
   .way h3{margin:0 0 6px}
@@ -368,8 +373,10 @@ window.SPHUE=hue;window.SPHN=n;
     <p>From there, hand the capture into another app: capture here, switch, drop there.</p>
     <figure class="demo-frame" data-demo="D1">
       <span class="df-title">Demo &middot; Quick capture and handoff</span>
-      <video class="df-vid" src="assets/anim/D1.mp4" poster="assets/anim/D1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: quick capture and handoff"></video>
-      <span class="df-note">21 seconds.</span>
+      <video class="df-vid" data-demo-id="D1" src="assets/anim/D1.mp4" poster="assets/anim/D1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: quick capture and handoff"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">18.5 seconds.</span>
     </figure>
   </section>
 
@@ -379,8 +386,10 @@ window.SPHUE=hue;window.SPHN=n;
     <p>Sphere hands over exactly what it captured: no rewriting, no summaries.</p>
   <figure class="demo-frame" data-demo="D2">
       <span class="df-title">Demo &middot; Rescue chat</span>
-      <video class="df-vid" src="assets/anim/D2.mp4" poster="assets/anim/D2.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Rescue chat"></video>
-      <span class="df-note">23.5 seconds, partly sped up.</span>
+      <video class="df-vid" data-demo-id="D2" src="assets/anim/D2.mp4" poster="assets/anim/D2.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Rescue chat"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">20.5 seconds.</span>
     </figure>
   </section>
 
@@ -440,8 +449,10 @@ window.SPHUE=hue;window.SPHN=n;
     </div>
     <figure class="demo-frame" data-demo="D3">
       <span class="df-title">Demo &middot; REC, the priority animation</span>
-      <video class="df-vid" src="assets/anim/D3.mp4" poster="assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, screen recording"></video>
-      <span class="df-note">35 seconds, partly sped up.</span>
+      <video class="df-vid" data-demo-id="D3" src="assets/anim/D3.mp4" poster="assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, screen recording"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">31 seconds.</span>
     </figure>
   </section>
 
@@ -480,8 +491,8 @@ window.SPHUE=hue;window.SPHN=n;
     <p>Auto-scroll captures nothing. Auto capture makes a long screenshot. REC records, then gives text.</p>
     <figure class="demo-frame" data-demo="D4 D5">
       <span class="df-title">Demo &middot; Auto capture and Auto-scroll</span>
-      <div class="df-vids"><video class="df-vid" src="assets/anim/D4.mp4" poster="assets/anim/D4.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><video class="df-vid" src="assets/anim/D5.mp4" poster="assets/anim/D5.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video></div>
-      <span class="df-note">Two demos, 20 and 15.5 seconds; Auto capture is partly sped up..</span>
+            <div class="df-vids"><div class="df-col"><video class="df-vid" data-demo-id="D4" src="assets/anim/D4.mp4" poster="assets/anim/D4.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div><div class="df-col"><video class="df-vid" data-demo-id="D5" src="assets/anim/D5.mp4" poster="assets/anim/D5.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div></div>
+      <span class="df-note">Two demos, 17 and 12.5 seconds.</span>
     </figure>
   </section>
 
@@ -543,7 +554,9 @@ window.SPHUE=hue;window.SPHN=n;
 
     <figure class="demo-frame" data-demo="F1">
       <span class="df-title">Demo &middot; Framing</span>
-      <video class="df-vid" src="assets/anim/F1.mp4" poster="assets/anim/F1.png" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, from double-tap to Accept and Copy"></video>
+      <video class="df-vid" data-demo-id="F1" src="assets/anim/F1.mp4" poster="assets/anim/F1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, from double-tap to Accept and Copy"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
       <span class="df-note">15 seconds.</span>
     </figure>
   </section>
@@ -633,8 +646,10 @@ window.SPHUE=hue;window.SPHN=n;
     <p>Direct text, which reads the screen through Android's accessibility API instead of the pixels, is optional, experimental, off by default and separately consented.</p>
     <figure class="demo-frame" data-demo="D6">
       <span class="df-title">Demo &middot; Results and handoff</span>
-      <video class="df-vid" src="assets/anim/D6.mp4" poster="assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: results and handoff"></video>
-      <span class="df-note">20 seconds.</span>
+      <video class="df-vid" data-demo-id="D6" src="assets/anim/D6.mp4" poster="assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: results and handoff"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">17 seconds.</span>
     </figure>
   </section>
 
@@ -646,8 +661,10 @@ window.SPHUE=hue;window.SPHN=n;
     <p>Signing out or deleting your account stops the sphere and new captures; capture files already on your phone stay. Deletion lives in Settings and is also honoured by email.</p>
     <figure class="demo-frame" data-demo="D7">
       <span class="df-title">Demo &middot; Account and personalisation</span>
-      <video class="df-vid" src="assets/anim/D7.mp4" poster="assets/anim/D7.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: account and personalisation"></video>
-      <span class="df-note">19.5 seconds.</span>
+      <video class="df-vid" data-demo-id="D7" src="assets/anim/D7.mp4" poster="assets/anim/D7.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: account and personalisation"></video>
+      <span class="df-cap" aria-live="polite"></span>
+      <span class="df-faster" hidden></span>
+      <span class="df-note">16.5 seconds.</span>
     </figure>
   </section>
 
@@ -880,6 +897,43 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
       if(en.isIntersecting&&!rmMotion){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});
     vids.forEach(function(v){vio.observe(v);});
   }
+</script>
+<script>
+(function(){
+  var V=[].slice.call(document.querySelectorAll('video.df-vid[data-demo-id]'));
+  if(!V.length)return;
+  fetch('assets/anim/sphere-demo-strings.en.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.demos)return;
+    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bt=(j.shared&&j.shared.badge_faster)||'Shown faster than real time';
+    V.forEach(function(v){
+      var d=j.demos[v.getAttribute('data-demo-id')]; if(!d)return;
+      if(d.alt)v.setAttribute('aria-label',d.alt);
+      var box=v.parentNode;
+      var cap=box.querySelector('.df-cap'),badge=box.querySelector('.df-faster');
+      if(rm){
+        if(cap)cap.parentNode.removeChild(cap);
+        if(badge)badge.parentNode.removeChild(badge);
+        var ul=document.createElement('ul');ul.className='df-steps';
+        (d.steps||[]).forEach(function(s){var t=s.text||'';if(t.indexOf('{{')===0)return;var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+        box.appendChild(ul);
+        return;
+      }
+      if(!cap)return;
+      if(badge)badge.textContent=bt;
+      function tick(){
+        var t=v.currentTime||0,txt='',fast=false;
+        (d.steps||[]).forEach(function(s){var st=s.text||'';if(st.indexOf('{{')===0)return;if(t>=s.start&&t<s.end)txt=st;});
+        (d.faster||[]).forEach(function(f){if(t>=f[0]&&t<f[1])fast=true;});
+        if(cap.textContent!==txt)cap.textContent=txt;
+        if(badge)badge.hidden=!fast;
+      }
+      v.addEventListener('timeupdate',tick);
+      v.addEventListener('seeked',tick);
+      tick();
+    });
+  }).catch(function(){});
+})();
 </script>
 <script>
 (function(){
