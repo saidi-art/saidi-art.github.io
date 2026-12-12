@@ -327,7 +327,7 @@ window.SPHUE=hue;window.SPHN=n;
           <button type="button" class="ui-btn ui-pillbtn" id="ui-day" aria-pressed="false">Day &middot; today&rsquo;s colour</button>
         </div>
         <ul class="ui-list">
-          <li><b>Double-tap</b> the sphere: the capture popup.</li>
+          <li><b>Double-tap</b> the sphere: the capture popup, then Framing.</li>
           <li><b>Press and hold</b>: the tools open around it.</li>
           <li><b>Tap once</b>: nothing happens, on purpose.</li>
           <li>While a tool runs: <b>one tap</b> is Done, <b>two taps</b> Cancel.</li>
@@ -344,6 +344,7 @@ window.SPHUE=hue;window.SPHN=n;
           <div class="ui-glow" id="ui-glow" aria-hidden="true"></div>
           <div id="ui-tools" hidden></div>
           <div id="ui-popup" hidden></div>
+          <div id="ui-framing" hidden style="position:absolute;left:0;top:0;right:0;bottom:0"></div>
           <button type="button" class="ui-sphere" id="ui-sphere" aria-label="Sphere: double-tap to capture, press and hold for tools"><span id="ui-letter">Y</span></button>
           <div id="ui-bar" hidden><div class="ui-bar"><div class="ui-barfill" id="ui-barfill"></div></div><div class="ui-thumb2" id="ui-thumb2"><span></span><span></span></div></div>
           <div class="ui-pill" id="ui-pill" hidden><span class="ui-pill-dot" id="ui-pill-dot"></span><span class="ui-pill-t"><strong id="ui-pill-t">REC</strong><small id="ui-pill-s">recording</small></span><button type="button" id="ui-cancel">Cancel</button><button type="button" id="ui-done">Done</button></div>
@@ -539,6 +540,12 @@ window.SPHUE=hue;window.SPHN=n;
         </div>
       </div>
     </div>
+
+    <figure class="demo-frame" data-demo="F1">
+      <span class="df-title">Demo &middot; Framing</span>
+      <video class="df-vid" src="assets/anim/F1.mp4" poster="assets/anim/F1.png" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, from double-tap to Accept and Copy"></video>
+      <span class="df-note">15 seconds.</span>
+    </figure>
   </section>
 
   <section class="story" id="sorting">
@@ -764,15 +771,17 @@ var ui=$('ui-sphere');
 if(ui){
   var iS={theme:'night',mode:'idle',toast:'',offset:0,held:false,count:0};
   var loopI=I_BASE.length*48;
-  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away.',['Image','Text','Open','Share']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
+  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away.',['Image','Text','Open','Share']],
+framing:['The framing card','Framing drafts a short message from the capture. Pick a length, read it, then Accept & Copy saves it in the project. Framing uses Sphere Cloud, and asks before it first sends anything.',['Brief','Standard','Detailed','Accept & Copy']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
   var gold='radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)';
   var emer='radial-gradient(circle at 35% 30%,#4FC994 0%,#17865A 45%,#0A4D33 100%)';
   var nightBall='radial-gradient(circle at 34% 28%,#A8F2CF 0%,#1C9A68 38%,#05291B 100%)';
   $('ui-msgs').innerHTML=I_BASE.concat(I_BASE).map(function(t,i){return '<div style="display:flex;justify-content:'+(i%2?'flex-end':'flex-start')+'"><div class="ui-m" id="um'+i+'">'+t+'</div></div>';}).join('');
   function say(t){clearTimeout(say.t);$('ui-toast').textContent=t;$('ui-toast').hidden=false;clearTimeout(say.x);say.x=setTimeout(function(){$('ui-toast').hidden=true;},1900);}
-  function setMode(m){clearTimeout(setMode.p);iS.mode=m;uiRender();if(m==='popup')setMode.p=setTimeout(function(){if(iS.mode==='popup'){iS.mode='idle';uiRender();}},5000);}
+  function setMode(m){clearTimeout(setMode.p);iS.mode=m;uiRender();if(m==='framing'&&iS.flen==null)iS.flen=1;if(m==='popup')setMode.p=setTimeout(function(){if(iS.mode==='popup')setMode('framing');},2600);else if(m==='framing')setMode.p=setTimeout(function(){if(iS.mode==='framing')setMode('idle');},2600);}
   function taps(n){var m=iS.mode;var running=m==='rec'||m==='rescue'||m==='scroll';
     if(running){if(n===1){setMode('idle');say('Done. Saved to Download/Sphere.');}else{setMode('idle');say('Cancelled. Nothing kept.');}return;}
+    if(m==='framing'){setMode('idle');return;}
     if(m==='tools'){setMode('idle');return;}
     if(n>=2){setMode('popup');return;}
     say('A single tap does nothing, on purpose.');}
@@ -811,6 +820,21 @@ if(ui){
       pop.innerHTML=mk2('Image',[214,200],0,i1)+mk2('Text',[186,246],0,i2)+mk2('Open',[180,296],0,i3)+mk2('Share',[204,346],0,i4);
       pop.hidden=false;
     }else{pop.hidden=true;pop.innerHTML='';}
+    var fc=$('ui-framing');
+    if(m==='framing'){
+      var LEN=['Brief','Standard','Detailed','Comprehensive'];
+      var MSG='Confirm the kitchen plan. Electrician on the 3rd, then plaster, then tiles from the 9th. Tiles are 10 by 30, matte, in a straight stack, with warm grey grout.';
+      var dots='';for(var d=0;d<4;d++){dots+='<span style="width:'+(d===iS.flen?7:5)+'px;height:'+(d===iS.flen?7:5)+'px;border-radius:50%;background:'+(d===iS.flen?(night?'#D9B56E':'#17865A'):(night?'#575043':'#D8D3DE'))+'"></span>';}
+      var step=function(l,fn){return '<button type="button" class="ui-btn" data-fn="'+fn+'" aria-label="'+l+'" style="width:24px;height:24px;border-radius:50%;border:1.5px solid '+(night?'#C9A45C':'rgba(29,28,30,.22)')+';background:transparent;color:inherit;font-size:14px;line-height:1;cursor:pointer;padding:0">'+(fn==='f-plus'?'+':'&minus;')+'</button>';};
+      fc.innerHTML='<div style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:238px;border-radius:18px;padding:13px 14px 12px;box-sizing:border-box;background:'+(night?'#1E2220':'#FFFFFF')+';border:'+(night?'2px solid #C9A45C':'1.5px solid rgba(29,28,30,.12)')+';box-shadow:0 16px 34px rgba(0,0,0,'+(night?'.5':'.18')+');font-size:11.5px;line-height:1.5;color:'+(night?'#E9E4DA':'#1d1c1e')+';text-align:left">'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:7px"><span style="font-weight:700;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:'+(night?'#D9B56E':'#17865A')+'">Framing</span><span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:9px;background:'+(night?'#2A2F2C':'#F0EDE3')+';color:'+(night?'#BFB9AD':'#6B675F')+'">Kitchen plans</span></div>'
+        +'<div style="margin:0 0 9px">'+MSG+'</div>'
+        +'<div style="display:flex;align-items:center;gap:7px;margin:0 0 9px">'+step('Shorter framing','f-minus')+'<span style="display:flex;align-items:center;gap:3px">'+dots+'</span><span style="font-size:10.5px;font-weight:600">'+LEN[iS.flen]+'</span>'+step('Longer framing','f-plus')+'</div>'
+        +'<button type="button" class="ui-btn" data-fn="f-copy" style="display:block;width:100%;padding:9px 0;border:none;border-radius:999px;background:'+(night?'linear-gradient(90deg,#B8924A,#E3C27E)':'#1d1c1e')+';color:'+(night?'#1d1c1e':'#FFFFFF')+';font-weight:700;font-size:12px;cursor:pointer">Accept &amp; Copy</button>'
+        +'<div style="display:flex;justify-content:center;margin-top:8px"><button type="button" class="ui-btn" data-fn="f-again" aria-label="Read again" style="width:26px;height:26px;border-radius:50%;border:1.5px solid '+(night?'#C9A45C':'rgba(29,28,30,.22)')+';background:transparent;color:inherit;cursor:pointer;padding:0;font-size:13px">&#8635;</button></div>'
+        +'</div>';
+      fc.hidden=false;
+    }else{fc.hidden=true;fc.innerHTML='';}
     $('ui-bar').hidden=!(m==='rec'||m==='scroll');
     var recC=ok(0.66,0.17,hue+300);
     $('ui-barfill').style.background=night?'linear-gradient(90deg,#8C6B33,#E3C27E)':recC;
@@ -830,7 +854,7 @@ if(ui){
   ui.addEventListener('pointerdown',function(){iS.held=false;clearTimeout(ui.hT);ui.hT=setTimeout(function(){iS.held=true;setMode('tools');},500);});
   ui.addEventListener('pointerup',function(){clearTimeout(ui.hT);});
   ui.addEventListener('pointerleave',function(){clearTimeout(ui.hT);});
-  ui.addEventListener('click',function(){if(iS.held){iS.held=false;return;}iS.count=(iS.count||0)+1;clearTimeout(ui.tT);ui.tT=setTimeout(function(){var n=iS.count;iS.count=0;taps(n);},320);});
+  ui.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))return;if(iS.held){iS.held=false;return;}iS.count=(iS.count||0)+1;clearTimeout(ui.tT);ui.tT=setTimeout(function(){var n=iS.count;iS.count=0;taps(n);},320);});
   ui.addEventListener('contextmenu',function(e){e.preventDefault();});
   $('ui-double').onclick=function(){taps(2);};
   $('ui-hold').onclick=function(){setMode('tools');};
@@ -838,6 +862,9 @@ if(ui){
   $('ui-night').onclick=function(){iS.theme='night';uiRender();};
   $('ui-day').onclick=function(){iS.theme='day';uiRender();};
   $('ui-screen').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var fn=t.getAttribute('data-fn');if(!fn)return;
+    if(fn==='f-copy')say('Copied. Saved to the project.');
+    else if(fn==='f-again')say('Reading the capture again.');
+    else if(fn==='f-minus'||fn==='f-plus'){iS.flen=Math.max(0,Math.min(3,iS.flen+(fn==='f-plus'?1:-1)));uiRender();}
     if(fn==='noop')say('Settings live in the app.');
     else if(fn==='close')setMode('idle');
     else setMode(fn);});
