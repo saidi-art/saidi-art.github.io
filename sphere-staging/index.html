@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Sphere by KubeAI - a floating capture tool for Android</title>
-  <meta name="robots" content="noindex">
-<meta name="description" content="Sphere by KubeAI: a floating capture tool for Android. A new colour every day, Night desk in emerald and brass, captures that stay on your phone.">
+<meta name="description" content="Sphere by KubeAI: a floating capture tool for Android. Capture here, switch, drop there. On your phone by default; Sphere Cloud only after a yes.">
 <link rel="canonical" href="https://sphere.kubeai.info/">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:title" content="Sphere by KubeAI">
-<meta property="og:description" content="A floating capture tool for Android. Capture here, switch, drop there. Captures stay on your phone.">
+<meta property="og:description" content="A floating capture tool for Android. Capture here, switch, drop there. On your phone by default; Sphere Cloud only after a yes.">
 <meta property="og:image" content="https://sphere.kubeai.info/assets/img/og.png">
 <meta property="og:url" content="https://sphere.kubeai.info/">
 <meta name="twitter:card" content="summary_large_image">
@@ -201,6 +201,71 @@ window.SPHUE=hue;window.SPHN=n;
 .ui-note{font-size:12px;line-height:1.5;color:#6E6973}
 @media (prefers-reduced-motion: reduce){.ui-pop{animation:none}.ui-toast{animation:none}}
 </style>
+<style>
+/* unified upgrade: projects, framing, sorting, cloud, languages */
+.proj-tree{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px;font-size:14px}
+.pt-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.pt-fold{width:16px;height:12px;border:1.6px solid currentColor;border-radius:2px 4px 2px 2px;position:relative;flex:none;opacity:.75}
+.pt-fold::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:4px;border:1.6px solid currentColor;border-bottom:0;border-radius:2px 3px 0 0}
+.pt-root{font-weight:600}
+.pt-n1{padding-left:18px}
+.pt-n2{padding-left:36px}
+.pt-n3{padding-left:54px}
+.pt-n4{padding-left:72px;color:#6E6973;font-size:13px}
+.pt-proj{font-weight:600}
+.pt-proj small,.pt-acct small{margin-left:8px;font-weight:400;color:#6E6973;font-size:11.5px}
+.pt-uncertain{color:color-mix(in oklch,var(--c-rec),black 30%)}
+.frx{margin:18px 0 4px}
+.frx-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.frx-card{flex:1 1 320px;max-width:470px;border-radius:18px;background:#151816;border:1px solid #26302B;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(10,40,28,.25)}
+.frx-chathead{display:flex;align-items:center;gap:9px}
+.frx-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#20180A;background:radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)}
+.frx-who{display:flex;flex-direction:column;line-height:1.25}
+.frx-who strong{font-size:13.5px;color:#E9E4DA}
+.frx-who small{font-size:10.5px;color:#9BA69E}
+.frx-filed{margin-left:auto;font-size:10.5px;font-weight:600;color:#D9B56E;border:1px solid rgba(217,181,110,.4);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.frx-capture{background:#1E2220;border-radius:12px;padding:10px 12px}
+.frx-capture b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA69E;margin-bottom:4px}
+.frx-capture p{margin:0;font-size:13.5px;line-height:1.55;color:#E9E4DA}
+.frx-capture small{display:block;margin-top:4px;font-size:11px;color:#9BA69E}
+.frx-msg{background:#232A26;border:1px solid rgba(201,164,92,.35);border-radius:12px;padding:10px 12px}
+.frx-msg b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#D9B56E;margin-bottom:4px}
+.frx-msg p{margin:0;font-size:14px;line-height:1.55;color:#F3EBDD}
+.frx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frx-step{width:38px;height:38px;border-radius:50%;border:1.5px solid #C9A45C;background:transparent;color:#E9C878;font-size:18px;font-weight:600;cursor:pointer}
+.frx-len{min-width:104px;text-align:center;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;color:#F3EBDD}
+.frx-accept{height:38px;padding:0 14px;border-radius:19px;border:0;background:linear-gradient(90deg,#B8924A,#E9C878);color:#1A1508;font:600 13px Inter,sans-serif;cursor:pointer}
+.frx-reread{height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#D9B56E;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.frx-reread:disabled{opacity:.55;cursor:default}
+.frx-saved{min-height:18px;margin:0;font-size:12.5px;color:#9BD8B4}
+.frx-side{flex:1 1 240px;max-width:360px;font-size:14px;line-height:1.55;color:#3D3932}
+.frx-side p{margin:8px 0 0}
+.frx-desc{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:12px 14px;margin-top:4px}
+.frx-desc strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.frx-desc p{margin:4px 0 0;font-size:13.5px;color:#5F5B57}
+.sort-card{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px}
+.sort-head{display:flex;align-items:center;gap:10px}
+.sort-head strong{font-family:Sora,Inter,sans-serif;font-size:15px}
+.sort-head>span:first-of-type{font-size:12.5px;color:#6E6973}
+.sort-switch{margin-left:auto;width:46px;height:26px;border-radius:13px;background:color-mix(in oklch,var(--c-rescue),white 30%);position:relative;flex:none}
+.sort-knob{position:absolute;left:22px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sort-card p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#3D3932}
+.cloud-grid{display:grid;grid-template-columns:1fr auto 1.25fr;gap:14px;align-items:stretch;margin:18px 0 8px}
+.cloud-col{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
+.cloud-col h3{margin:0;font-size:17px}
+.cloud-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:4px 0 10px}
+.cloud-col ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3D3932;display:flex;flex-direction:column;gap:6px}
+.cloud-col dl{margin:0;font-size:13.5px;line-height:1.5}
+.cloud-col dt{font-weight:600;margin-top:8px}
+.cloud-col dt:first-child{margin-top:0}
+.cloud-col dd{margin:2px 0 0;color:#5F5B57}
+.cloud-gate{display:flex;align-items:center;justify-content:center}
+.cloud-gate span{display:inline-block;padding:10px 7px;border-radius:999px;border:1.5px dashed var(--c-scroll);color:var(--c-scroll);font-weight:600;font-size:12px;writing-mode:vertical-rl;background:color-mix(in oklch,var(--c-scroll),white 92%)}
+.mode-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 8px}
+.mode-chips span{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:10px 12px;font-size:13.5px;line-height:1.45;color:#3D3932}
+.mode-chips b{display:block;font-family:Sora,Inter,sans-serif;font-size:13.5px}
+@media (max-width:640px){.cloud-grid{grid-template-columns:1fr}.cloud-gate{padding:2px 0}.cloud-gate span{writing-mode:horizontal-tb;padding:6px 14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -248,8 +313,7 @@ window.SPHUE=hue;window.SPHN=n;
   <section class="story">
     <h1 class="vh">Sphere by KubeAI, a floating capture tool for Android</h1>
     <h2>Capture here, switch, drop there.</h2>
-    <p>A small sphere floats over your other apps. Double-tap it for an instant screenshot; a single idle tap does nothing, so captures are never accidental. Drag it onto its bottom target and it makes a stitched long screenshot, hands-free. Long-press opens its tools, including REC for long, text-dense threads.</p>
-    <p>REC turns what it records into searchable text on your phone; other captures come back as images (Image / Open / Share). Captures and their text are processed on your phone and stay there unless you choose to share. There are no ads, no analytics and no tracking.</p>
+    <p>A small sphere floats over your apps. Capture what is on your screen. Sphere turns it into clean, titled text and saves it in your folder. It can also file it in a project and write the message that goes with it.</p>
   </section>
 
   <section class="story" id="interface">
@@ -292,7 +356,7 @@ window.SPHUE=hue;window.SPHN=n;
         <h3 id="ui-leg-t" style="margin:0;font-size:22px">The sphere</h3>
         <p id="ui-leg-x" style="margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#3D3932"></p>
         <div class="ui-parts" id="ui-parts"></div>
-        <p class="ui-note">Drawn from the app&rsquo;s design boards. The popup&rsquo;s four actions follow the current design; confirm their order against the shipping build before launch.</p>
+        <p class="ui-note">Drawn from the app&rsquo;s design boards. The popup&rsquo;s four actions follow the current design.</p>
       </div>
     </div>
   </section>
@@ -304,7 +368,7 @@ window.SPHUE=hue;window.SPHN=n;
     <figure class="demo-frame" data-demo="D1">
       <span class="df-title">Demo &middot; Quick capture and handoff</span>
       <video class="df-vid" src="assets/anim/D1.mp4" poster="assets/anim/D1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: quick capture and handoff"></video>
-      <span class="df-note">21 seconds. in production; this frame is where it lands.</span>
+      <span class="df-note">21 seconds.</span>
     </figure>
   </section>
 
@@ -315,7 +379,7 @@ window.SPHUE=hue;window.SPHN=n;
   <figure class="demo-frame" data-demo="D2">
       <span class="df-title">Demo &middot; Rescue chat</span>
       <video class="df-vid" src="assets/anim/D2.mp4" poster="assets/anim/D2.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Rescue chat"></video>
-      <span class="df-note">23.5 seconds, partly sped up. in production; this frame is where it lands.</span>
+      <span class="df-note">23.5 seconds, partly sped up.</span>
     </figure>
   </section>
 
@@ -376,7 +440,7 @@ window.SPHUE=hue;window.SPHN=n;
     <figure class="demo-frame" data-demo="D3">
       <span class="df-title">Demo &middot; REC, the priority animation</span>
       <video class="df-vid" src="assets/anim/D3.mp4" poster="assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, screen recording"></video>
-      <span class="df-note">35 seconds, partly sped up. in production; this frame is where it lands.</span>
+      <span class="df-note">35 seconds, partly sped up.</span>
     </figure>
   </section>
 
@@ -416,8 +480,119 @@ window.SPHUE=hue;window.SPHN=n;
     <figure class="demo-frame" data-demo="D4 D5">
       <span class="df-title">Demo &middot; Auto capture and Auto-scroll</span>
       <div class="df-vids"><video class="df-vid" src="assets/anim/D4.mp4" poster="assets/anim/D4.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><video class="df-vid" src="assets/anim/D5.mp4" poster="assets/anim/D5.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video></div>
-      <span class="df-note">Two demos, 20 and 15.5 seconds; Auto capture is partly sped up.s in production; these frames are where they land.</span>
+      <span class="df-note">Two demos, 20 and 15.5 seconds; Auto capture is partly sped up..</span>
     </figure>
+  </section>
+
+  <section class="story" id="projects">
+    <span class="recx-eyebrow">Projects</span>
+    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Your captures, sorted by project.</h2>
+    <p>Sphere saves each capture in a project folder, with its image and its text. When Sphere is not sure where a capture belongs, it saves it in a folder called &ldquo;Uncertain project&rsquo;s capture&rdquo; for you to review.</p>
+    <p>Files already on your phone are never moved or deleted by Sphere.</p>
+    <div class="proj-tree" role="img" aria-label="Folder tree: Download, then Sphere, then the account folder Alex, with the project folders Deliveries, Kitchen plans, and Uncertain project&rsquo;s capture for review">
+      <div class="pt-row pt-root"><span class="pt-fold" aria-hidden="true"></span>Download</div>
+      <div class="pt-row pt-n1"><span class="pt-fold" aria-hidden="true"></span>Sphere</div>
+      <div class="pt-row pt-n2 pt-acct"><span class="pt-fold" aria-hidden="true"></span>Alex <small>Your account&rsquo;s folder</small></div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>Deliveries <small>2 files</small></div>
+      <div class="pt-row pt-n4 pt-file">Supplier delivery note &ndash; date and redelivery.png</div>
+      <div class="pt-row pt-n4 pt-file">Supplier delivery note &ndash; date and redelivery.txt</div>
+      <div class="pt-row pt-n3 pt-proj"><span class="pt-fold" aria-hidden="true"></span>Kitchen plans <small>3 files</small></div>
+      <div class="pt-row pt-n4 pt-file">Kitchen plans &ndash; order of works and dates.txt</div>
+      <div class="pt-row pt-n4 pt-file">Tile samples &ndash; matte green.png</div>
+      <div class="pt-row pt-n4 pt-file">Tile samples &ndash; matte green.txt</div>
+      <div class="pt-row pt-n3 pt-proj pt-uncertain"><span class="pt-fold" aria-hidden="true"></span>Uncertain project&rsquo;s capture <small>For you to review</small></div>
+      <div class="pt-row pt-n4 pt-file">Train times &ndash; Lyon to Annecy.png</div>
+      <div class="pt-row pt-n4 pt-file">Train times &ndash; Lyon to Annecy.txt</div>
+    </div>
+    <span class="recx-label">Invented example folders and titles. Titles come from what was captured, not from the date.</span>
+  </section>
+
+  <section class="story" id="framing">
+    <span class="recx-eyebrow">Framing</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>The message that goes with your capture.</h2>
+    <p>Framing writes a short message for the next chatbot. It uses your capture and your project. You read it, change it if you want, then tap Accept &amp; Copy or Share.</p>
+    <p>Choose how long it is: Brief, Standard, Detailed or Comprehensive.</p>
+    <p>Your capture never changes. Framing writes a separate message, and you can always copy without it.</p>
+    <p>When you accept a message, Sphere saves it in the project and updates the project summary. Your next message starts with more context.</p>
+    <p>Framing uses Sphere Cloud. It asks before it first sends anything.</p>
+    <div class="frx" role="group" aria-label="Interactive Framing illustration with invented content">
+      <div class="frx-cols">
+        <div class="frx-card">
+          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Dev agent</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Deliveries</span></div>
+          <div class="frx-capture"><b>The capture</b><p lang="ja">&#37197;&#36865;&#20104;&#23450;&#26085;&#65306;12&#26376;18&#26085;&#12290;&#19981;&#22312;&#12398;&#22580;&#21512;&#12399;&#20877;&#37197;&#36948;&#12434;&#12372;&#20381;&#38972;&#12367;&#12384;&#12373;&#12356;&#12290;</p><small>The supplier&rsquo;s delivery note, in Japanese.</small></div>
+          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Check the supplier&rsquo;s delivery note and confirm the delivery date and what to do if nobody is in.</p></div>
+          <div class="frx-row">
+            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter message">&minus;</button>
+            <span class="frx-len" id="frx-len">Standard</span>
+            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer message">+</button>
+            <button type="button" class="frx-accept" id="frx-accept">Accept &amp; Copy</button>
+            <button type="button" class="frx-reread" id="frx-reread">&#8635; Read again</button>
+          </div>
+          <p class="frx-saved" id="frx-saved" role="status"></p>
+        </div>
+        <div class="frx-side">
+          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Try it</span>
+          <div class="frx-desc"><strong id="frx-dlen">Standard</strong><p id="frx-ddesc">One to three sentences. The card always opens here.</p></div>
+          <p>&minus; Shorter and + Longer step through the four lengths.</p>
+          <p>&#8635; Read again reads the capture once more with Sphere Cloud. It sends the capture&rsquo;s text and your project names.</p>
+          <span class="recx-label">Interactive illustration. Invented chat and messages.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="sorting">
+    <span class="recx-eyebrow">Sorting</span>
+    <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Sphere can file captures for you.</h2>
+    <p>Sorting puts each capture in the right project. Autonomous mode goes further: it files and frames each capture by itself. You stay in control, and you can turn it off at any time.</p>
+    <div class="sort-card">
+      <div class="sort-head"><strong>Autonomous mode</strong><span>Files and frames each capture</span><span class="sort-switch" aria-hidden="true"><span class="sort-knob"></span></span></div>
+      <p>Once Sorting is on, it can run in the background. It sends a capture&rsquo;s text to Sphere Cloud.</p>
+    </div>
+    <span class="recx-label">The switch is drawn as an illustration. The build&rsquo;s real control replaces it.</span>
+  </section>
+
+  <section class="story" id="cloud">
+    <span class="recx-eyebrow">Privacy</span>
+    <h2><span class="g-dot" style="--acc:var(--c-scroll)" aria-hidden="true"></span>On your phone by default. Sphere Cloud only after a yes.</h2>
+    <p>Sphere saves your captures on your phone. Three features can use Sphere Cloud: Framing, Sorting and Cloud reading. Each one asks before it first sends anything. Nothing leaves your phone before you say yes. You can turn each one off in Settings.</p>
+    <div class="cloud-grid">
+      <div class="cloud-col">
+        <h3>On your phone</h3>
+        <span class="cloud-sub">Always, by default</span>
+        <ul>
+          <li>Screenshots, long screenshots and recordings</li>
+          <li>Reading the text, in Phone mode</li>
+          <li>Your files, in Download/Sphere, one folder per project</li>
+          <li>What Sphere learns about your framing</li>
+        </ul>
+      </div>
+      <div class="cloud-gate" aria-hidden="true"><span>Asks first</span></div>
+      <div class="cloud-col cloud-cloud">
+        <h3>Sphere Cloud</h3>
+        <span class="cloud-sub">Optional, one feature at a time</span>
+        <dl>
+          <dt>Framing</dt><dd>Sends the capture&rsquo;s text and your project names. Writes the message that goes with a capture.</dd>
+          <dt>Sorting</dt><dd>Sends the capture&rsquo;s text. Once on, it can run in the background.</dd>
+          <dt>Cloud reading</dt><dd>Sends the capture&rsquo;s image. For handwriting, and languages your phone cannot read.</dd>
+        </dl>
+      </div>
+    </div>
+    <p>Sphere Cloud runs on Google Cloud. Google&rsquo;s Gemini models process the text and images through Vertex AI. Under Google Cloud&rsquo;s terms, your data is not used to train AI models. Sphere Cloud does not keep your capture&rsquo;s text or image. Your data may be processed outside your country.</p>
+    <div class="mode-chips">
+      <span><b>Phone mode</b> Sphere does the work on your phone.</span>
+      <span><b>Cloud mode</b> Sphere Cloud does the reading and framing.</span>
+      <span><b>Hybrid</b> Sphere chooses for you.</span>
+    </div>
+    <p>Sign-in uses Firebase Authentication, a Google service. <a href="privacy/">Read the privacy policy</a>.</p>
+  </section>
+
+  <section class="story" id="languages">
+    <span class="recx-eyebrow">Languages</span>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Capture in many languages.</h2>
+    <p>Sphere reads several languages on your phone. With Cloud reading on, it reads many more, and the saved text keeps the whole language. Without it, the saved text keeps only the languages your phone can read.</p>
+    <p>Cloud reading also reads handwriting. It sends the capture&rsquo;s image to Sphere Cloud, and it asks first.</p>
+    <p>Framing writes in the capture&rsquo;s language, or in a language you choose. Languages have their own place in Settings.</p>
   </section>
 
   <section class="story" id="controls">
@@ -445,12 +620,14 @@ window.SPHUE=hue;window.SPHN=n;
     <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Your captures, your folder.</h2>
     <p>Results arrive as notifications with actions: REC captures offer Text / Open / Share; other captures offer Image / Open / Share. The notification shade is always the fallback route back to a capture.</p>
     <p>Captures save as ordinary files in Download/Sphere, one subfolder per account, with titles drawn from what is in them rather than date stamps. Files already on your phone are never moved or deleted by the app.</p>
-    <p>Sphere does not rewrite or summarise what it captures. Handing a capture to another app is always your own deliberate act.</p>
+    <p>Each project has its own folder. Titles come from what you captured, not from the date.</p>
+    <p>Two sounds tell you what Sphere is doing: one while it scrolls, one when it finishes. You can turn each one off in Settings.</p>
+    <p>Handing a capture to another app is always your own deliberate act.</p>
     <p>Direct text, which reads the screen through Android's accessibility API instead of the pixels, is optional, experimental, off by default and separately consented.</p>
     <figure class="demo-frame" data-demo="D6">
       <span class="df-title">Demo &middot; Results and handoff</span>
       <video class="df-vid" src="assets/anim/D6.mp4" poster="assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: results and handoff"></video>
-      <span class="df-note">20 seconds. in production; this frame is where it lands.</span>
+      <span class="df-note">20 seconds.</span>
     </figure>
   </section>
 
@@ -458,11 +635,12 @@ window.SPHUE=hue;window.SPHN=n;
     <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Signed in, and yours.</h2>
     <p>Sign-in is required before capturing: email and password, or Google. Sign-in runs through Firebase Authentication, a Google service. After the first sign-in, one small card asks what to call you, once, with your Google name prefilled where available and editable later in Settings.</p>
     <p>That name supplies the sphere&rsquo;s initial, drawn as a serif letterform, brass on Night desk. Your captures save under your account&rsquo;s own subfolder in Download/Sphere.</p>
+    <p>Your Sphere account keeps your sign-in, your project names, and the messages and summaries you save. Your captures stay on your phone.</p>
     <p>Signing out or deleting your account stops the sphere and new captures; capture files already on your phone stay. Deletion lives in Settings and is also honoured by email.</p>
     <figure class="demo-frame" data-demo="D7">
       <span class="df-title">Demo &middot; Account and personalisation</span>
       <video class="df-vid" src="assets/anim/D7.mp4" poster="assets/anim/D7.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: account and personalisation"></video>
-      <span class="df-note">19.5 seconds. in production; this frame is where it lands.</span>
+      <span class="df-note">19.5 seconds.</span>
     </figure>
   </section>
 
@@ -473,8 +651,9 @@ window.SPHUE=hue;window.SPHN=n;
   </section>
 
   <section class="story">
-    <h2>Where Sphere is heading</h2>
-    <p>One calm point in a crowd of agents: no more copy, paste and re-explain. Every agent gets the same context from one place. This is a future direction, not what Sphere does today.</p>
+    <span class="recx-eyebrow">Not in Sphere yet</span>
+    <h2>What comes next</h2>
+    <p>Sphere&rsquo;s own words will follow your phone&rsquo;s language, one language at a time.</p>
   </section>
 
   <section class="story" id="join">
@@ -491,6 +670,7 @@ window.SPHUE=hue;window.SPHN=n;
 </main>
 <footer class="site-foot">
   <div class="wrap">
+    <p>Coming soon to Google Play. Android 11 or later. No ads, no analytics, no tracking.</p>
     <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="app/">About Sphere</a> &middot; <a href="privacy/">Privacy policy</a> &middot; <a href="deletion/">Delete your account</a> &middot; <a href="waitlist-notice/">Waiting-list notice</a></p>
   </div>
 </footer>
@@ -511,7 +691,7 @@ window.SPHUE=hue;window.SPHN=n;
     note.textContent=paused?'One deliberate tap pauses or resumes scrolling and recording together.':note.textContent; });
 })();
 </script>
-<script src="assets/js/sphere.js" defer>
+<script src="assets/js/sphere.js" defer></script>
 <script src="assets/js/today.js" defer></script>
 <script>
 (function(){
@@ -584,7 +764,7 @@ var ui=$('ui-sphere');
 if(ui){
   var iS={theme:'night',mode:'idle',toast:'',offset:0,held:false,count:0};
   var loopI=I_BASE.length*48;
-  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','A double-tap takes a screenshot and four small buttons appear beside the sphere for about five seconds. Tap outside and they go, and your tap still reaches the app underneath.',['Image','Text','Open','Share']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
+  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away.',['Image','Text','Open','Share']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
   var gold='radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)';
   var emer='radial-gradient(circle at 35% 30%,#4FC994 0%,#17865A 45%,#0A4D33 100%)';
   var nightBall='radial-gradient(circle at 34% 28%,#A8F2CF 0%,#1C9A68 38%,#05291B 100%)';
@@ -673,6 +853,30 @@ if(ui){
       if(en.isIntersecting&&!rmMotion){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});
     vids.forEach(function(v){vio.observe(v);});
   }
+</script>
+<script>
+(function(){
+  var FRX=[
+    'Check the supplier\u2019s delivery note: the date, and what to do if nobody is in.',
+    'Check the supplier\u2019s delivery note and confirm the delivery date and what to do if nobody is in.',
+    'Here is the supplier\u2019s delivery note, in Japanese: \u914d\u9001\u4e88\u5b9a\u65e5\uff1a12\u670818\u65e5\u3002\u4e0d\u5728\u306e\u5834\u5408\u306f\u518d\u914d\u9054\u3092\u3054\u4f9d\u983c\u304f\u3060\u3055\u3044\u3002 Confirm the delivery date and what happens if nobody is in. Tell me what to arrange for redelivery.',
+    'Our kitchen renovation is at the supplier stage. The supplier\u2019s delivery note is in Japanese: \u914d\u9001\u4e88\u5b9a\u65e5\uff1a12\u670818\u65e5\u3002\u4e0d\u5728\u306e\u5834\u5408\u306f\u518d\u914d\u9054\u3092\u3054\u4f9d\u983c\u304f\u3060\u3055\u3044\u3002 Confirm the delivery date, what happens if nobody is in, and whether redelivery can be booked for a Saturday. Reply with exactly what I need to arrange, and flag anything the note leaves out.'
+  ];
+  var LEN=['Brief','Standard','Detailed','Comprehensive'];
+  var DESC=['One short line.','One to three sentences. The card always opens here.','More context from the capture and the project.','The fullest message: context, the capture, and what to do next.'];
+  var i=1,t=null;
+  var tx=document.getElementById('frx-text'); if(!tx) return;
+  var len=document.getElementById('frx-len'), dl=document.getElementById('frx-dlen'), dd=document.getElementById('frx-ddesc'), sv=document.getElementById('frx-saved'), rr=document.getElementById('frx-reread');
+  function show(){ tx.textContent=FRX[i]; len.textContent=LEN[i]; dl.textContent=LEN[i]; dd.textContent=DESC[i]; sv.textContent=''; }
+  document.getElementById('frx-minus').onclick=function(){ i=(i+3)%4; show(); };
+  document.getElementById('frx-plus').onclick=function(){ i=(i+1)%4; show(); };
+  rr.onclick=function(){ clearTimeout(t); sv.textContent='Reading again with Sphere Cloud\u2026'; rr.disabled=true;
+    t=setTimeout(function(){ rr.disabled=false; show(); sv.textContent='Read again. The message is rebuilt from the capture and the project.'; },900); };
+  document.getElementById('frx-accept').onclick=function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(FRX[i]).then(function(){},function(){}); sv.textContent='Copied. Saved to the project.'; }
+    else{ sv.textContent='Saved to the project. Select the text to copy it.'; } };
+  show();
+})();
 </script>
 </body>
 </html>
