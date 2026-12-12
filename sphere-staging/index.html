@@ -485,6 +485,7 @@ window.SPHUE=hue;window.SPHN=n;
   </section>
 
   <section class="story" id="projects">
+    <span class="recx-eyebrow">Projects</span>
     <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Your captures, sorted by project.</h2>
     <p>Sphere saves each capture in a project folder, with its image and its text. When Sphere is not sure where a capture belongs, it saves it in a folder called &ldquo;Uncertain project&rsquo;s capture&rdquo; for you to review.</p>
     <p>Files already on your phone are never moved or deleted by Sphere.</p>
@@ -507,6 +508,7 @@ window.SPHUE=hue;window.SPHN=n;
   </section>
 
   <section class="story" id="framing">
+    <span class="recx-eyebrow">Framing</span>
     <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>The message that goes with your capture.</h2>
     <p>Framing writes a short message for the next chatbot. It uses your capture and your project. You read it, change it if you want, then tap Accept &amp; Copy or Share.</p>
     <p>Choose how long it is: Brief, Standard, Detailed or Comprehensive.</p>
@@ -540,6 +542,7 @@ window.SPHUE=hue;window.SPHN=n;
   </section>
 
   <section class="story" id="sorting">
+    <span class="recx-eyebrow">Sorting</span>
     <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Sphere can file captures for you.</h2>
     <p>Sorting puts each capture in the right project. Autonomous mode goes further: it files and frames each capture by itself. You stay in control, and you can turn it off at any time.</p>
     <div class="sort-card">
@@ -550,6 +553,7 @@ window.SPHUE=hue;window.SPHN=n;
   </section>
 
   <section class="story" id="cloud">
+    <span class="recx-eyebrow">Privacy</span>
     <h2><span class="g-dot" style="--acc:var(--c-scroll)" aria-hidden="true"></span>On your phone by default. Sphere Cloud only after a yes.</h2>
     <p>Sphere saves your captures on your phone. Three features can use Sphere Cloud: Framing, Sorting and Cloud reading. Each one asks before it first sends anything. Nothing leaves your phone before you say yes. You can turn each one off in Settings.</p>
     <div class="cloud-grid">
@@ -580,10 +584,11 @@ window.SPHUE=hue;window.SPHN=n;
       <span><b>Cloud mode</b> Sphere Cloud does the reading and framing.</span>
       <span><b>Hybrid</b> Sphere chooses for you.</span>
     </div>
-    <p>Sign-in uses Firebase Authentication, a Google service. No ads, no analytics, no tracking. <a href="privacy/">Read the privacy policy</a>.</p>
+    <p>Sign-in uses Firebase Authentication, a Google service. <a href="privacy/">Read the privacy policy</a>.</p>
   </section>
 
   <section class="story" id="languages">
+    <span class="recx-eyebrow">Languages</span>
     <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Capture in many languages.</h2>
     <p>Sphere reads several languages on your phone. With Cloud reading on, it reads many more, and the saved text keeps the whole language. Without it, the saved text keeps only the languages your phone can read.</p>
     <p>Cloud reading also reads handwriting. It sends the capture&rsquo;s image to Sphere Cloud, and it asks first.</p>
@@ -665,6 +670,7 @@ window.SPHUE=hue;window.SPHN=n;
 </main>
 <footer class="site-foot">
   <div class="wrap">
+    <p>Coming soon to Google Play. Android 11 or later. No ads, no analytics, no tracking.</p>
     <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="app/">About Sphere</a> &middot; <a href="privacy/">Privacy policy</a> &middot; <a href="deletion/">Delete your account</a> &middot; <a href="waitlist-notice/">Waiting-list notice</a></p>
   </div>
 </footer>
@@ -758,7 +764,7 @@ var ui=$('ui-sphere');
 if(ui){
   var iS={theme:'night',mode:'idle',toast:'',offset:0,held:false,count:0};
   var loopI=I_BASE.length*48;
-  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away. They stay about five seconds; tap outside and they go, and your tap still reaches the app underneath.',['Image','Text','Open','Share']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
+  var LM={idle:['The sphere','It floats over your other apps and carries your initial. Park it anywhere. In Day it takes the day\u2019s colour; in Night desk it is emerald glass and brass.',['Sphere','Initial','Glow']],popup:['After a capture','After a capture, four quick actions appear, including Text and Open. Your result is one tap away.',['Image','Text','Open','Share']],tools:['The tools','Press and hold, and the tools open around the sphere: settings, Rescue, REC and Auto-scroll, with Close beneath. Pick one.',['Settings','Rescue','REC','Auto-scroll','Close']],rec:['REC is running','The speed bar sets the pace from 0 to 10; its oval thumb pauses and resumes. The Cancel/Done bar finishes, or tap the sphere once.',['Speed bar','Pause thumb','Cancel/Done bar']],rescue:['Rescue is running','Sphere heads back toward the top of the chat and captures its way down while you do something else. Done or Cancel stays in reach.',['Cancel/Done bar']],scroll:['Auto-scroll is running','The page scrolls for you, for reading. Nothing is captured. Tap the sphere once to stop.',['Speed bar']]};
   var gold='radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)';
   var emer='radial-gradient(circle at 35% 30%,#4FC994 0%,#17865A 45%,#0A4D33 100%)';
   var nightBall='radial-gradient(circle at 34% 28%,#A8F2CF 0%,#1C9A68 38%,#05291B 100%)';
