@@ -271,6 +271,12 @@ window.SPHUE=hue;window.SPHN=n;
 .mode-chips b{display:block;font-family:Sora,Inter,sans-serif;font-size:13.5px}
 @media (max-width:640px){.cloud-grid{grid-template-columns:1fr}.cloud-gate{padding:2px 0}.cloud-gate span{writing-mode:horizontal-tb;padding:6px 14px}}
 </style>
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -283,7 +289,8 @@ window.SPHUE=hue;window.SPHN=n;
       <a class="btn" href="#join">Join the list</a>
     </nav>
   </div>
-</header>
+<div class="lang-sw" id="lang-sw"></div>
+  </header>
 <main id="main" class="main">
   <section class="today" aria-label="Today on Sphere: date, time and the day's colour">
     <div class="today-date">
@@ -582,7 +589,7 @@ window.SPHUE=hue;window.SPHN=n;
         <span class="cloud-sub">Always, by default</span>
         <ul>
           <li>Screenshots, long screenshots and recordings</li>
-          <li>Reading the text, in Phone mode</li>
+          <li>Reading the text</li>
           <li>Your files, in Download/Sphere, one folder per project</li>
           <li>What Sphere learns about your framing</li>
         </ul>
@@ -599,11 +606,6 @@ window.SPHUE=hue;window.SPHN=n;
       </div>
     </div>
     <p>Sphere Cloud runs on Google Cloud. Google&rsquo;s Gemini models process the text and images through Vertex AI. Under Google Cloud&rsquo;s terms, your data is not used to train AI models. Sphere Cloud does not keep your capture&rsquo;s text or image. Your data may be processed outside your country.</p>
-    <div class="mode-chips">
-      <span><b>Phone mode</b> Sphere does the work on your phone.</span>
-      <span><b>Cloud mode</b> Sphere Cloud does the reading and framing.</span>
-      <span><b>Hybrid</b> Sphere chooses for you.</span>
-    </div>
     <p>Sign-in uses Firebase Authentication, a Google service. <a href="privacy/">Read the privacy policy</a>.</p>
   </section>
 
@@ -879,7 +881,7 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
   $('ui-night').onclick=function(){iS.theme='night';uiRender();};
   $('ui-day').onclick=function(){iS.theme='day';uiRender();};
   $('ui-screen').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var fn=t.getAttribute('data-fn');if(!fn)return;
-    if(fn==='f-copy')say('Copied. Saved to the project.');
+    if(fn==='f-copy')say('Framing saved to project.');
     else if(fn==='f-again')say('Reading the capture again.');
     else if(fn==='f-minus'||fn==='f-plus'){iS.flen=Math.max(0,Math.min(3,iS.flen+(fn==='f-plus'?1:-1)));uiRender();}
     if(fn==='noop')say('Settings live in the app.');
@@ -902,7 +904,7 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
 (function(){
   var V=[].slice.call(document.querySelectorAll('video.df-vid[data-demo-id]'));
   if(!V.length)return;
-  fetch('assets/anim/sphere-demo-strings.en.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  fetch('assets/anim/sphere-demo-strings.'+(document.documentElement.getAttribute('lang')||'en')+'.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j||!j.demos)return;
     var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bt=(j.shared&&j.shared.badge_faster)||'Shown faster than real time';
@@ -954,9 +956,31 @@ framing:['The framing card','Framing drafts a short message from the capture. Pi
   rr.onclick=function(){ clearTimeout(t); sv.textContent='Reading again with Sphere Cloud\u2026'; rr.disabled=true;
     t=setTimeout(function(){ rr.disabled=false; show(); sv.textContent='Read again. The message is rebuilt from the capture and the project.'; },900); };
   document.getElementById('frx-accept').onclick=function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(FRX[i]).then(function(){},function(){}); sv.textContent='Copied. Saved to the project.'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(FRX[i]).then(function(){},function(){}); sv.textContent='Framing saved to project.'; }
     else{ sv.textContent='Saved to the project. Select the text to copy it.'; } };
   show();
+})();
+</script>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
 })();
 </script>
 </body>

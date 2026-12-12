@@ -1,152 +1,327 @@
 {
-  "_about": "English master strings for the text-free demo videos. The videos contain no words. The page shows these strings under each video and syncs the step caption to video time (seconds). Translate this file like every other string file. Videos: sphere-<id>-textfree.mp4 (left-to-right) and sphere-<id>-textfree-rtl.mp4 (right-to-left pages). Same timings for both.",
-  "shared": {
-    "badge_illustration": "Animated illustration",
-    "badge_faster": "Shown faster than real time",
-    "step_of": "Step {n} of {total}",
-    "invented_content": "All content is invented.",
-    "play": "Play",
-    "pause": "Pause",
-    "replay": "Replay"
-  },
-  "symbols": {
-    "_about": "Accessible labels for the symbols used in the videos and on the page.",
-    "sphere": "Sphere",
-    "mini_image": "Image",
-    "mini_text": "Text",
-    "mini_open": "Open",
-    "mini_share": "Share",
-    "tool_settings": "Settings",
-    "tool_rescue": "Rescue",
-    "tool_rec": "REC",
-    "tool_autoscroll": "Auto-scroll",
-    "tool_close": "Close",
-    "bar_cancel": "Cancel",
-    "bar_done": "Done",
-    "speed_bar": "Speed, from 0 to 10",
-    "faster_badge": "Shown faster than real time",
-    "folder_project": "Project folder",
-    "folder_uncertain": "Uncertain project's capture",
-    "reading_only": "Reading only. Nothing is saved.",
-    "framing_less": "Shorter",
-    "framing_more": "Longer",
-    "framing_reread": "Read again",
-    "accept_copy": "Accept & Copy",
-    "step_progress": "Step progress"
-  },
-  "demos": {
-    "D1": {
-      "title": "Quick capture and handoff",
-      "alt": "A chat on a phone. A double-tap on the sphere opens four small buttons. The person picks one, switches to another chat and drops the capture there.",
-      "duration": 18.5,
-      "steps": [
-        {"start": 0, "end": 3, "text": "The sphere waits over any app."},
-        {"start": 3, "end": 6.5, "text": "Double-tap. One tap does nothing."},
-        {"start": 6.5, "end": 10.5, "text": "Pick an action from the popup."},
-        {"start": 10.5, "end": 14.5, "text": "Switch apps. Drop it there."},
-        {"start": 14.5, "end": 18.5, "text": "It lands where you drop it."}
-      ],
-      "faster": [],
-      "tagline": "Capture here. Switch. Drop there."
+ "_about": "English master strings for the text-free demo videos. The videos contain no words. The page shows these strings under each video and syncs the step caption to video time (seconds). Translate this file like every other string file. Videos: sphere-<id>-textfree.mp4 (left-to-right) and sphere-<id>-textfree-rtl.mp4 (right-to-left pages). Same timings for both.",
+ "shared": {
+  "badge_illustration": "Animated illustration",
+  "badge_faster": "Shown faster than real time",
+  "step_of": "Step {n} of {total}",
+  "invented_content": "All content is invented.",
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay"
+ },
+ "symbols": {
+  "_about": "Accessible labels for the symbols used in the videos and on the page.",
+  "sphere": "Sphere",
+  "mini_image": "Image",
+  "mini_text": "Text",
+  "mini_open": "Open",
+  "mini_share": "Share",
+  "tool_settings": "Settings",
+  "tool_rescue": "Rescue",
+  "tool_rec": "REC",
+  "tool_autoscroll": "Auto-scroll",
+  "tool_close": "Close",
+  "bar_cancel": "Cancel",
+  "bar_done": "Done",
+  "speed_bar": "Speed, from 0 to 10",
+  "faster_badge": "Shown faster than real time",
+  "folder_project": "Project folder",
+  "folder_uncertain": "Uncertain project's capture",
+  "reading_only": "Reading only. Nothing is saved.",
+  "framing_less": "Shorter",
+  "framing_more": "Longer",
+  "framing_reread": "Read again",
+  "accept_copy": "Accept & Copy",
+  "step_progress": "Step progress"
+ },
+ "demos": {
+  "D1": {
+   "title": "Quick capture and handoff",
+   "alt": "A chat on a phone. A double-tap on the sphere opens four small buttons. The person picks one, switches to another chat and drops the capture there.",
+   "duration": 18.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3,
+     "text": "The sphere waits over any app."
     },
-    "D2": {
-      "title": "Rescue a long chat",
-      "alt": "A press and hold on the sphere opens its tools. The person picks Rescue. The chat scrolls back to the top, then down again while it is captured. A notification shows the result.",
-      "duration": 20.5,
-      "steps": [
-        {"start": 0, "end": 3.2, "text": "Hold the sphere for its tools."},
-        {"start": 3.2, "end": 5, "text": "Choose Rescue."},
-        {"start": 5, "end": 9, "text": "It goes back to the top."},
-        {"start": 9, "end": 13, "text": "Then it captures its way down."},
-        {"start": 13, "end": 16.5, "text": "You can do something else."},
-        {"start": 16.5, "end": 20.5, "text": "Saved. Find it in the notification."}
-      ],
-      "faster": [[5, 16.5]],
-      "tagline": "Rescue a long chat, hands-free."
+    {
+     "start": 3,
+     "end": 6.5,
+     "text": "Double-tap. One tap does nothing."
     },
-    "D3": {
-      "title": "REC: screen to text",
-      "alt": "The person picks REC from the sphere's tools. Sphere explains, then the phone asks for permission. The chat scrolls while it records. The person changes the speed, pauses, and taps the sphere to finish. The result opens as text.",
-      "duration": 31,
-      "steps": [
-        {"start": 0, "end": 3.4, "text": "Hold the sphere. Choose REC."},
-        {"start": 3.4, "end": 7, "text": "Sphere explains. Then your phone asks."},
-        {"start": 7, "end": 9.5, "text": "Recording starts and the page scrolls."},
-        {"start": 9.5, "end": 13.5, "text": "Drag to 10 for long chats."},
-        {"start": 13.5, "end": 16.5, "text": "At 0, you scroll by hand."},
-        {"start": 16.5, "end": 19.5, "text": "Tap the thumb to pause."},
-        {"start": 19.5, "end": 22, "text": "Tap the sphere once to finish."},
-        {"start": 22, "end": 25.5, "text": "Processing is a separate step."},
-        {"start": 25.5, "end": 31, "text": "The words come out as text."}
-      ],
-      "faster": [[9.5, 13.5], [22, 25.5]],
-      "tagline": "Screen to text, on your phone."
+    {
+     "start": 6.5,
+     "end": 10.5,
+     "text": "Pick an action from the popup."
     },
-    "D4": {
-      "title": "Auto capture",
-      "alt": "The person drags the sphere to a target at the bottom. The chat scrolls by itself and the screens are joined into one long image. The sphere goes back to its place. One tap finishes and saves.",
-      "duration": 17,
-      "steps": [
-        {"start": 0, "end": 4, "text": "Drag the sphere to the bottom target."},
-        {"start": 4, "end": 10.5, "text": "It scrolls and joins the screens for you."},
-        {"start": 10.5, "end": 13, "text": "The sphere goes back to its place."},
-        {"start": 13, "end": 17, "text": "Tap once to finish. It is saved."}
-      ],
-      "faster": [[4, 10.5]],
-      "tagline": "One long screenshot, hands-free."
+    {
+     "start": 10.5,
+     "end": 14.5,
+     "text": "Switch apps. Drop it there."
     },
-    "D5": {
-      "title": "Auto-scroll",
-      "alt": "The person picks Auto-scroll from the sphere's tools. A speed bar appears and the page scrolls. A message shows that nothing is saved.",
-      "duration": 12.5,
-      "steps": [
-        {"start": 0, "end": 3.4, "text": "Hold the sphere. Choose Auto-scroll."},
-        {"start": 3.4, "end": 8.5, "text": "The page scrolls for you."},
-        {"start": 8.5, "end": 12.5, "text": "Nothing is captured. You just read."}
-      ],
-      "faster": [],
-      "tagline": "Read long pages, hands-free."
-    },
-    "D6": {
-      "title": "Results, project folders and sharing",
-      "alt": "A capture finishes. Two results arrive, each with its buttons. The files view shows the account folder with project folders inside. The new files go into their project folder. One capture waits in the uncertain folder. The person shares a file to another chat.",
-      "duration": 17,
-      "steps": [
-        {"start": 0, "end": 3, "text": "A capture finishes."},
-        {"start": 3, "end": 7.5, "text": "Each result comes with its actions."},
-        {"start": 7.5, "end": 12, "text": "It is saved in its project folder, with a clear title."},
-        {"start": 12, "end": 17, "text": "You decide when to share."}
-      ],
-      "faster": [],
-      "folder_path": "Download/Sphere/{account}/{project}",
-      "tagline": "Your folders. Your choice to share."
-    },
-    "D7": {
-      "title": "Account and your initial",
-      "alt": "The person signs in. Sphere asks for a name once, and the first letter appears on the sphere. A small popup shows the person's own folder.",
-      "duration": 16.5,
-      "steps": [
-        {"start": 0, "end": 4, "text": "Sign in with email or Google."},
-        {"start": 4, "end": 8.5, "text": "Sphere asks your name once."},
-        {"start": 8.5, "end": 12, "text": "Your initial is on the sphere."},
-        {"start": 12, "end": 16.5, "text": "Your captures get their own folder."}
-      ],
-      "faster": [],
-      "tagline": "Sign in once. Make it yours."
-    },
-    "F1": {
-      "title": "Framing",
-      "alt": "A double-tap on the sphere captures a chat. A card opens with a short message about the chat and the project it was filed in. The person makes it shorter and longer, then taps Accept and Copy.",
-      "duration": 15,
-      "steps": [
-        {"start": 0, "end": 2.2, "text": "Double-tap the sphere."},
-        {"start": 2.2, "end": 4.7, "text": "Sphere writes a short message for your next chat."},
-        {"start": 4.7, "end": 11, "text": "Make it shorter or longer."},
-        {"start": 11, "end": 15, "text": "{{app.accept_copy_confirmation}}"}
-      ],
-      "faster": [],
-      "_note": "F1 step 4 must use the real Accept & Copy string from the app (0.10.4), supplied by dev. Do not invent it.",
-      "footnote": "Framing uses Sphere Cloud. Sphere asks first."
+    {
+     "start": 14.5,
+     "end": 18.5,
+     "text": "It lands where you drop it."
     }
+   ],
+   "faster": [],
+   "tagline": "Capture here. Switch. Drop there."
+  },
+  "D2": {
+   "title": "Rescue a long chat",
+   "alt": "A press and hold on the sphere opens its tools. The person picks Rescue. The chat scrolls back to the top, then down again while it is captured. A notification shows the result.",
+   "duration": 20.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.2,
+     "text": "Hold the sphere for its tools."
+    },
+    {
+     "start": 3.2,
+     "end": 5,
+     "text": "Choose Rescue."
+    },
+    {
+     "start": 5,
+     "end": 9,
+     "text": "It goes back to the top."
+    },
+    {
+     "start": 9,
+     "end": 13,
+     "text": "Then it captures its way down."
+    },
+    {
+     "start": 13,
+     "end": 16.5,
+     "text": "You can do something else."
+    },
+    {
+     "start": 16.5,
+     "end": 20.5,
+     "text": "Saved. Find it in the notification."
+    }
+   ],
+   "faster": [
+    [
+     5,
+     16.5
+    ]
+   ],
+   "tagline": "Rescue a long chat, hands-free."
+  },
+  "D3": {
+   "title": "REC: screen to text",
+   "alt": "The person picks REC from the sphere's tools. Sphere explains, then the phone asks for permission. The chat scrolls while it records. The person changes the speed, pauses, and taps the sphere to finish. The result opens as text.",
+   "duration": 31,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.4,
+     "text": "Hold the sphere. Choose REC."
+    },
+    {
+     "start": 3.4,
+     "end": 7,
+     "text": "Sphere explains. Then your phone asks."
+    },
+    {
+     "start": 7,
+     "end": 9.5,
+     "text": "Recording starts and the page scrolls."
+    },
+    {
+     "start": 9.5,
+     "end": 13.5,
+     "text": "Drag to 10 for long chats."
+    },
+    {
+     "start": 13.5,
+     "end": 16.5,
+     "text": "At 0, you scroll by hand."
+    },
+    {
+     "start": 16.5,
+     "end": 19.5,
+     "text": "Tap the thumb to pause."
+    },
+    {
+     "start": 19.5,
+     "end": 22,
+     "text": "Tap the sphere once to finish."
+    },
+    {
+     "start": 22,
+     "end": 25.5,
+     "text": "Processing is a separate step."
+    },
+    {
+     "start": 25.5,
+     "end": 31,
+     "text": "The words come out as text."
+    }
+   ],
+   "faster": [
+    [
+     9.5,
+     13.5
+    ],
+    [
+     22,
+     25.5
+    ]
+   ],
+   "tagline": "Screen to text, on your phone."
+  },
+  "D4": {
+   "title": "Auto capture",
+   "alt": "The person drags the sphere to a target at the bottom. The chat scrolls by itself and the screens are joined into one long image. The sphere goes back to its place. One tap finishes and saves.",
+   "duration": 17,
+   "steps": [
+    {
+     "start": 0,
+     "end": 4,
+     "text": "Drag the sphere to the bottom target."
+    },
+    {
+     "start": 4,
+     "end": 10.5,
+     "text": "It scrolls and joins the screens for you."
+    },
+    {
+     "start": 10.5,
+     "end": 13,
+     "text": "The sphere goes back to its place."
+    },
+    {
+     "start": 13,
+     "end": 17,
+     "text": "Tap once to finish. It is saved."
+    }
+   ],
+   "faster": [
+    [
+     4,
+     10.5
+    ]
+   ],
+   "tagline": "One long screenshot, hands-free."
+  },
+  "D5": {
+   "title": "Auto-scroll",
+   "alt": "The person picks Auto-scroll from the sphere's tools. A speed bar appears and the page scrolls. A message shows that nothing is saved.",
+   "duration": 12.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3.4,
+     "text": "Hold the sphere. Choose Auto-scroll."
+    },
+    {
+     "start": 3.4,
+     "end": 8.5,
+     "text": "The page scrolls for you."
+    },
+    {
+     "start": 8.5,
+     "end": 12.5,
+     "text": "Nothing is captured. You just read."
+    }
+   ],
+   "faster": [],
+   "tagline": "Read long pages, hands-free."
+  },
+  "D6": {
+   "title": "Results, project folders and sharing",
+   "alt": "A capture finishes. Two results arrive, each with its buttons. The files view shows the account folder with project folders inside. The new files go into their project folder. One capture waits in the uncertain folder. The person shares a file to another chat.",
+   "duration": 17,
+   "steps": [
+    {
+     "start": 0,
+     "end": 3,
+     "text": "A capture finishes."
+    },
+    {
+     "start": 3,
+     "end": 7.5,
+     "text": "Each result comes with its actions."
+    },
+    {
+     "start": 7.5,
+     "end": 12,
+     "text": "It is saved in its project folder, with a clear title."
+    },
+    {
+     "start": 12,
+     "end": 17,
+     "text": "You decide when to share."
+    }
+   ],
+   "faster": [],
+   "folder_path": "Download/Sphere/{account}/{project}",
+   "tagline": "Your folders. Your choice to share."
+  },
+  "D7": {
+   "title": "Account and your initial",
+   "alt": "The person signs in. Sphere asks for a name once, and the first letter appears on the sphere. A small popup shows the person's own folder.",
+   "duration": 16.5,
+   "steps": [
+    {
+     "start": 0,
+     "end": 4,
+     "text": "Sign in with email or Google."
+    },
+    {
+     "start": 4,
+     "end": 8.5,
+     "text": "Sphere asks your name once."
+    },
+    {
+     "start": 8.5,
+     "end": 12,
+     "text": "Your initial is on the sphere."
+    },
+    {
+     "start": 12,
+     "end": 16.5,
+     "text": "Your captures get their own folder."
+    }
+   ],
+   "faster": [],
+   "tagline": "Sign in once. Make it yours."
+  },
+  "F1": {
+   "title": "Framing",
+   "alt": "A double-tap on the sphere captures a chat. A card opens with a short message about the chat and the project it was filed in. The person makes it shorter and longer, then taps Accept and Copy.",
+   "duration": 15,
+   "steps": [
+    {
+     "start": 0,
+     "end": 2.2,
+     "text": "Double-tap the sphere."
+    },
+    {
+     "start": 2.2,
+     "end": 4.7,
+     "text": "Sphere writes a short message for your next chat."
+    },
+    {
+     "start": 4.7,
+     "end": 11,
+     "text": "Make it shorter or longer."
+    },
+    {
+     "start": 11,
+     "end": 15,
+     "text": "Accept & Copy. One pulse. Framing saved to project."
+    }
+   ],
+   "faster": [],
+   "_note": "F1 step 4 uses the real Accept & Copy flow from the shipping app (0.10.4): one sphere pulse, then the 'Framing saved to project' bubble ('Copied' chip on Android 12 and older). Source: owner brief, 12 Dec 2026. Do not invent other copy.",
+   "footnote": "Framing uses Sphere Cloud. Sphere asks first."
   }
+ }
 }

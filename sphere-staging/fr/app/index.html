@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sphere by KubeAI - un outil de capture flottant pour Android</title>
+<meta name="description" content="Sphere by KubeAI: a floating capture tool for Android. A new colour every day, Night desk in emerald and brass, captures that stay on your phone.">
+<style>
+  :root { --ink:#1d1c1e; --ink2:#55525a; --gold:#b98a1e; --green:#1f5c3d; --hair:#e5e2e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#faf9fb; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--hair); }
+  .meta { color: var(--ink2); font-size: .9rem; margin-bottom: 8px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--green); }
+  nav.top { margin: 0 0 28px; font-size: .95rem; }
+  nav.top a { text-decoration: none; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--ink2); font-size: .85rem; }
+  .brand { color: var(--gold); }
+</style>
+<style>
+.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
+.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-sw .cur{opacity:.5}
+.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="./">À propos de Sphere</a> &nbsp;&middot;&nbsp; <a href="../privacy/">Politique de confidentialité</a> &nbsp;&middot;&nbsp; <a href="../deletion/">Supprimer votre compte</a><div class="lang-sw" id="lang-sw"></div>
+  </nav>
+<h1><span class="brand">Sphere</span> par KubeAI</h1>
+<p class="meta">Un outil de capture flottant pour Android.</p>
+
+<p>Une petite sphère flotte au-dessus de vos autres applications. Double-tapez-la pour une capture instantanée ; un simple appui au repos ne fait rien, pour que les captures ne soient jamais accidentelles. Faites-la glisser sur sa cible en bas et elle réalise une longue capture assemblée, sans les mains. Un appui long ouvre ses outils, dont REC pour les longs fils denses en texte.</p>
+
+<p>REC transforme ce qu’il enregistre en texte consultable sur votre téléphone ; les autres captures reviennent en images (Image / Open / Share). Les captures sont traitées sur votre téléphone par défaut. Chaque fonction Sphere Cloud demande avant d’envoyer quoi que ce soit pour la première fois. Pas de publicité, pas d’analyse, pas de pistage.</p>
+
+<h2>Une nouvelle couleur chaque jour</h2>
+<p>Le thème du jour est généré, pas choisi dans une liste. La couleur de la sphère vient du jour de l’année : sa teinte est le numéro du jour multiplié par l’angle d’or (137,50776 degrés ; un 137,5 arrondi se répéterait tous les 144 jours), dessiné en OKLCH, pour que chacun des 365 jours de l’année ait sa propre couleur. Aucun jour ne se ressemble, et une même date se ressemble d’une année sur l’autre.</p>
+<p>Le reste de la coque suit cette teinte à décalages fixes : Rescue à 120 degrés, Auto-scroll à 240, le bouton d’enregistrement à 300, et les petits outils prennent le complément à 180, adouci.</p>
+<p>Night desk est un ensemble de matériaux fixe : verre cerclé émeraude et laiton poli, comme une lampe de banquier sur un bureau sombre. Il ne change jamais selon le jour. Le suivi du téléphone associe le mode clair à Day et le mode sombre à Night desk, et le nouveau thème s’applique dès que vous choisissez.</p>
+
+<h2>Honnête par conception</h2>
+<p>Sphere rend exactement ce qu’elle a capturé : aucune réécriture, aucun résumé. Direct text, qui lit l’écran via l’API d’accessibilité d’Android plutôt que les pixels, est optionnel, expérimental, désactivé par défaut et soumis à un consentement séparé.</p>
+
+<h2>Votre compte</h2>
+<p>Sphere exige un compte avant de pouvoir capturer. La connexion passe par Firebase Authentication ; vos captures elles-mêmes restent sur votre téléphone. Vous pouvez supprimer votre compte depuis Settings à tout moment.</p>
+
+<footer>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="../privacy/">Politique de confidentialité</a> &middot; <a href="../deletion/">Supprimer votre compte</a></footer>
+</main>
+<script>
+(function(){
+  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
+  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
+  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
+  function detect(){
+    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
+    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
+    if(!s){var ls=navigator.languages||[navigator.language||''];
+      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
+        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
+  }
+  if(CUR==='en'&&!m[2])detect();
+  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
+    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
+      a.textContent=lab[l];
+      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
+      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
+      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
+})();
+</script>
+</body>
+</html>
