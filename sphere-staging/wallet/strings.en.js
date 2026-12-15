@@ -95,7 +95,7 @@ window.STR = {
   "g_steps_title": "How to redeem",
   "g_step_1": "Get Sphere from Google Play.",
   "g_step_2": "Open Sphere and sign in.",
-  "g_step_3": "Tap Redeem. The code is already filled in.",
+  "g_step_3": "Tap Redeem on your plan card. The code is already filled in.",
   "g_byhand": "No Redeem button? In Sphere, open Settings. Under your plan, tap Have a code? and type the code.",
   "g_not_android": "Sphere is an Android app. Open this page on your Android phone. Your code works there.",
   "g_soon": "Sphere is not on Google Play yet. Keep this code. It works for 12 months.",
