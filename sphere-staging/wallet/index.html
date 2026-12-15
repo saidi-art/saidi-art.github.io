@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sphere Wallet: five gifts, ready to give</title>
+<meta name="claude:search" content="Sphere Wallet feature page: five gift cards, each giving a friend 30 days of Plus. Tap the wallet to fan out the cards and see one up close; steps for giving and redeeming, rules, privacy and a code box. Warm paper by day, emerald and brass by night.">
+<meta name="description" content="Every Sphere account has a Wallet with five gift cards. Each card gives one friend 30 days of Plus.">
+<!-- Production: canonical and hreflang per language, og tags per language. Staging stays noindex. -->
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://sphere.kubeai.info/wallet">
+<meta property="og:title" content="Sphere Wallet">
+<meta property="og:description" content="Five gifts, ready to give.">
+<meta property="og:image" content="https://sphere.kubeai.info/wallet/og-wallet.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/latin-400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/latin-700.css">
+<link rel="stylesheet" href="wallet.css">
+<script src="strings.en.js"></script>
+<script src="cards.js"></script>
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-s="skip"></a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span><span dir="ltr">Sphere</span></a>
+  <nav class="nav"><a href="../" data-s="nav_home"></a><a href="#" aria-current="page" data-s="nav_wallet"></a><a href="../privacy/" data-s="nav_privacy"></a></nav>
+  <button class="tgl" type="button" data-sa="aria-label:theme_toggle"></button>
+</div></header>
+
+<main id="main">
+<!-- 1. Hero -->
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <div class="eyebrow" data-s="w_eyebrow"></div>
+    <h1 data-s="w_title"></h1>
+    <p class="lead" style="margin:0" data-s="w_lead"></p>
+    <p class="muted" style="margin:0;font-weight:600" data-s="w_lead2"></p>
+    <div class="row"><a class="btn" href="#give"><span data-s="w_cta"></span><span data-i="arrow" style="display:flex"></span></a></div>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-expanded="false" data-sa="aria-label:w_wallet_label">
+      <div class="case" aria-hidden="true"><i></i><b data-s="w_case"></b></div>
+    </div>
+    <div class="hint" id="hint" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- 2. The set -->
+<section><div class="wrap">
+  <div class="eyebrow" data-s="w_eyebrow"></div>
+  <h2 style="margin-top:10px" data-s="set_title"></h2>
+  <p class="lead" data-s="set_body"></p>
+  <div class="set" id="set"></div>
+</div></section>
+
+<!-- 3. How to give -->
+<section id="give"><div class="wrap">
+  <div class="eyebrow" data-s="give_eyebrow"></div>
+  <h2 style="margin-top:10px" data-s="give_title"></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="m-row"><div class="ic" data-i="wallet"></div><div class="tx"><b data-s="mock_wallet"></b><span data-s="mock_count"></span></div>
+        <div class="edges" aria-hidden="true"><i style="background:#0F3A2B"></i><i style="background:#3A2C16"></i><i style="background:#F2E1D6"></i><i style="background:#11313E"></i><i style="background:#E3DEF7"></i></div></div></div>
+      <div class="num">1</div><h3 data-s="give_1_t"></h3><p class="muted" style="margin:0" data-s="give_1_b"></p>
+    </div>
+    <div class="step">
+      <div class="art" id="art2"></div>
+      <div class="num">2</div><h3 data-s="give_2_t"></h3><p class="muted" style="margin:0" data-s="give_2_b"></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="m-share"><div class="m-switch"><span data-s="mock_addname"></span><span class="sw" aria-hidden="true"></span></div><div class="m-btn" data-s="mock_share"></div></div></div>
+      <div class="num">3</div><h3 data-s="give_3_t"></h3><p class="muted" style="margin:0" data-s="give_3_b"></p>
+    </div>
+  </div>
+  <p class="note"><span data-i="link" style="display:flex"></span><span data-s="give_note"></span></p>
+</div></section>
+
+<!-- 4. The friend's path -->
+<section><div class="wrap">
+  <div class="eyebrow" data-s="friend_eyebrow"></div>
+  <h2 style="margin-top:10px" data-s="friend_title"></h2>
+  <ol class="path">
+    <li><span class="pi" data-i="link"></span><p data-s="friend_1"></p></li>
+    <li><span class="pi" data-i="download"></span><p data-s="friend_2"></p></li>
+    <li><span class="pi" data-i="person"></span><p data-s="friend_3"></p></li>
+    <li><span class="pi" data-i="gift"></span><p data-s="friend_4"></p></li>
+  </ol>
+  <p class="note"><span data-i="info" style="display:flex"></span><span data-s="friend_note"></span></p>
+</div></section>
+
+<!-- 5. Given -->
+<section><div class="wrap given-grid">
+  <div id="givenCard" style="width:300px"></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="eyebrow" data-s="given_eyebrow"></div>
+    <h2 data-s="given_title"></h2>
+    <p class="lead" style="margin:0" data-s="given_body"></p>
+  </div>
+</div></section>
+
+<!-- 6. Rules and privacy -->
+<section><div class="wrap">
+  <h2 data-s="rules_title"></h2>
+  <ul class="rules">
+    <li><span data-i="once" style="display:flex"></span><span data-s="rule_once"></span></li>
+    <li><span data-i="self" style="display:flex"></span><span data-s="rule_self"></span></li>
+    <li><span data-i="plus" style="display:flex"></span><span data-s="rule_who"></span></li>
+    <li><span data-i="cal" style="display:flex"></span><span data-s="rule_expire"></span></li>
+    <li><span data-i="stack" style="display:flex"></span><span data-s="rule_refill"></span></li>
+    <li><span data-i="shield" style="display:flex"></span><span data-s="rule_play"></span></li>
+  </ul>
+  <div class="privacy">
+    <h3 data-s="priv_title"></h3>
+    <ul>
+      <li><span data-i="person" style="display:flex"></span><span data-s="priv_name"></span></li>
+      <li><span data-i="eye" style="display:flex"></span><span data-s="priv_seen"></span></li>
+      <li><span data-i="trash" style="display:flex"></span><span data-s="priv_delete"></span></li>
+    </ul>
+    <a href="/privacy" data-s="priv_link"></a>
+  </div>
+</div></section>
+
+<!-- 7. Have a code? -->
+<section id="code"><div class="wrap have">
+  <h2 data-s="have_title"></h2>
+  <p class="muted" style="margin:0" data-s="have_body"></p>
+  <form id="codeForm" novalidate>
+    <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SPHR-7K2-Q9M" data-sa="aria-label:have_label" dir="ltr">
+    <button class="btn" type="submit" data-s="have_go"></button>
+  </form>
+  <div class="err" id="codeErr" role="alert"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span data-s="foot_line"></span><span data-s="foot_contact"></span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+  <div class="big" id="ovCard"></div>
+  <p data-s="w_up_close"></p>
+  <button class="btn" type="button" id="ovClose" data-s="w_close"></button>
+</div>
+
+<script src="gift-code.js"></script>
+<script>
+applyStrings();
+const CODES=['SPHR-7K2-Q9M','SPHR-M4T-D8R','SPHR-H9W-X3C','SPHR-3BN-E7K','SPHR-Q8V-A5P'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Hero wallet: closed = 30 dp peeks, open = 64 dp fan with a slight tilt (Motion board). */
+const stage=document.getElementById('stage'),hint=document.getElementById('hint');
+const slots=DESIGNS.map((d,i)=>{const b=document.createElement('button');b.className='slot';b.type='button';b.tabIndex=-1;
+  b.appendChild(makeCard(d,{code:CODES[i]}));b.style.zIndex=i+1;stage.insertBefore(b,stage.querySelector('.case'));return b});
+let open=false;
+function layout(){slots.forEach((s,i)=>{
+  const y=open?i*64-10:200+i*30, r=open?(i-2)*1.6:0;
+  s.style.transitionDelay=open&&!reduce?((4-i)*40)+'ms':'0ms';
+  s.style.transform=`translateY(${y}px) rotate(${r}deg)`;s.tabIndex=open?0:-1});
+  stage.setAttribute('aria-expanded',open);hint.textContent=t(open?'w_tap_card':'w_tap_open')}
+function setOpen(v){if(reduce){stage.style.transition='opacity .15s';stage.style.opacity=0;setTimeout(()=>{open=v;layout();stage.style.opacity=1},150)}else{open=v;layout()}}
+stage.addEventListener('click',e=>{const s=e.target.closest('.slot');if(open&&s){pick(slots.indexOf(s))}else setOpen(!open)});
+stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===stage){e.preventDefault();setOpen(!open)}});
+layout();
+
+/* Pick: the card lifts out at full size */
+const ov=document.getElementById('ov'),ovCard=document.getElementById('ovCard');
+function pick(i){ovCard.innerHTML='';ovCard.appendChild(makeCard(DESIGNS[i],{code:CODES[i]}));ov.classList.add('on');document.getElementById('ovClose').focus()}
+function closeOv(){ov.classList.remove('on');stage.focus()}
+document.getElementById('ovClose').onclick=closeOv;ov.addEventListener('click',e=>{if(e.target===ov)closeOv()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeOv()});
+
+/* The set */
+const set=document.getElementById('set');
+DESIGNS.forEach((d,i)=>{const f=document.createElement('figure');const m=document.createElement('div');m.className='mini-card';m.appendChild(makeCard(d,{code:CODES[i]}));
+  const cap=document.createElement('figcaption');cap.textContent=t('design_'+d);f.append(m,cap);set.appendChild(f)});
+
+/* Step 2 art: a card lifting */
+const a2=document.getElementById('art2');const lift=document.createElement('div');lift.style.cssText='transform:scale(.42) rotate(-4deg);transform-origin:50% 50%;position:absolute;top:-40px';
+lift.appendChild(makeCard('Dawn',{code:CODES[2]}));a2.appendChild(lift);
+
+/* Given card */
+document.getElementById('givenCard').appendChild(makeCard('Lagoon',{code:CODES[3],given:t('given_date')}));
+
+/* Have a code? */
+const f=document.getElementById('codeForm'),inp=document.getElementById('codeIn'),err=document.getElementById('codeErr');
+f.addEventListener('submit',e=>{e.preventDefault();const c=GiftCode.normalize(inp.value);
+  if(!c){err.textContent=t('have_bad');inp.setAttribute('aria-invalid','true');inp.focus();return}
+  err.textContent='';location.href=GiftCode.pageUrl(c)});
+</script>
+</body>
+</html>
