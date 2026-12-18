@@ -1,110 +1,262 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A gift of Sphere Plus</title>
-<meta name="claude:search" content="Gift landing page for a Sphere Wallet code: shows the code with a copy button, a Google Play button and three steps to redeem. Brass gift panel with an engraved plus sphere.">
-<!-- Every /g/<code> page: never indexed, never leaks the code to other sites. -->
+<meta name="claude:search" content="Gift landing page for a Sphere Wallet code: the Emerald gift card, the code with an outline Copy button, a brass Google Play button, three redeem steps and a QR code on desktop. Dark by default, light when the visitor's system is light.">
+<!-- /g/* rules: never indexed; the code never leaves this page in a referrer, a title, og tags or analytics. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
-<!-- Link previews: the same generic image for every code. Never put the code in og tags. -->
+<meta name="color-scheme" content="dark light">
 <meta property="og:title" content="A gift of Sphere Plus">
-<meta property="og:description" content="A friend sent you 30 days of Plus.">
+<meta property="og:description" content="You have 30 days of Plus.">
 <meta property="og:image" content="https://sphere.kubeai.info/wallet/og-gift.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<!-- Production: use the site's own font files (assets/fonts). These links are for the review copy only. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/latin-600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/latin-700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/latin-700.css">
-<link rel="stylesheet" href="../wallet/wallet.css">
-<script src="../wallet/strings.en.js"></script>
-<script src="../wallet/site.js"></script>
-<script src="../wallet/gift-code.js"></script>
+<style>
+/* Tokens from the 17 Dec addendum. Dark is the default; the visitor's light setting switches to light. */
+:root{
+  --ground:#101013; --ink:#F3E7CB; --ink2:rgba(243,231,203,.72); --ink3:rgba(243,231,203,.5); --line:rgba(243,231,203,.12);
+  --codebg:rgba(201,164,92,.10); --outline:#C9A45C; --gold:#E0B865; --sage:#9BD6A7;
+  --brass:linear-gradient(180deg,#F2D28A 0%,#D4A955 55%,#B88A3C 100%); --onbrass:#16130C;
+  --cardshadow:0 18px 40px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.12);
+  --sans:Inter,system-ui,sans-serif; --head:Sora,Inter,system-ui,sans-serif; --mono:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root[data-theme="auto"]{
+  --ground:#F9F6F0; --ink:#191919; --ink2:rgba(25,25,25,.70); --ink3:rgba(25,25,25,.52); --line:rgba(25,25,25,.12);
+  --codebg:rgba(138,106,44,.08); --outline:#8A6A2C; --gold:#7A5C22; --sage:#2E7D4F; --cardshadow:0 18px 40px rgba(60,40,10,.22),0 2px 6px rgba(0,0,0,.10); color-scheme:light}}
+:root[data-theme="light"]{
+  --ground:#F9F6F0; --ink:#191919; --ink2:rgba(25,25,25,.70); --ink3:rgba(25,25,25,.52); --line:rgba(25,25,25,.12);
+  --codebg:rgba(138,106,44,.08); --outline:#8A6A2C; --gold:#7A5C22; --sage:#2E7D4F; --cardshadow:0 18px 40px rgba(60,40,10,.22),0 2px 6px rgba(0,0,0,.10); color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink)}
+body{font:400 16px/24px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--outline);outline-offset:3px;border-radius:8px}
+.page{max-width:1280px;margin:0 auto;padding:20px 22px 36px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/24px var(--head);text-decoration:none;align-self:flex-start}
+.orb{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 42%,#1F9464 0%,#0F6442 55%,#07381F 100%);box-shadow:0 0 0 1.2px #C99A48}
+h1{margin:0;font:700 30px/36px var(--head)}
+.lead{margin:10px 0 0;color:var(--ink2)}
+.main{display:flex;flex-direction:column;gap:22px}
+.text{display:flex;flex-direction:column;gap:22px}
+.cardwrap{display:flex;justify-content:center;margin:4px 0 6px}
+.tilt{transform:rotate(-2deg)}
+[dir="rtl"] .tilt{transform:rotate(2deg)}
+/* Forced-RTL preview: each string takes its own base direction, layout still mirrors */
+[dir="rtl"] [data-s]{unicode-bidi:plaintext}
+[dir="rtl"] li>span,[dir="rtl"] #qrBody{unicode-bidi:plaintext}
+/* the code */
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--codebg);box-shadow:inset 0 0 0 1px var(--line);direction:ltr}
+.code{font:700 22px/28px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.copy{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--gold);font:700 15px/20px var(--sans);display:flex;align-items:center;gap:8px;cursor:pointer}
+.copy svg{width:18px;height:18px}
+.copy .ok{color:var(--sage)}
+.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* actions */
+.play{min-height:54px;border-radius:27px;background:var(--brass);color:var(--onbrass);font:800 17px/22px var(--sans);display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:0 22px}
+.play svg{width:20px;height:20px;flex:none}
+.soon{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--ink)}
+.soon svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:1px}
+.qr{display:none;align-items:center;gap:16px;padding:14px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.qr canvas,.qr img{width:104px;height:104px;flex:none;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:15px;line-height:22px;color:var(--ink2)}
+.qr b{color:var(--ink)}
+/* steps */
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+li{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--gold);font:700 14px/28px var(--head);text-align:center}
+li span:last-child{color:var(--ink2)}
+li b{color:var(--ink);font-weight:700}
+.fine{margin:0;font-size:14px;line-height:21px;color:var(--ink3)}
+.rule{height:1px;background:var(--line)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;line-height:20px;color:var(--ink3)}
+.foot a{color:var(--ink3);text-decoration:underline;text-underline-offset:3px}
+.hidden{display:none!important}
+/* desktop: two columns, card on the right, QR shown (G4/G5) */
+@media (min-width:900px){
+  .page{padding:36px 96px;gap:44px}
+  .main{display:grid;grid-template-columns:minmax(0,560px) auto;grid-template-areas:"head card" "text card";column-gap:96px;row-gap:22px;align-items:start}
+  .head{grid-area:head;display:flex;flex-direction:column;gap:22px}
+  .text{grid-area:text}
+  .rule{display:none}
+  h1{font-size:44px;line-height:52px}
+  .lead{font-size:18px;line-height:27px;margin-top:0}
+  .cardwrap{grid-area:card;align-self:center;padding-inline-end:20px;margin:0}
+  .tilt{transform:rotate(-3deg)}
+  [dir="rtl"] .tilt{transform:rotate(3deg)}
+  .play{max-width:360px}
+  .qr{display:flex}
+  .foot{margin-top:-8px}
+}
+/* the Emerald card, from the app design board (live HTML so its words translate) */
+.card{position:relative;overflow:hidden;width:260px;height:325px;border-radius:26px;background:linear-gradient(180deg,#0F3A2B 0%,#0B2A1F 60%);box-shadow:var(--cardshadow),inset 0 0 0 1px rgba(255,255,255,.08);color:#F3E7CB;font-family:var(--sans)}
+@media (min-width:900px){.card{width:340px;height:425px}}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .top{position:absolute;left:22px;right:22px;top:18px;display:flex;align-items:center;font:700 15px/20px var(--head);gap:7px;direction:ltr}
+.card .top i{width:9px;height:9px;border-radius:50%;background:#C9A45C}
+.card .glow{position:absolute;left:50%;top:150px;width:210px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,200,110,.32) 0%,rgba(0,0,0,0) 66%)}
+.card .jewel{position:absolute;left:50%;top:150px;width:112px;height:112px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 82%,rgba(255,228,165,.9) 0%,rgba(242,192,100,.45) 15%,rgba(242,192,100,0) 36%),radial-gradient(circle at 34% 24%,rgba(200,245,220,.85) 0%,rgba(200,245,220,0) 22%),radial-gradient(circle at 50% 42%,#1F9464 0%,#0F6442 55%,#07381F 100%);
+  box-shadow:0 0 0 2px #C99A48,0 14px 30px rgba(0,0,0,.30),inset 0 -6px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:400 54px/1 Georgia,"Times New Roman",serif;color:#E9C97A;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+
+.card .bot{position:absolute;left:22px;right:22px;bottom:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.card .offer{font:700 20px/26px var(--head)}
+.card .pill{border-radius:14px;padding:7px 14px;background:rgba(201,164,92,.14);box-shadow:inset 0 0 0 1px #C9A45C;font:700 17px/22px var(--mono);letter-spacing:.08em;direction:ltr}
+.card .small{font-size:12px;line-height:16px;color:#C9B98F;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span><span dir="ltr">Sphere</span></a>
-  <button class="tgl" type="button" style="margin-inline-start:auto" data-sa="aria-label:theme_toggle"></button>
-</div></header>
+<div class="page">
+  <a class="brand" href="../"><span class="orb" aria-hidden="true"></span><span dir="ltr">Sphere</span></a>
 
-<main class="g-main">
-  <!-- Valid code -->
-  <div id="okView" class="hidden" style="display:flex;flex-direction:column;gap:28px">
-    <div class="gift">
-      <svg class="rays" id="rays" aria-hidden="true" viewBox="0 0 400 420" preserveAspectRatio="xMidYMin slice"></svg>
+  <!-- Gift view (G1–G5) -->
+  <main class="main hidden" id="gift">
+    <div class="head"><h1 data-s="title"></h1><p class="lead" data-s="lead"></p></div>
+    <div class="cardwrap"><div class="tilt"><div class="card" role="img" data-sa="aria-label:card_alt">
+      <svg aria-hidden="true" viewBox="0 0 260 325" preserveAspectRatio="xMidYMid slice" id="rings"></svg>
+      <div class="top"><i></i>Sphere</div>
+      <div class="glow" aria-hidden="true"></div>
       <div class="jewel" aria-hidden="true">+</div>
-      <div class="eyebrow" data-s="g_eyebrow"></div>
-      <h1 data-s="g_title"></h1>
-      <div class="lbl" data-s="g_code_label"></div>
-      <div class="codebox"><code id="code"></code><button type="button" id="copy"><span data-i="copy" style="display:flex"></span><span id="copyTx" data-s="g_copy"></span></button></div>
-    </div>
-    <p class="lead" style="margin:0;font-size:18px" data-s="g_lead"></p>
+      <div class="bot"><div class="offer" data-s="card_offer"></div><div class="pill" data-code></div><div class="small"><span data-s="card_nocard"></span> · <span dir="ltr">sphere.kubeai.info</span></div></div>
+    </div></div></div>
 
-    <div class="ctas" id="ctas">
-      <a class="btn" id="play" href="#"><span data-i="download" style="display:flex"></span><span data-s="g_play"></span></a>
-      <a class="btn ghost" id="openApp" href="#"><span data-i="open" style="display:flex"></span><span data-s="g_open"></span></a>
-    </div>
-    <div class="callout hidden" id="notAndroid"><span data-i="phone" style="display:flex"></span><span data-s="g_not_android"></span></div>
-    <div class="callout hidden" id="soon"><span data-i="info" style="display:flex"></span><span data-s="g_soon"></span></div>
+    <div class="text">
 
-    <div>
-      <h3 style="margin-bottom:10px" data-s="g_steps_title"></h3>
-      <ol class="gsteps">
-        <li><span class="n">1</span><span data-s="g_step_1"></span></li>
-        <li><span class="n">2</span><span data-s="g_step_2"></span></li>
-        <li><span class="n">3</span><span data-s="g_step_3"></span></li>
+      <div class="codebox">
+        <span class="lbl" data-s="code_label"></span>
+        <span class="code" data-code></span>
+        <button class="copy" type="button" id="copy"></button>
+      </div>
+      <span class="lbl" id="copyStatus" role="status" aria-live="polite"></span>
+
+      <a class="play" id="play" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.2-8.5z" fill="currentColor" opacity=".85"/><path d="M4 3.5l12 6.9-2.8 2.6z" fill="currentColor"/><path d="M4 20.5l12-6.9-2.8-2.6z" fill="currentColor" opacity=".7"/><path d="M16 10.4l3.6 2.1-3.6 2.1-2.8-2.1z" fill="currentColor"/></svg><span data-s="play"></span></a>
+      <p class="soon hidden" id="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg><span data-s="soon"></span></p>
+
+      <div class="qr" id="qr"><canvas id="qrc" width="116" height="116" role="img" data-sa="aria-label:qr_alt"></canvas><span><b data-s="qr_title"></b><br><span id="qrBody"></span></span></div>
+
+      <ol>
+        <li><span class="n">1</span><span><b data-s="step1_b"></b> <span data-s="step1"></span></span></li>
+        <li><span class="n">2</span><span><b data-s="step2_b"></b> <span data-s="step2"></span></span></li>
+        <li><span class="n">3</span><span><b data-s="step3_b"></b> <span data-s="step3"></span></span></li>
       </ol>
-      <p class="muted" style="font-size:15px;margin:10px 0 0" data-s="g_byhand"></p>
+      <p class="fine" data-s="fine"></p>
+      <div class="rule"></div>
+      <div class="foot"><a href="../privacy/" data-s="privacy"></a><a href="#" id="already" data-s="already"></a></div>
     </div>
-    <ul class="fine">
-      <li data-s="g_fine_1"></li><li data-s="g_fine_2"></li><li data-s="g_fine_3"></li>
-    </ul>
-    <a href="../wallet/" id="more" data-s="g_more"></a>
-  </div>
+  </main>
 
-  <!-- Missing or broken code -->
-  <div id="badView" class="hidden have" style="flex-direction:column;gap:14px">
-    <div class="jewel" aria-hidden="true" style="width:72px;height:72px;font-size:36px">+</div>
-    <h1 style="font-size:clamp(34px,7vw,48px)" data-s="g_bad_title"></h1>
-    <p class="muted" style="margin:0" data-s="g_bad_body"></p>
-    <form id="codeForm" novalidate>
-      <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SPHR-7K2-Q9M" data-sa="aria-label:have_label" dir="ltr">
-      <button class="btn" type="submit" data-s="have_go"></button>
-    </form>
-    <div class="err" id="codeErr" role="alert"></div>
-  </div>
-</main>
+  <!-- Missing code (G6) -->
+  <main class="text hidden" id="missing" style="max-width:560px">
+    <h1 style="margin-top:24px" data-s="missing_title"></h1>
+    <p class="lead" style="margin:0" data-s="missing_body"></p>
+    <a class="play" id="play2" href="#"><span data-s="play"></span></a>
+    <p class="soon hidden" id="soon2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg><span data-s="soon"></span></p>
+    <div class="rule"></div>
+    <div class="foot"><a href="../privacy/" data-s="privacy"></a></div>
+  </main>
+</div>
 
-<footer><div class="wrap"><span data-s="foot_line"></span><span data-s="foot_contact"></span></div></footer>
-
+<script src="gift.strings.en.js"></script>
+<script src="qr.min.js"></script>
 <script>
-applyStrings();
-document.title=t('g_title_page');
-/* engraved rays, as on the Brass card */
-(function(){let h='';for(let a=0;a<360;a+=5){const r=a*Math.PI/180;h+=`<line x1="200" y1="150" x2="${200+600*Math.cos(r)}" y2="${150+600*Math.sin(r)}" stroke="rgba(224,184,101,.16)" stroke-width="1"/>`}document.getElementById('rays').innerHTML=h})();
+{
+/* ---- Config: owner decisions. Change them here only. ---- */
+const CFG = {
+  packageId: "app.scrollrsi.sphere",
+  playLive: false,   // false until the Play listing is public (settled 17 Dec)
+  prefix: "SPHR",
+  alphabet: "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  // no 0, O, 1, I, L
+};
 
-const {code,raw}=GiftCode.fromLocation();
-const q=new URLSearchParams(location.search);
-const android=q.get('device')?q.get('device')==='android':GiftCode.isAndroid; // ?device= is for preview only
-if(code){
-  document.getElementById('okView').classList.remove('hidden');
-  document.getElementById('code').textContent=code;
-  document.getElementById('play').href=GiftCode.playUrl(code);
-  document.getElementById('openApp').href=GiftCode.appUrl(code);
-  if(!GiftCode.CFG.playLive){document.getElementById('ctas').classList.add('hidden');document.getElementById('soon').classList.remove('hidden')}
-  else if(!android){document.getElementById('openApp').classList.add('hidden');document.getElementById('notAndroid').classList.remove('hidden')}
-  const cb=document.getElementById('copy'),ct=document.getElementById('copyTx');
-  cb.onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(e){const r=document.createRange();r.selectNode(document.getElementById('code'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(_){}}
-    ct.textContent=t('g_copied');setTimeout(()=>ct.textContent=t('g_copy'),1800)};
-}else{
-  document.getElementById('badView').classList.remove('hidden');document.getElementById('badView').style.display='flex';
-  const inp=document.getElementById('codeIn'),err=document.getElementById('codeErr');inp.value=raw||'';
-  document.getElementById('codeForm').addEventListener('submit',e=>{e.preventDefault();const c=GiftCode.normalize(inp.value);
-    if(!c){err.textContent=t('have_bad');inp.setAttribute('aria-invalid','true');inp.focus();return}location.href=GiftCode.pageUrl(c)});
+/* ---- Words: the site's wording list. English fills any missing line. ---- */
+const EN = window.GIFT_STR, LANG = window.GIFT_STR_LANG || {};
+const t = k => (LANG[k] && String(LANG[k]).trim()) ? LANG[k] : EN[k];
+document.querySelectorAll("[data-s]").forEach(e => e.textContent = t(e.dataset.s));
+document.querySelectorAll("[data-sa]").forEach(e => { const [a, k] = e.dataset.sa.split(":"); e.setAttribute(a, t(k)); });
+document.title = t("page_title");
+
+/* ---- Review copy only: ?theme=, ?dir=, ?state=. Production drops this block. ---- */
+const q = new URLSearchParams(location.search);
+if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+if (q.get("dir") === "rtl") document.documentElement.dir = "rtl";
+if (q.get("state") === "live") CFG.playLive = true;
+
+/* ---- The code: from /g/<code>, accepted with or without dashes, any case.
+   The order matters: the review sheet and the staging host pass the code as ?code=,
+   so the query is read before the path. ---- */
+const re = new RegExp("^" + CFG.prefix + "([" + CFG.alphabet + "]{3})([" + CFG.alphabet + "]{3})$");
+function normalize(raw) {
+  let s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = s.match(re); return m ? CFG.prefix + "-" + m[1] + "-" + m[2] : null;
+}
+function rawFromLocation() {
+  if (q.get("code") !== null) return q.get("code");
+  if (location.hash.length > 1) return decodeURIComponent(location.hash.slice(1));
+  const m = location.pathname.match(/\/g\/([^/?#]*)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+const code = normalize(rawFromLocation());
+const playUrl = c => "https://play.google.com/store/apps/details?id=" + CFG.packageId + (c ? "&referrer=" + encodeURIComponent("code=" + c) : "");
+/* This page's own address, derived from where it is served, so the link and the QR are
+   correct on the staging host (codes ride as ?code= there) and on the live site (/g/<code>). */
+const onSite = /(^|\.)kubeai\.info$/.test(location.hostname);
+const pageUrl = c => {
+  if (!onSite) return "index.html#" + String(c).replace(/-/g, "");
+  const base = location.pathname.replace(/\/(wallet\/?|g\/.*)$/, "/") || "/";
+  return location.origin + base + "g/" + (base === "/" ? c : "?code=" + encodeURIComponent(c));
+};
+
+if (!code) {
+  document.getElementById("missing").classList.remove("hidden");
+  document.getElementById("play2").href = playUrl(null);
+  if (!CFG.playLive) { document.getElementById("play2").classList.add("hidden"); document.getElementById("soon2").classList.remove("hidden"); }
+} else {
+  document.getElementById("gift").classList.remove("hidden");
+  document.querySelectorAll("[data-code]").forEach(e => e.textContent = code);
+  document.getElementById("play").href = playUrl(code);
+  document.getElementById("already").href = pageUrl(code);
+  document.getElementById("qrBody").textContent = t(CFG.playLive ? "qr_body" : "qr_body_soon");
+  if (!CFG.playLive) { document.getElementById("play").classList.add("hidden"); document.getElementById("soon").classList.remove("hidden"); }
+
+  /* engraved rings, as on the Emerald card */
+  let h = ""; for (let r = 70; r <= 252; r += 14) h += `<circle cx="130" cy="150" r="${r}" fill="none" stroke="rgba(201,164,92,.20)" stroke-width="1"/>`;
+  document.getElementById("rings").innerHTML = h;
+
+  /* Copy: outline button, "✓ Copied" for 2 seconds */
+  const btn = document.getElementById("copy"), status = document.getElementById("copyStatus");
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>';
+  const label = (ok) => { btn.innerHTML = ok ? '<span class="ok" aria-hidden="true">&#10003;</span>' : icon; btn.append(" " + t(ok ? "copied" : "copy")); };
+  label(false);
+  let timer;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(code); label(true); status.textContent = t("copied");
+      clearTimeout(timer); timer = setTimeout(() => { label(false); status.textContent = ""; }, 2000);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.querySelector(".code")); getSelection().removeAllRanges(); getSelection().addRange(r);
+      status.textContent = t("copy_failed");
+    }
+  });
+
+  /* QR of this page's own address, drawn on the page; nothing is sent anywhere */
+  try {
+    const qr = qrcode(0, "M"); qr.addData(pageUrl(code)); qr.make();
+    const n = qr.getModuleCount(), quiet = 2, cell = Math.floor(116 / (n + quiet * 2));
+    const c = document.getElementById("qrc"), size = cell * (n + quiet * 2); c.width = c.height = size;
+    const x = c.getContext("2d"); const cs = getComputedStyle(document.documentElement);
+    x.fillStyle = "#F3E7CB"; x.fillRect(0, 0, size, size);         // light quiet zone in both themes, so phones read it
+    x.fillStyle = "#101013";
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
+  } catch (e) { document.getElementById("qr").classList.add("hidden"); }
+}
 }
 </script>
 </body>
