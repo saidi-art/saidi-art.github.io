@@ -1,493 +1,434 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Sphere by KubeAI - a floating capture tool for Android</title>
+<title>Sphere — Capture here. Drop it there.</title>
 <meta name="description" content="Sphere by KubeAI: a floating capture tool for Android. Capture here, switch, drop there. On your phone by default; Sphere Cloud only after a yes.">
 <link rel="canonical" href="https://sphere.kubeai.info/">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:title" content="Sphere by KubeAI">
 <meta property="og:description" content="A floating capture tool for Android. Capture here, switch, drop there. On your phone by default; Sphere Cloud only after a yes.">
-<meta property="og:image" content="https://sphere.kubeai.info/assets/img/og.png">
-<meta property="og:url" content="https://sphere.kubeai.info/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/sphere.css">
-<style>
-  .vh{position:absolute;left:-9999px}
-  .brand-by{font-weight:400;font-size:.85rem;color:var(--ink2)}
-  .story{max-width:680px;margin:0 auto;padding:36px 20px 4px}
-  .story:last-of-type{padding-bottom:8px}
-  .site-foot{border-top:1px solid var(--hair);margin-top:40px;padding:20px 0 32px;color:var(--ink2);font-size:.85rem}
-  .site-foot p{margin:0}
-  .site-foot a{color:var(--link)}
-  .main{padding-bottom:8px}
-
-  /* v1 expansion components */
-  .story h2{scroll-margin-top:80px}
-  .demo-frame{margin:18px 0 4px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);
-    padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-  .demo-frame .df-title{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:.95rem;color:var(--ink)}
-  .demo-frame .df-note{font-size:.85rem;color:var(--ink2)}
-  .df-vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
-  .demo-frame video.df-vid{width:min(272px,86%);aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:14px;background:#0c1310}
-  .demo-frame .df-col{display:flex;flex-direction:column;align-items:center;gap:4px}
-  .demo-frame .df-cap{font-size:.92rem;color:var(--ink);min-height:1.3em;max-width:272px}
-  .demo-frame .df-faster{font-size:.78rem;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
-  .demo-frame .df-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem;color:var(--ink2);text-align:left;max-width:272px}
-  .demo-frame .df-steps li{margin:2px 0}
-  .ways{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin:14px 0 4px}
-  .way{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
-  .way h3{margin:0 0 6px}
-  .way p{margin:0;font-size:.95rem;color:var(--ink2)}
-  .key{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:10px;max-width:680px}
-  .key li{margin:0;padding:0}
-  .rec-demo{margin:18px 0 4px;max-width:680px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:18px 20px}
-  .rec-demo label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:8px}
-  .rec-demo input[type=range]{width:100%;accent-color:var(--gold)}
-  .rec-readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
-  .rec-speed{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink)}
-  .rec-note{font-size:.9rem;color:var(--ink2);flex:1 1 260px}
-  .rec-pause{margin-top:12px}
-</style>
-<style>
-:root{--c-sphere:#7A5FA0;--c-rescue:#4C8A5A;--c-scroll:#3E6FA8;--c-rec:#A85560;--c-tools:#8A8590;--c-ink:#1d1c1e}
-.g-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 8px 2px 0;vertical-align:middle;background:var(--acc,#ccc)}
-.g-card{padding:20px;border-radius:18px;background:#fff;border:1px solid #ECE8EE;display:flex;flex-direction:column;gap:8px}
-.g-card h3{margin:0;font-size:17px}
-.g-card p{margin:0;font-size:13.5px;line-height:1.5;color:#3D3932}
-.g-card small{font-size:11.5px;color:#5F5B57}
-.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px;margin:18px 0}
-.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:18px;margin:20px 0}
-.tw-card{padding:22px;border-radius:20px;background:#fff;border:1px solid #ECE8EE;border-top:4px solid var(--acc,#ccc);display:flex;flex-direction:column;gap:14px}
-.tw-head{display:flex;align-items:center;justify-content:space-between}
-.tw-head h3{margin:0;font-size:19px}
-.tw-ball{width:24px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--acc),white 45%),var(--acc) 55%,color-mix(in oklch,var(--acc),black 22%))}
-.tw-art{display:flex;align-items:center;justify-content:center;gap:14px;height:190px;border-radius:14px;background:color-mix(in oklch,var(--acc),white 93%)}
-.tw-phone{position:relative;width:92px;height:160px;border-radius:14px;border:3px solid #1d1c1e;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.tw-l{height:4px;border-radius:2px;background:#D9D4DC}
-.tw-dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:7px 10px;font-size:13px;line-height:1.45}
-.tw-dl dt{font-weight:600;color:#5F5B57}
-.tw-dl dd{margin:0}
-.gk-foot{font-size:13.5px;color:#5F5B57}
-.gk-lead{font-size:15px;line-height:1.55;color:#3D3932;margin:14px 0 2px}
-</style>
-<script>
-(function(){
-var now=new Date(),y=now.getFullYear();
-var doy=Math.round((new Date(y,now.getMonth(),now.getDate())-new Date(y,0,1))/864e5)+1;
-var hue=(doy*137.50776)%360;var n=function(h){return (((h%360)+360)%360).toFixed(1);};
-var r=document.documentElement.style;
-r.setProperty('--c-sphere','oklch(0.6 0.16 '+n(hue)+')');
-r.setProperty('--c-rescue','oklch(0.6 0.16 '+n(hue+120)+')');
-r.setProperty('--c-scroll','oklch(0.6 0.16 '+n(hue+240)+')');
-r.setProperty('--c-rec','oklch(0.66 0.17 '+n(hue+300)+')');
-r.setProperty('--c-tools','oklch(0.72 0.07 '+n(hue+180)+')');
-window.SPHUE=hue;window.SPHN=n;
-})();
-</script>
-<style>
-.recx-cols{display:flex;flex-wrap:wrap;gap:26px;margin:20px 0 8px;align-items:flex-start}
-.recx-side{flex:1 1 240px;max-width:340px}
-.recx-mid{flex:0 0 auto}
-.recx-try{flex:1 1 250px;max-width:380px}
-.recx-eyebrow{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:10px}
-.recx-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;counter-reset:rs}
-.recx-steps li{counter-increment:rs;display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#6E6973}
-.recx-steps li::before{content:counter(rs);font-weight:600;color:#8A8590;width:16px;flex:none}
-.recx-steps li.on{background:color-mix(in oklch,var(--c-rec),white 92%);color:#1d1c1e;font-weight:600}
-.recx-steps li.on::before{color:var(--c-rec)}
-.recx-phone{position:relative;width:320px;height:620px;border-radius:40px;padding:11px;background:#1d1c1e;box-shadow:0 24px 50px rgba(29,28,30,.22);margin:0 auto}
-.recx-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F4F2F6}
-.recx-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #ECE8EE;box-sizing:border-box}
-.recx-head span:first-child{font-size:12px;font-weight:600;color:#3D3932}
-.recx-chip{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c-rec)}
-.recx-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-rec);animation:recxBlink 1.4s ease-in-out infinite}
-.recx-chip.paused::before{animation:none;opacity:.4}
-.recx-scroll{position:relative;height:490px;overflow:hidden;touch-action:none}
-.recx-msgs{display:flex;flex-direction:column;gap:8px;padding:10px 12px;will-change:transform}
-.recx-m{max-width:86%;padding:7px 10px;border-radius:12px;background:#fff;font-size:11px;line-height:1.35;color:#1d1c1e}
-.recx-m.them{background:color-mix(in oklch,var(--c-rec),white 88%)}
-.recx-m b{display:block;font-size:9.5px;color:#5F5B57}
-.recx-ball{position:absolute;right:9px;top:150px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%));box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.recx-manual{position:absolute;left:20px;right:20px;top:220px;padding:10px 12px;border-radius:12px;background:rgba(29,28,30,.86);color:#fff;font-size:12px;line-height:1.45;text-align:center}
-.recx-bar{position:absolute;left:18px;right:18px;bottom:66px;height:44px;padding:5px 7px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.16);box-sizing:border-box}
-.recx-track{position:relative;width:100%;height:34px}
-.recx-track::before{content:"";position:absolute;left:0;right:0;top:13px;height:8px;border-radius:4px;background:color-mix(in oklch,var(--c-rec),white 82%)}
-.recx-fill{position:absolute;left:0;top:13px;height:8px;border-radius:4px;background:var(--c-rec)}
-.recx-thumb{position:absolute;top:0;width:48px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--c-rec);display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box}
-.recx-thumb span{width:3px;height:12px;border-radius:1px;background:var(--c-rec)}
-.recx-thumb span:last-child{display:none}
-.recx-thumb.paused span{display:block}
-.recx-thumb.paused span:first-child{display:none}
-.recx-range{position:absolute;inset:0;width:100%;height:34px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
-.recx-range:focus-visible{outline:2px solid #1d1c1e;outline-offset:4px;border-radius:17px}
-.recx-pill{position:absolute;left:12px;right:12px;bottom:12px;height:50px;padding:0 5px 0 14px;border-radius:25px;background:#1d1c1e;display:flex;align-items:center;gap:8px;box-sizing:border-box}
-.recx-pill-dot{width:10px;height:10px;border-radius:50%;background:var(--c-rec);flex:none}
-.recx-pill-t{font-size:12px;font-weight:600;color:#F3EBDD;flex:1}
-.recx-pill button{height:38px;padding:0 13px;border-radius:19px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
-.recx-pill button+button{border:0;background:#F3EBDD;color:#1d1c1e}
-.recx-proc{position:absolute;inset:0;background:rgba(244,242,246,.8);display:flex;align-items:center;justify-content:center}
-.recx-proc[hidden]{display:none}
-.recx-proc-card{width:230px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px}
-.recx-proc-card strong{font-size:15px}
-.recx-proc-card p{margin:0;font-size:12px;line-height:1.45;color:#3D3932}
-.recx-shimmer{position:relative;height:6px;border-radius:3px;background:color-mix(in oklch,var(--c-rec),white 85%);overflow:hidden}
-.recx-shimmer::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:3px;background:var(--c-rec);animation:recxShim 1.6s ease-in-out infinite}
-.recx-text{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
-.recx-text[hidden]{display:none}
-.recx-ncard{margin:10px;padding:11px 13px;border-radius:14px;background:#F4F2F6;display:flex;flex-direction:column;gap:8px}
-.recx-nhead{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:#5F5B57}
-.recx-nball{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--c-sphere),white 45%),var(--c-sphere) 55%,color-mix(in oklch,var(--c-sphere),black 25%))}
-.recx-ncard strong{font-size:12px}
-.recx-nacts{display:flex;gap:7px}
-.recx-nacts span{padding:5px 11px;border-radius:12px;font-size:11.5px;font-weight:600;color:#3D3932;background:#fff}
-.recx-nacts span:first-child{background:color-mix(in oklch,var(--c-rec),white 88%);color:var(--c-rec)}
-.recx-lines{flex:1;overflow:hidden;padding:4px 16px;display:flex;flex-direction:column;gap:8px}
-.recx-lines span{font-size:11px;line-height:1.45}
-.recx-label{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
-.recx-num strong{font-size:64px;font-weight:600;line-height:1;color:var(--c-rec);font-variant-numeric:tabular-nums}
-.recx-num span{font-size:15px;color:#5F5B57;margin-left:10px}
-.recx-tip{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #ECE8EE;margin:12px 0}
-.recx-tip strong{display:block;font-size:11.5px;color:var(--c-rec);margin-bottom:4px}
-.recx-tip p{margin:0;font-size:13.5px;line-height:1.5}
-.recx-btns{display:flex;flex-wrap:wrap;gap:10px}
-.recx-btns button{height:42px;padding:0 16px;border-radius:21px;border:1px solid #C9C4CC;background:#fff;font:600 13.5px Inter,sans-serif;cursor:pointer}
-.recx-btns button.wide{border:0;background:#1d1c1e;color:#fff;padding:0 20px}
-.recx-btns button[hidden]{display:none}
-@keyframes recxBlink{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes recxShim{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion: reduce){.recx-chip::before{animation:none}.recx-shimmer::after{animation:none}}
-</style>
-<style>
-.ui-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
-.ui-left{flex:1 1 260px;max-width:380px}
-.ui-mid{flex:0 0 auto}
-.ui-right{flex:1 1 250px;max-width:380px}
-.ui-btn{cursor:pointer}
-.ui-btn:focus-visible{outline:2px solid #1d1c1e;outline-offset:3px}
-.ui-pillbtn{height:42px;padding:0 16px;border-radius:21px;font:600 13.5px Inter,sans-serif}
-.ui-themes{display:flex;gap:8px;margin:14px 0}
-.ui-list{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:#1d1c1e}
-.ui-list b{font-weight:600}
-.ui-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ui-act{height:40px;padding:0 14px;border-radius:20px;border:1px solid #C9C4CC;background:#fff;font:600 13px Inter,sans-serif}
-.ui-phone{position:relative;width:330px;height:640px;border-radius:42px;padding:11px;background:#1d1c1e;box-shadow:0 28px 56px rgba(29,28,30,.24);margin:0 auto;box-sizing:border-box}
-.ui-screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;box-sizing:border-box}
-.ui-msgs{display:flex;flex-direction:column;gap:9px;padding:16px 14px;will-change:transform}
-.ui-m{max-width:78%;padding:8px 11px;border-radius:13px;font-size:11px;line-height:1.4}
-.ui-glow{position:absolute;left:96px;top:140px;width:250px;height:250px;border-radius:50%;pointer-events:none}
-.ui-tool,.ui-mini{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-sizing:border-box}
-.ui-pop{animation:uiPop .38s cubic-bezier(.2,.8,.3,1.2) both}
-@keyframes uiPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
-.ui-sphere{position:absolute;left:238px;top:246px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;box-sizing:border-box}
-.ui-sphere span{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;line-height:1;pointer-events:none}
-.ui-bar{position:absolute;left:30px;right:30px;bottom:98px;height:32px;border-radius:16px;overflow:hidden}
-.ui-barfill{position:absolute;left:0;top:0;bottom:0;width:58%}
-.ui-thumb2{position:absolute;left:142px;bottom:92px;width:52px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box}
-.ui-thumb2 span{width:4px;height:14px;border-radius:1px;background:#fff}
-.ui-pill{position:absolute;left:11px;right:11px;bottom:18px;height:58px;padding:0 7px 0 16px;border-radius:29px;background:#1A1A1A;display:flex;align-items:center;gap:9px;box-sizing:border-box}
-.ui-pill-dot{width:11px;height:11px;border-radius:50%;flex:none}
-.ui-pill-t{flex:1;display:flex;flex-direction:column;min-width:0}
-.ui-pill-t strong{font-size:13px;font-weight:600;color:#F3EBDD}
-.ui-pill-t small{font-size:10.5px;color:#B8AE9C}
-.ui-pill button{height:42px;padding:0 13px;border-radius:21px;border:1px solid rgba(243,235,221,.35);background:transparent;color:#F3EBDD;font:600 12.5px Inter,sans-serif;cursor:pointer}
-.ui-pill button+button{border:0;background:#F3EBDD;color:#1A1A1A}
-.ui-toast{position:absolute;left:36px;right:36px;top:64px;padding:9px 13px;border-radius:12px;background:rgba(26,26,26,.9);color:#F3EBDD;font-size:12.5px;text-align:center;animation:uiToast 1.9s ease both}
-@keyframes uiToast{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
-.ui-cap{display:block;margin-top:10px;font-size:12px;color:#5F5B57;text-align:center}
-.ui-legend-t{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5F5B57;margin-bottom:8px}
-.ui-parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.ui-parts span{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#1d1c1e;border:1px solid rgba(29,28,30,.12);background:#fff}
-.ui-note{font-size:12px;line-height:1.5;color:#6E6973}
-@media (prefers-reduced-motion: reduce){.ui-pop{animation:none}.ui-toast{animation:none}}
-</style>
-<style>
-/* unified upgrade: projects, framing, sorting, cloud, languages */
-.proj-tree{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px;font-size:14px}
-.pt-row{display:flex;align-items:center;gap:8px;padding:5px 0}
-.pt-fold{width:16px;height:12px;border:1.6px solid currentColor;border-radius:2px 4px 2px 2px;position:relative;flex:none;opacity:.75}
-.pt-fold::before{content:"";position:absolute;left:-1px;top:-5px;width:8px;height:4px;border:1.6px solid currentColor;border-bottom:0;border-radius:2px 3px 0 0}
-.pt-root{font-weight:600}
-.pt-n1{padding-left:18px}
-.pt-n2{padding-left:36px}
-.pt-n3{padding-left:54px}
-.pt-n4{padding-left:72px;color:#6E6973;font-size:13px}
-.pt-proj{font-weight:600}
-.pt-proj small,.pt-acct small{margin-left:8px;font-weight:400;color:#6E6973;font-size:11.5px}
-.pt-uncertain{color:color-mix(in oklch,var(--c-rec),black 30%)}
-.frx{margin:18px 0 4px}
-.frx-cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
-.frx-card{flex:1 1 320px;max-width:470px;border-radius:18px;background:#151816;border:1px solid #26302B;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(10,40,28,.25)}
-.frx-chathead{display:flex;align-items:center;gap:9px}
-.frx-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#20180A;background:radial-gradient(circle at 35% 30%,#FBEBC0 0%,#E9C878 45%,#B8924A 100%)}
-.frx-who{display:flex;flex-direction:column;line-height:1.25}
-.frx-who strong{font-size:13.5px;color:#E9E4DA}
-.frx-who small{font-size:10.5px;color:#9BA69E}
-.frx-filed{margin-left:auto;font-size:10.5px;font-weight:600;color:#D9B56E;border:1px solid rgba(217,181,110,.4);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.frx-capture{background:#1E2220;border-radius:12px;padding:10px 12px}
-.frx-capture b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA69E;margin-bottom:4px}
-.frx-capture p{margin:0;font-size:13.5px;line-height:1.55;color:#E9E4DA}
-.frx-capture small{display:block;margin-top:4px;font-size:11px;color:#9BA69E}
-.frx-msg{background:#232A26;border:1px solid rgba(201,164,92,.35);border-radius:12px;padding:10px 12px}
-.frx-msg b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#D9B56E;margin-bottom:4px}
-.frx-msg p{margin:0;font-size:14px;line-height:1.55;color:#F3EBDD}
-.frx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.frx-step{width:38px;height:38px;border-radius:50%;border:1.5px solid #C9A45C;background:transparent;color:#E9C878;font-size:18px;font-weight:600;cursor:pointer}
-.frx-len{min-width:104px;text-align:center;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;color:#F3EBDD}
-.frx-accept{height:38px;padding:0 14px;border-radius:19px;border:0;background:linear-gradient(90deg,#B8924A,#E9C878);color:#1A1508;font:600 13px Inter,sans-serif;cursor:pointer}
-.frx-reread{height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#D9B56E;font:600 12.5px Inter,sans-serif;cursor:pointer}
-.frx-reread:disabled{opacity:.55;cursor:default}
-.frx-saved{min-height:18px;margin:0;font-size:12.5px;color:#9BD8B4}
-.frx-side{flex:1 1 240px;max-width:360px;font-size:14px;line-height:1.55;color:#3D3932}
-.frx-side p{margin:8px 0 0}
-.frx-desc{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:12px 14px;margin-top:4px}
-.frx-desc strong{font-family:Sora,Inter,sans-serif;font-size:15px}
-.frx-desc p{margin:4px 0 0;font-size:13.5px;color:#5F5B57}
-.sort-card{max-width:520px;margin:18px auto 2px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:14px 16px}
-.sort-head{display:flex;align-items:center;gap:10px}
-.sort-head strong{font-family:Sora,Inter,sans-serif;font-size:15px}
-.sort-head>span:first-of-type{font-size:12.5px;color:#6E6973}
-.sort-switch{margin-left:auto;width:46px;height:26px;border-radius:13px;background:color-mix(in oklch,var(--c-rescue),white 30%);position:relative;flex:none}
-.sort-knob{position:absolute;left:22px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.sort-card p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#3D3932}
-.cloud-grid{display:grid;grid-template-columns:1fr auto 1.25fr;gap:14px;align-items:stretch;margin:18px 0 8px}
-.cloud-col{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
-.cloud-col h3{margin:0;font-size:17px}
-.cloud-sub{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:4px 0 10px}
-.cloud-col ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3D3932;display:flex;flex-direction:column;gap:6px}
-.cloud-col dl{margin:0;font-size:13.5px;line-height:1.5}
-.cloud-col dt{font-weight:600;margin-top:8px}
-.cloud-col dt:first-child{margin-top:0}
-.cloud-col dd{margin:2px 0 0;color:#5F5B57}
-.cloud-gate{display:flex;align-items:center;justify-content:center}
-.cloud-gate span{display:inline-block;padding:10px 7px;border-radius:999px;border:1.5px dashed var(--c-scroll);color:var(--c-scroll);font-weight:600;font-size:12px;writing-mode:vertical-rl;background:color-mix(in oklch,var(--c-scroll),white 92%)}
-.mode-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 8px}
-.mode-chips span{border:1px solid var(--hair);border-radius:14px;background:var(--panel);padding:10px 12px;font-size:13.5px;line-height:1.45;color:#3D3932}
-.mode-chips b{display:block;font-family:Sora,Inter,sans-serif;font-size:13.5px}
-@media (max-width:640px){.cloud-grid{grid-template-columns:1fr}.cloud-gate{padding:2px 0}.cloud-gate span{writing-mode:horizontal-tb;padding:6px 14px}}
-</style>
-<style>
-.lang-sw{display:inline-flex;gap:.35rem;align-items:center;margin-inline-start:.7rem;font-size:.85rem}
-.lang-sw a{text-decoration:none;padding:.08rem .5rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
-.lang-sw .cur{opacity:.5}
-.lang-note{font-size:.72rem;opacity:.7;font-weight:400}
-</style>
-<style>
-.hero-sub{font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:2px 0 8px}
-.hero .demo-frame{max-width:620px;margin:14px auto 0}
-.lang-wrap{display:inline-flex;align-items:center;gap:.4rem}
-.lang-lab{font-size:.8rem;opacity:.75}
-</style>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">by KubeAI</span></a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="app/">About Sphere</a>
-      <a href="wallet/">Wallet</a>
-      <a href="privacy/">Privacy policy</a>
-      <span class="lang-wrap"><span class="lang-lab">Language</span><span class="lang-sw" id="lang-sw"></span></span>
+
+<header id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="#top" data-goto="home"><span class="orb" aria-hidden="true"></span>Sphere</a>
+    <nav>
+      <a class="nav-link" href="./" aria-current="page" data-i18n="nav_home">Home</a>
+      <a class="nav-link" href="wallet/" data-i18n="nav_wallet">Wallet</a>
+      <a href="privacy/" data-i18n="privacy">Privacy</a>
+      <div class="lang-menu-wrap">
+      <button type="button" class="lang-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Languages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg><span data-i18n="languagesLabel">Languages</span><span aria-hidden="true">▾</span></button>
+      <div class="lang-menu" hidden>
+      <p data-i18n="langMenuHead">Languages</p>
+      <button type="button" class="lang-item selected" data-menu-lang="en" data-lang-name="English"><span class="tick" aria-hidden="true">✓</span>English</button>
+      <button type="button" class="lang-item" data-menu-lang="fr" data-lang-name="Français"><span class="tick" aria-hidden="true">✓</span>Français</button>
+      <button type="button" class="lang-item" data-menu-lang="ar" data-lang-name="العربية"><span class="tick" aria-hidden="true">✓</span>العربية</button>
+      <button type="button" class="lang-item" data-menu-lang="es" data-lang-name="Español"><span class="tick" aria-hidden="true">✓</span>Español<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="de" data-lang-name="Deutsch"><span class="tick" aria-hidden="true">✓</span>Deutsch<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="hi" data-lang-name="हिन्दी"><span class="tick" aria-hidden="true">✓</span>हिन्दी<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="ja" data-lang-name="日本語"><span class="tick" aria-hidden="true">✓</span>日本語<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <p data-i18n="langMenuFoot">English, Français and العربية switch this demo. The rest show how English fills in.</p>
+      </div></div>
     </nav>
   </div>
-  </header>
-<main id="main" class="main">
-<section class="story hero">
-    <h1 class="vh">Sphere by KubeAI, a floating capture tool for Android</h1>
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Capture here. Drop it there.</h2>
-    <p class="hero-sub">Sphere for Android</p>
-<figure class="demo-frame" data-demo="D1">
-      <span class="df-title">Demo &middot; Quick capture and handoff</span>
-      <video class="df-vid" data-demo-id="D1" src="assets/anim/D1.mp4" poster="assets/anim/D1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: quick capture and handoff"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">18.5 seconds.</span>
-    </figure>
-  </section>
-  <section class="story" id="interface">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Try the sphere.</h2>
-    <div class="ui-cols">
-      <div class="ui-left">
-        <div class="ui-themes" role="group" aria-label="Theme">
-          <button type="button" class="ui-btn ui-pillbtn" id="ui-night" aria-pressed="true">Night desk</button>
-          <button type="button" class="ui-btn ui-pillbtn" id="ui-day" aria-pressed="false">Day &middot; today&rsquo;s colour</button>
+</header>
+
+<main id="top">
+
+  <!-- 1 · HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="fallback-note" id="fallbackNote" data-fallback-note role="status" aria-live="polite">
+        <p><b id="fallbackTitle" data-fallback-title></b><span id="fallbackBody" data-fallback-body></span></p>
+        <button type="button" id="fallbackClose" data-fallback-close aria-label="Close">✕</button>
+      </div>
+      <div class="hero-grid" style="margin-top:22px">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Sphere for Android</p>
+          <h1><span data-i18n="h1a">Capture here.</span><br><span class="accent" data-i18n="h1b">Drop it there.</span></h1>
+          <p class="sub" data-i18n="heroSub">Sphere floats over your apps. Capture any screen, get clean text, and send it to any chatbot or project.</p>
+          <form class="join" data-join novalidate>
+            <input type="email" name="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="Your email address" aria-label="Email">
+            <button class="btn" type="submit" data-i18n="joinBtn">Join the list</button>
+          </form>
+          <p class="join-msg" data-join-msg aria-live="polite"></p>
+          <p class="play-row"><a class="btn play-btn" href="https://play.google.com/apps/internaltest/4701441416348441022" target="_blank" rel="noopener"><span data-i18n="playBtnT">Get Sphere on Google Play</span></a><small class="play-note" data-i18n="playNote">Internal testing</small></p>
+          <p class="hero-meta">
+            <span data-i18n="heroNote">One email at launch. Then the list is deleted.</span>
+          </p>
+          <div class="trust"><span data-i18n="trust">No ads · No analytics · No tracking</span></div>
         </div>
-        <div class="ui-actions">
-          <button type="button" class="ui-btn ui-act" id="ui-double">Double-tap</button>
-          <button type="button" class="ui-btn ui-act" id="ui-hold">Press and hold</button>
-          <button type="button" class="ui-btn ui-act" id="ui-reset">Reset</button>
-        </div>
-      </div>
-      <div class="ui-mid">
-        <div class="ui-phone"><div class="ui-screen" id="ui-screen">
-          <div class="ui-msgs" id="ui-msgs" aria-hidden="true"></div>
-          <div class="ui-glow" id="ui-glow" aria-hidden="true"></div>
-          <div id="ui-tools" hidden></div>
-          <div id="ui-popup" hidden></div>
-          <div id="ui-framing" hidden style="position:absolute;left:0;top:0;right:0;bottom:0"></div>
-          <button type="button" class="ui-sphere" id="ui-sphere" aria-label="Sphere: double-tap to capture, press and hold for tools"><span id="ui-letter">Y</span></button>
-          <div id="ui-bar" hidden><div class="ui-bar"><div class="ui-barfill" id="ui-barfill"></div></div><div class="ui-thumb2" id="ui-thumb2"><span></span><span></span></div></div>
-          <div class="ui-pill" id="ui-pill" hidden><span class="ui-pill-dot" id="ui-pill-dot"></span><span class="ui-pill-t"><strong id="ui-pill-t">REC</strong><small id="ui-pill-s">recording</small></span><button type="button" id="ui-cancel">Cancel</button><button type="button" id="ui-done">Done</button></div>
-          <div class="ui-toast" id="ui-toast" role="status" hidden></div>
-        </div></div>
-        <span class="ui-cap">Interactive preview with invented content</span>
-      </div>
-      <div class="ui-right">
-        <span class="ui-legend-t">What you&rsquo;re seeing</span>
-        <h3 id="ui-leg-t" style="margin:0;font-size:22px">The sphere</h3>
-        <p id="ui-leg-x" style="margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#3D3932"></p>
-        <div class="ui-parts" id="ui-parts"></div>
-        <p class="ui-note">Drawn from the app&rsquo;s design boards. The popup&rsquo;s four actions follow the current design.</p>
-      </div>
-    </div>
-  </section>
-  <section class="story" id="rec">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Turn a long chat into text.</h2>
-    <figure class="demo-frame" data-demo="D3">
-      <span class="df-title">Demo &middot; REC, the priority animation</span>
-      <video class="df-vid" data-demo-id="D3" src="assets/anim/D3.mp4" poster="assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, screen recording"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">31 seconds.</span>
-    </figure>
-  </section>
-<section class="story">
-    <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Rescue a long chat.</h2>
-<figure class="demo-frame" data-demo="D2">
-      <span class="df-title">Demo &middot; Rescue chat</span>
-      <video class="df-vid" data-demo-id="D2" src="assets/anim/D2.mp4" poster="assets/anim/D2.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Rescue chat"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">20.5 seconds.</span>
-    </figure>
-  </section>
-<section class="story" id="projects">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Find captures by project.</h2>
-<figure class="demo-frame" data-demo="D6">
-      <span class="df-title">Demo &middot; Results and handoff</span>
-      <video class="df-vid" data-demo-id="D6" src="assets/anim/D6.mp4" poster="assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: results and handoff"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">17 seconds.</span>
-    </figure>
-  </section>
-  <section class="story" id="framing">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Draft a message from your capture.</h2>
-    <p>Framing uses Sphere Cloud. It asks before it first sends anything.</p>
-    <div class="frx" role="group" aria-label="Interactive Framing illustration with invented content">
-      <div class="frx-cols">
-        <div class="frx-card">
-          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Dev agent</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Deliveries</span></div>
-          <div class="frx-capture"><b>The capture</b><p lang="ja">&#37197;&#36865;&#20104;&#23450;&#26085;&#65306;12&#26376;18&#26085;&#12290;&#19981;&#22312;&#12398;&#22580;&#21512;&#12399;&#20877;&#37197;&#36948;&#12434;&#12372;&#20381;&#38972;&#12367;&#12384;&#12373;&#12356;&#12290;</p><small>The supplier&rsquo;s delivery note, in Japanese.</small></div>
-          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Check the supplier&rsquo;s delivery note and confirm the delivery date and what to do if nobody is in.</p></div>
-          <div class="frx-row">
-            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter message">&minus;</button>
-            <span class="frx-len" id="frx-len">Standard</span>
-            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer message">+</button>
-            <button type="button" class="frx-accept" id="frx-accept">Accept &amp; Copy</button>
-            <button type="button" class="frx-reread" id="frx-reread">&#8635; Read again</button>
+
+        <div>
+        <div class="phone-zone">
+          <div class="phone hero-phone" id="heroPhone">
+            <div class="screen sphere-ui">
+              <div class="statusbar" dir="ltr"><span>09:41</span><span>5G ▂▄▆</span></div>
+              <div class="chat-head">
+                <span class="avatar" aria-hidden="true">M</span>
+                <span><b data-i18n="chatTitle">Kitchen chat</b><small data-i18n="chatSub">4 people</small></span>
+              </div>
+              <div class="chat hero-chat" id="heroChat">
+                <div class="msg"><b>Maya</b><span data-i18n="msg1">The landlord replied. The deposit comes back next week.</span></div>
+                <div class="msg me"><b>Omar</b><span data-i18n="msg2">Great. Can you send me the exact words?</span></div>
+                <div class="msg"><b>Maya</b><span data-i18n="msg3">Yes — capturing it now with Sphere.</span></div>
+                <div class="msg"><b>Maya</b><span data-i18n="msg4">Also, the keys go back on Friday.</span></div>
+                <div class="msg me"><b>Omar</b><span data-i18n="msg5">Perfect. Send it to the project, please.</span></div>
+                <div class="msg"><b>Maya</b><span data-i18n="msg1">The landlord replied. The deposit comes back next week.</span></div>
+              </div>
+              <div class="fan open stage" id="fan" data-state="minis">
+                <span class="glow" aria-hidden="true"></span>
+                <button type="button" class="sphere-btn" id="heroSphere" aria-expanded="false" aria-label="Sphere"><span class="day-sphere" aria-hidden="true"></span></button>
+                <button type="button" class="mini-btn mini-image" data-mini="image" aria-pressed="false"><span class="mini-label" data-i18n="btnImage">Image</span><span class="peach-oval"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M4.5 18l5-4.5 3.5 3 2.5-2 4 3.5"/></svg></span></button>
+                <button type="button" class="mini-btn mini-text" data-mini="text" aria-pressed="true"><span class="mini-label" data-i18n="btnText">Text</span><span class="peach-oval"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/></svg></span></button>
+                <button type="button" class="mini-btn mini-open" data-mini="open" aria-pressed="false"><span class="mini-label" data-i18n="btnOpen">Open</span><span class="peach-oval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></button>
+                <button type="button" class="mini-btn mini-share" data-mini="share" aria-pressed="false"><span class="mini-label" data-i18n="btnShare">Share</span><span class="peach-oval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 10.8l7-3.9"/><path d="M8.5 13.2l7 3.9"/><circle cx="18" cy="5.5" r="3.2" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="18" cy="18.5" r="3.2" fill="currentColor" stroke="none"/></svg></span></button>
+                <button type="button" class="menu-btn menu-settings" data-menu="settings"><span class="menu-oval"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9"/><path d="M19.5 8H20"/><circle cx="16" cy="8" r="2.7"/><path d="M4 16h3"/><path d="M13.5 16H20"/><circle cx="10" cy="16" r="2.7"/></svg></span></button>
+                <button type="button" class="menu-btn menu-capture" data-menu="capture"><span class="menu-oval"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14"/><path d="M12 20V9"/><path d="M7 14l5-5 5 5"/></svg></span></button>
+                <button type="button" class="menu-btn menu-rec" data-menu="rec" id="menuRec"><span class="menu-oval"><span class="rec-ring"><i></i></span></span></button>
+                <button type="button" class="menu-btn menu-close" data-menu="close"><span class="menu-oval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
+                <button type="button" class="menu-btn menu-scroll" data-menu="scroll"><span class="menu-oval"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></span></button>
+              </div>
+              <div class="hero-status" aria-live="polite">
+                <small id="heroStatusLabel" data-i18n="resultLabel">Clean text, ready to paste</small>
+                <p id="heroStatusText" data-i18n="resultText">“The deposit will be returned in full next week.”</p>
+              </div>
+              <div class="capture-bar" id="captureBar" role="group" aria-label="Rescue chat">
+                <span class="teal-dot" aria-hidden="true"></span>
+                <span class="bar-text"><b data-i18n="rescueLabel">Rescue chat</b><small data-i18n="autoScrolling">auto-scrolling</small></span>
+                <button type="button" class="bar-cancel" data-bar="cancel" data-i18n="cancelLabel">Cancel</button>
+                <button type="button" class="bar-done" data-bar="done" data-i18n="doneLabel">Done</button>
+              </div>
+              <section class="framing-card hero-frame" aria-label="Sphere framing">
+              <div class="filed"><span data-i18n="filedIn">Filed in</span> <span data-i18n="proj1">Home move</span></div>
+              <textarea class="frame-text" rows="5" aria-label="Your message"></textarea>
+              <button type="button" class="accept-copy"><span data-i18n="acceptCopy">Accept &amp; Copy</span></button>
+              <div class="frame-controls">
+                <button type="button" class="mini-btn2 shorter-btn" aria-label="Shorter"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
+                <div class="pips" role="img" aria-label="Standard">
+                  <span class="pip-row" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="len-name">Standard</span>
+                </div>
+                <button type="button" class="mini-btn2 longer-btn" aria-label="Longer"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+                <span style="flex:1"></span>
+                <button type="button" class="mini-btn2 read-btn" aria-label="Read again"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></span></button>
+              </div>
+            </section>
+            </div>
           </div>
-          <p class="frx-saved" id="frx-saved" role="status"></p>
         </div>
-        <div class="frx-side">
-          <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Try it</span>
-          <div class="frx-desc"><strong id="frx-dlen">Standard</strong><p id="frx-ddesc">One to three sentences. The card always opens here.</p></div>
-          <p>&minus; Shorter and + Longer step through the four lengths.</p>
-          <p>&#8635; Read again reads the capture once more with Sphere Cloud. It sends the capture&rsquo;s text and your project names.</p>
-          <span class="recx-label">Interactive illustration. Invented chat and messages.</span>
+        <p class="actual-cap" data-i18n="actualMinis">Actual Sphere UI — the 4 minis, the sphere menu and the framing card, from the latest build</p>
         </div>
       </div>
     </div>
-    <figure class="demo-frame" data-demo="F1">
-      <span class="df-title">Demo &middot; Framing</span>
-      <video class="df-vid" data-demo-id="F1" src="assets/anim/F1.mp4" poster="assets/anim/F1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, from double-tap to Accept and Copy"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">15 seconds.</span>
-    </figure>
-  </section>
-  <section class="story" id="sorting">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Let Sphere file your captures.</h2>
-    <div class="sort-card">
-      <div class="sort-head"><strong>Autonomous mode</strong><span>Files and frames each capture</span><span class="sort-switch" aria-hidden="true"><span class="sort-knob"></span></span></div>
-    </div>
-    <span class="recx-label">The switch is drawn as an illustration. The build&rsquo;s real control replaces it.</span>
-  </section>
-  <section class="story" id="cloud">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Sphere Cloud is optional.</h2>
-    <div class="cloud-grid">
-      <div class="cloud-col">
-        <h3>On your phone</h3>
-        <span class="cloud-sub">Always, by default</span>
-      </div>
-      <div class="cloud-gate" aria-hidden="true"><span>Asks first</span></div>
-      <div class="cloud-col cloud-cloud">
-        <h3>Sphere Cloud</h3>
-        <span class="cloud-sub">Optional, one feature at a time</span>
-      </div>
-    </div>
-    <p><a href="privacy/">Read the privacy policy</a>.</p>
-  </section>
-<section class="story" id="languages">
-    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Cloud reading works with any language.</h2>
-    <p>Offline reading supports fewer languages.</p>
-    <div class="cloud-grid">
-      <div class="cloud-col cloud-cloud">
-        <h3>Cloud reading</h3>
-        <span class="cloud-sub">Optional, one feature at a time</span>
-        <p>Sends the capture&rsquo;s image. For handwriting, and languages your phone cannot read.</p>
-        <p>It asks before it first sends anything.</p>
-      </div>
-    </div>
-  </section>
-  <section class="story" id="join">
-    <h2><span class="g-dot" style="--acc:var(--c-sphere)" aria-hidden="true"></span>Join the list</h2>
-    <p>One email at launch, then the list is deleted. <a href="waitlist-notice/">How the address is handled</a>.</p>
-    <form class="wl" id="wl-join" data-source="home">
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
-      <input type="text" name="website_field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" >
-      <button class="btn" type="submit">Join the list</button>
-      <p class="state" aria-live="polite"></p>
-    </form>
-    <p class="meta">Coming soon to Google Play. Android 11 or later.</p>
-  </section>
-
-
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Coming soon to Google Play. Android 11 or later. No ads, no analytics, no tracking.</p>
-    <p>&copy; 2026 KubeAI &middot; <a href="mailto:support@kubeai.info">support@kubeai.info</a> &middot; <a href="app/">About Sphere</a> &middot; <a href="privacy/">Privacy policy</a> &middot; <a href="deletion/">Delete your account</a> &middot; <a href="waitlist-notice/">Waiting-list notice</a></p>
   </div>
-</footer>
-<script src="assets/js/sphere.js" defer></script>
-<script src="assets/js/interactions.js" defer></script>
-<script>
-(function(){
-  var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
-  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
-  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
-  function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
-  function detect(){
-    var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
-    if(s&&L.indexOf(s)>0){location.replace(url(s));return;}
-    if(!s){var ls=navigator.languages||[navigator.language||''];
-      for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
-        if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
-  }
-  if(CUR==='en'&&!m[2])detect();
-  if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
-    L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
-      a.textContent=lab[l];
-      if(l===CUR){a.className='cur';a.setAttribute('aria-current','true');}
-      else{a.href=url(l);a.addEventListener('click',function(){try{localStorage.setItem('sphere-lang',l);}catch(e){}});}
-      sw.appendChild(a);sw.appendChild(document.createTextNode(' '));});}
-})();
-</script>
+
+  <!-- 2 · CAPTURE -->
+  <section class="alt" id="capture">
+    <div class="wrap">
+      <h2 data-i18n="s2h">Whole threads, read at scroll speed.</h2>
+      <p class="lead" data-i18n="s2p">Sphere fast-scrolls the thread and reads every word as it goes — watch it happen, at real speed.</p>
+      <div class="grid2">
+        <div>
+          <p class="try" data-i18n="tryIt">Try it — tap a card</p>
+          <div class="mode-cards">
+            <button type="button" class="mode" data-mode="tap" aria-pressed="true">
+              <h3><span class="tap-dot" aria-hidden="true"></span><span data-i18n="modeTapT">Double-tap</span></h3>
+              <p data-i18n="modeTapD">An instant screenshot of what is on screen. Drag the sphere onto a target for a hands-free long screenshot, stitched for you.</p>
+            </button>
+            <button type="button" class="mode" data-mode="rec" aria-pressed="false">
+              <h3><span class="rec-dot" aria-hidden="true"></span><span data-i18n="modeRecT">REC + Rescue</span></h3>
+              <p data-i18n="modeRecD">REC records a long, text-dense thread as you scroll and keeps the words. Rescue saves a capture you almost missed.</p>
+            </button>
+          </div>
+          <p class="cap-status-line" id="capStatus" aria-live="polite"><span class="rec-dot" aria-hidden="true"></span><span id="capStatusText" data-i18n="statusTap">Screenshot captured — text ready</span></p>
+          <div class="speed-line">
+            <b data-i18n="speedT">No screenshots to stitch. No words left behind.</b>
+            <p data-i18n="speedD">Rescue and Auto capture scroll for you and read the whole thread — a long chat becomes clean text in one pass.</p>
+          </div>
+        </div>
+        <div>
+          <div class="phone-zone">
+            <div class="phone video-phone">
+              <div class="screen">
+                <div class="clip-wrap paused" data-clip>
+                  <video id="rescueVideo" src="assets/media/clip-rescue.webm" poster="assets/media/clip-rescue.jpg"
+                    muted loop playsinline preload="metadata" aria-label="Sphere Rescue fast-scrolling a thread"></video>
+                  <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
+                  <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="clip-cap" data-i18n="rescueCap">Actual Sphere UI — Rescue fast-scrolls and reads the whole thread.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><b data-i18n="step1T">Capture</b><p data-i18n="step1D">Double-tap, drag, or press REC.</p></div>
+        <div class="step"><span class="n">2</span><b data-i18n="step2T">Sphere reads the words</b><p data-i18n="step2D">You get clean, titled text.</p></div>
+        <div class="step"><span class="n">3</span><b data-i18n="step3T">Paste anywhere</b><p data-i18n="step3D">Any chatbot, any project, any app.</p></div>
+      </div>
+      <div class="see-it">
+        <h3 data-i18n="seeItT">See it work</h3>
+        <p class="lead" data-i18n="seeItD">Real recordings from the latest build — tap a clip to pause or play.</p>
+        <div class="clip-row">
+          <figure>
+            <div class="phone video-phone"><div class="screen">
+              <div class="clip-wrap paused" data-clip>
+                <video src="assets/media/clip-framing.webm" poster="assets/media/clip-framing.jpg" muted loop playsinline preload="none" aria-label="Sphere framing card and drop-down menu"></video>
+                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
+                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
+              </div>
+            </div></div>
+            <figcaption class="clip-cap" data-i18n="menuCap">Actual Sphere UI — the framing card, then the sphere menu.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone video-phone"><div class="screen">
+              <div class="clip-wrap paused" data-clip>
+                <video src="assets/media/clip-email.webm" poster="assets/media/clip-email.jpg" muted loop playsinline preload="none" aria-label="Sphere Auto capture fast-scrolling an email"></video>
+                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
+                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
+              </div>
+            </div></div>
+            <figcaption class="clip-cap" data-i18n="emailCap">Actual Sphere UI — Auto capture reads a whole email the same way.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PROJECTS + SORTING -->
+  <section id="projects">
+    <div class="wrap">
+      <h2 data-i18n="s3h">Find captures by project.</h2>
+      <p class="lead" data-i18n="s3p">Captures save as ordinary files on your phone, in project folders you can open anywhere.</p>
+      <div class="grid2" style="align-items:start">
+        <div class="card tree">
+          <p class="path" dir="ltr">Download / Sphere</p>
+          <ul>
+            <li class="folder">
+              <svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#f5c33b"/></svg>
+              <span data-i18n="proj1">Home move</span>
+            </li>
+            <li class="file"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 1h8l4 4v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#dcf0ec" stroke="#0f766e"/></svg><span data-i18n="file1">Kitchen chat — deposit.txt</span></li>
+            <li class="file"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 1h8l4 4v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#dcf0ec" stroke="#0f766e"/></svg><span data-i18n="file2">Landlord email — keys.txt</span></li>
+            <li class="folder">
+              <svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#f5c33b"/></svg>
+              <span data-i18n="proj2">Work</span>
+            </li>
+            <li class="file"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 1h8l4 4v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#dcf0ec" stroke="#0f766e"/></svg><span data-i18n="file3">Team thread — launch dates.txt</span></li>
+            <li class="folder warn">
+              <svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#e8dcc0"/></svg>
+              <span data-i18n="uncertain">Uncertain project's capture</span>
+            </li>
+            <li class="file"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 1h8l4 4v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fbeed3" stroke="#b97d04"/></svg><span data-i18n="file4">Chat capture — needs review.txt</span></li>
+          </ul>
+          <p class="tree-note" data-i18n="treeNote">Ordinary files. No lock-in.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag" data-i18n="exampleTag">Example</span>
+          <h3 data-i18n="sortingT">Sorting can file them for you</h3>
+          <p data-i18n="sortingD">Sphere suggests the right project for each capture. You confirm — or turn on Autonomous mode and let it file on its own.</p>
+          <div class="sort-row">
+            <span class="chip" data-i18n="popupTitle">Kitchen chat — deposit</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span data-i18n="sortGoes">Goes to</span>
+            <span class="chip dest" data-i18n="proj1">Home move</span>
+          </div>
+          <div class="sort-actions">
+            <button type="button" class="btn small" id="confirmBtn" data-i18n="confirmBtn">Confirm</button>
+            <span class="status-line" id="sortStatus" style="margin:0" aria-live="polite"></span>
+          </div>
+          <div class="switch-row">
+            <button type="button" class="switch" id="autoSwitch" role="switch" aria-checked="false" aria-label="Autonomous mode"></button>
+            <span><b data-i18n="autoLabel">Autonomous mode</b><small data-i18n="autoDesc">Optional. Off by default.</small></span>
+          </div>
+          <p class="consent" data-i18n="sortingConsent">Sorting uses Sphere Cloud. Sphere asks first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · FRAMING -->
+  <section class="alt" id="framing">
+    <div class="wrap">
+      <h2 data-i18n="s4h">Draft a message from your capture.</h2>
+      <p class="lead" data-i18n="s4p">Framing writes the message that goes with your capture, in any of 72 languages. You edit it. Nothing is copied until you accept.</p>
+      <div class="grid2" style="align-items:start">
+        <div class="capture-card">
+          <span class="cap-tag" data-i18n="captureLabel">Your capture</span>
+          <h3 data-i18n="popupTitle">Kitchen chat — deposit</h3>
+          <p data-i18n="captureBody">The landlord confirmed the deposit returns in full next week. Keys go back on Friday.</p>
+          <p class="consent" data-i18n="framingNote">Framing uses Sphere Cloud. Sphere asks first.</p>
+        </div>
+        <div>
+          <div class="frame-zone sphere-ui">
+            <span class="glow" aria-hidden="true"></span>
+            <span class="real-sphere" aria-hidden="true"></span>
+            <section class="framing-card" aria-label="Sphere framing">
+              <div class="filed"><span data-i18n="filedIn">Filed in</span> <span data-i18n="proj1">Home move</span></div>
+              <textarea class="frame-text" rows="5" aria-label="Your message"></textarea>
+              <button type="button" class="accept-copy"><span data-i18n="acceptCopy">Accept &amp; Copy</span></button>
+              <div class="frame-controls">
+                <button type="button" class="mini-btn2 shorter-btn" aria-label="Shorter"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
+                <div class="pips" role="img" aria-label="Standard">
+                  <span class="pip-row" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="len-name">Standard</span>
+                </div>
+                <button type="button" class="mini-btn2 longer-btn" aria-label="Longer"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+                <span style="flex:1"></span>
+                <button type="button" class="mini-btn2 read-btn" aria-label="Read again"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></span></button>
+              </div>
+            </section>
+          </div>
+          <p class="copied" id="copiedMsg" aria-live="polite" style="justify-content:center"><span class="check" aria-hidden="true">✓</span><span id="copiedText"></span></p>
+          <p class="actual-cap" data-i18n="actualFraming">Actual Sphere UI — the framing card, Brief to Comprehensive</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · CLOUD + LANGUAGES + JOIN -->
+  <section id="cloud">
+    <div class="wrap">
+      <h2 data-i18n="s5h">Sphere Cloud is optional.</h2>
+      <p class="lead" data-i18n="s5p">Capture and reading work on your phone. Cloud features ask first, every time — nothing leaves your phone before you say yes.</p>
+      <div class="cloud-grid">
+        <div class="card cloud-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
+          </span>
+          <h3 data-i18n="phoneCardT">On your phone</h3>
+          <ul>
+            <li data-i18n="phone1">Your captures and project files</li>
+            <li data-i18n="phone2">Offline reading of your captures</li>
+            <li data-i18n="phone3">Everything, if you never turn Cloud on</li>
+          </ul>
+        </div>
+        <div class="card cloud-card cloud">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97d04" stroke-width="2"><path d="M6 18a4.5 4.5 0 1 1 .6-8.96A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/></svg>
+          </span>
+          <h3 data-i18n="cloudCardT">Sphere Cloud — only with your yes</h3>
+          <ul>
+            <li data-i18n="cloud1">Framing and Sorting send the capture text.</li>
+            <li data-i18n="cloud2">Cloud Reading sends the image.</li>
+            <li data-i18n="cloud3">Turn any of them off at any time.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lang-band" id="langBand">
+        <div class="lang-copy">
+          <h3 data-i18n="langT">Sphere follows your phone’s language.</h3>
+          <p data-i18n="langMain">Choose your language in Settings → Languages. English fills any line that is not ready yet.</p>
+          <p style="margin-top:8px" data-i18n="langLine">Cloud reading works with any language; offline reading supports fewer.</p>
+          <p style="margin-top:8px" data-i18n="langNote">Tap Languages to try it here.</p>
+        </div>
+        <div class="lang-menu-wrap">
+      <button type="button" class="lang-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Languages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg><span data-i18n="languagesLabel">Languages</span><span aria-hidden="true">▾</span></button>
+      <div class="lang-menu" hidden>
+      <p data-i18n="langMenuHead">Languages</p>
+      <button type="button" class="lang-item selected" data-menu-lang="en" data-lang-name="English"><span class="tick" aria-hidden="true">✓</span>English</button>
+      <button type="button" class="lang-item" data-menu-lang="fr" data-lang-name="Français"><span class="tick" aria-hidden="true">✓</span>Français</button>
+      <button type="button" class="lang-item" data-menu-lang="ar" data-lang-name="العربية"><span class="tick" aria-hidden="true">✓</span>العربية</button>
+      <button type="button" class="lang-item" data-menu-lang="es" data-lang-name="Español"><span class="tick" aria-hidden="true">✓</span>Español<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="de" data-lang-name="Deutsch"><span class="tick" aria-hidden="true">✓</span>Deutsch<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="hi" data-lang-name="हिन्दी"><span class="tick" aria-hidden="true">✓</span>हिन्दी<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <button type="button" class="lang-item" data-menu-lang="ja" data-lang-name="日本語"><span class="tick" aria-hidden="true">✓</span>日本語<span class="fb-tag" data-i18n="fallbackTag">English for now</span></button>
+      <p data-i18n="langMenuFoot">English, Français and العربية switch this demo. The rest show how English fills in.</p>
+      </div></div>
+      </div>
+
+      <div class="settings-zone">
+        <div class="settings-copy">
+          <h3 data-i18n="settingsT">Settings, all in one place.</h3>
+          <p data-i18n="settingsD">Theme, sounds, Sphere Cloud and languages — the home page you open from the sphere menu. Try the toggles.</p>
+        </div>
+        <div class="phone-zone">
+          <div class="phone settings-phone" id="settingsPhone">
+            <div class="screen">
+              <div class="statusbar" dir="ltr"><span>09:41</span><span>5G ▂▄▆</span></div>
+              <div class="set-body">
+                <div class="set-head"><h3 data-i18n="settingsTitle">Settings</h3><span class="set-sphere" aria-hidden="true"></span></div>
+                <div class="theme-pills" role="group" aria-label="Theme">
+                  <button type="button" data-set-theme="day" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg><span data-i18n="dayLabel">Day</span></button>
+                  <button type="button" data-set-theme="night" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l3 7H6z"/><path d="M12 10v8"/><path d="M8 21h8"/></svg><span data-i18n="nightLabel">Night desk</span></button>
+                  <button type="button" data-set-theme="phone" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg><span data-i18n="phoneLabel">Phone</span></button>
+                </div>
+                <div class="set-card">
+                  <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span class="row-main" data-i18n="scrollSound">Scroll sound</span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="scrollSound"></button></div>
+                  <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="row-main" data-i18n="screenText">Screen text</span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="screenText"></button></div>
+                </div>
+                <div class="set-card">
+                  <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg><span class="row-main"><span data-i18n="framingLabel">Framing</span><small data-i18n="framingSub">Sends text to Sphere Cloud</small></span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="framingLabel"></button></div>
+                  <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 1 1 .6-8.96A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/></svg><span class="row-main" data-i18n="cloudReading">Cloud reading</span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="cloudReading"></button></div>
+                  <button type="button" class="set-row" id="setLanguages"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="row-main" data-i18n="languagesLabel">Languages</span><span class="row-val"><span id="setLangValue">English</span> <span class="chev" aria-hidden="true">›</span></span></button>
+                </div>
+                <div class="free-card">
+                  <div class="free-top"><b data-i18n="freeLabel">Free</b><span><span data-i18n="framingsLeft">framings left</span> <span aria-hidden="true">›</span></span></div>
+                  <div class="free-bar" aria-hidden="true"><i></i></div>
+                  <div class="free-actions">
+                    <button type="button" class="get-plus" data-join-scroll data-i18n="getPlus">Get Plus</button>
+                    <button type="button" class="have-code" data-join-scroll data-i18n="haveCode">Have a code?</button>
+                  </div>
+                  <p class="renew-line" data-i18n="renewLine">Renews automatically. Cancel anytime in Google Play.</p>
+                </div>
+                <div class="account-btns">
+                  <button type="button" id="setWallet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/><path d="M6 6l9-2.5 2 2.5"/></svg><span data-i18n="nav_wallet">Wallet</span><span class="count-badge" aria-hidden="true">5</span></button>
+                  <button type="button" id="setOrganise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="organiseLabel">Organise</span></button>
+                  <button type="button" id="setManage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span data-i18n="accountLabel">Account</span></button>
+                </div>
+                <p class="set-foot"><span data-i18n="settingsFoot">Captures stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.</span> <span data-i18n="signedInAs">Signed in as</span> <span dir="ltr">name@example.com</span>.</p>
+                <div class="set-links"><a href="#cloud" data-i18n="privacyPolicy">Privacy policy</a><a href="#cloud" data-i18n="deleteAccount">Delete account</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="join-panel" id="joinPanel">
+        <h2 data-i18n="joinH">Be first to know.</h2>
+        <p class="lead" data-i18n="joinP">Sphere is coming soon to Google Play. Join the list and we will send one email at launch.</p>
+        <form class="join" data-join novalidate>
+          <input type="email" name="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="Your email address" aria-label="Email">
+          <button class="btn" type="submit" data-i18n="joinBtn">Join the list</button>
+        </form>
+        <p class="join-msg" data-join-msg aria-live="polite"></p>
+        <p class="hero-meta">
+          <span data-i18n="heroNote">One email at launch. Then the list is deleted.</span>
+          <span><b data-i18n="accountLine">An account is required to capture.</b></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+<footer id="siteFooter">
+  <div class="wrap foot">
+    <a class="brand" href="./"><span class="orb" aria-hidden="true"></span>Sphere</a>
+    <a href="privacy/" data-i18n="privacy">Privacy</a>
+    <a href="deletion/" data-i18n="deletion">Deletion</a>
+    <span data-i18n="byLine">Sphere by KubeAI</span>
+    <span class="spacer" data-i18n="trust">No ads · No analytics · No tracking</span>
+  </div>
+    <div class="wrap dev-note">
+    <p data-i18n="foot_contact">Questions? support@kubeai.info</p>
+  </div>
+
+
+<script src="assets/lang/en.js"></script>
+<script src="assets/lang/fr.js"></script>
+<script src="assets/lang/ar.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>
