@@ -7,7 +7,7 @@ var STRINGS = window.SPHERE_STRINGS;
 (function mergeLegalStrings(){
   var S = window.SPHERE_STRINGS;
   var L = {
-    en:{ page_title:"Sphere privacy policy",
+    en:{ pv_title:"Sphere privacy policy",
   pv_h1:"Sphere privacy policy",
   pv_updated:"Last updated: 20 December 2026",
   pv_inapp:"Captures stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.",
@@ -69,7 +69,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_lang_b:"This policy is written in English. A translation is provided for convenience. If the two differ, the English version applies.",
   pv_chg_h:"Changes",
   pv_chg_b:"When this policy changes, the “Last updated” date changes too.",
-  page_title:"Delete your Sphere account",
+  dv_title:"Delete your Sphere account",
   dv_h1:"Delete your Sphere account",
   dv_app_h:"In the app",
   dv_app_b:"Open Settings, then tap Delete account. You may need to sign in again to confirm it is you.",
@@ -85,7 +85,7 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_keep_3:"What Sphere learned about framing on your phone. Clear it in Settings, or uninstall Sphere.",
   dv_mail_h:"By email",
   dv_mail_b:"If you cannot use the app, write to privacy@kubeai.info from your account’s email address. We will delete the account for you." },
-    fr:{ page_title:"Politique de confidentialité de Sphere",
+    fr:{ pv_title:"Politique de confidentialité de Sphere",
   pv_h1:"Politique de confidentialité de Sphere",
   pv_updated:"Dernière mise à jour : 20 décembre 2026",
   pv_inapp:"Vos captures restent sur votre téléphone. Framing et Sorting envoient le texte d’une capture à Sphere Cloud. La Lecture cloud envoie son image.",
@@ -147,7 +147,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_lang_b:"Cette politique est rédigée en anglais. Une traduction est fournie pour votre commodité. En cas de divergence, la version anglaise fait foi.",
   pv_chg_h:"Modifications",
   pv_chg_b:"Lorsque cette politique change, la date de « Dernière mise à jour » change aussi.",
-  page_title:"Supprimer votre compte Sphere",
+  dv_title:"Supprimer votre compte Sphere",
   dv_h1:"Supprimer votre compte Sphere",
   dv_app_h:"Dans l’application",
   dv_app_b:"Ouvrez les réglages, puis touchez Supprimer le compte. Vous devrez peut-être vous reconnecter pour confirmer que c’est bien vous.",
@@ -163,7 +163,7 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_keep_3:"Ce que Sphere a appris de Framing sur votre téléphone. Effacez-le dans les réglages, ou désinstallez Sphere.",
   dv_mail_h:"Par e-mail",
   dv_mail_b:"Si vous ne pouvez pas utiliser l’application, écrivez à privacy@kubeai.info depuis l’adresse e-mail de votre compte. Nous supprimerons le compte pour vous." },
-    ar:{ page_title:"سياسة خصوصية Sphere",
+    ar:{ pv_title:"سياسة خصوصية Sphere",
   pv_h1:"سياسة خصوصية Sphere",
   pv_updated:"آخر تحديث: 20 ديسمبر 2026",
   pv_inapp:"تبقى لقطات الشاشة على هاتفك. يرسل Framing وSorting نص لقطة إلى Sphere Cloud. وتُرسل القراءة السحابية صورتها.",
@@ -225,7 +225,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_lang_b:"هذه السياسة مكتوبة بالإنجليزية. تُقدَّم الترجمة للتيسير. وإذا اختلفت النسختان، فالنسخة الإنجليزية هي المعتمدة.",
   pv_chg_h:"التعديلات",
   pv_chg_b:"عندما تتغير هذه السياسة، يتغير تاريخ «آخر تحديث» أيضًا.",
-  page_title:"حذف حسابك في Sphere",
+  dv_title:"حذف حسابك في Sphere",
   dv_h1:"حذف حسابك في Sphere",
   dv_app_h:"في التطبيق",
   dv_app_b:"افتح الإعدادات ثم انقر «حذف الحساب». قد يُطلب منك تسجيل الدخول مجددًا للتأكد من أنك أنت.",
@@ -249,8 +249,8 @@ var STRINGS = window.SPHERE_STRINGS;
 })();
 var lang = "en";          /* language actually rendered: en | fr | ar */
 var chosenLang = "en";    /* language picked in the menu, incl. fallback ones */
-var LANG_NAMES = {en:"English", fr:"Français", ar:"العربية", es:"Español",
-                  de:"Deutsch", hi:"हिन्दी", ja:"日本語"};
+var LANG_NAMES = window.SPHERE_LANG_NAMES || {en:"English"};
+var LANG_BASE = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^/]+$/, "") : "assets/") + "lang/";
 var capMode = "tap";       /* tap | rec */
 var capPhase = "done";     /* recording | done */
 var capTimer = null;
@@ -346,8 +346,8 @@ function renderSorting(){
 function applyLang(next){
   lang = next;
   document.documentElement.lang = next;
-  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-  var pt = t("page_title"); if (typeof pt === "string") document.title = pt;
+  document.documentElement.dir = (window.SPHERE_RTL && window.SPHERE_RTL[next]) ? "rtl" : "ltr";
+  var pt = t(/\/deletion\//.test(window.location.pathname) ? "dv_title" : "pv_title"); if (typeof pt === "string") document.title = pt;
   $$("[data-i18n]").forEach(function(el){
     var v = t(el.dataset.i18n);
     if (typeof v === "string") el.textContent = v;
@@ -371,30 +371,22 @@ function setLangMenu(btn, open){
 }
 function selectLanguage(code, name, remember){
   chosenLang = code;
-  /* an explicit pick wins over auto-detection and is remembered */
-  if (remember !== false){
-    try { window.localStorage.setItem("sphere-lang", code); } catch (e) {}
-  }
+  if (remember !== false){ try { window.localStorage.setItem("sphere-lang", code); } catch (e) {} }
   setLangMenu(null, false);
-  if (code === "en" || code === "fr" || code === "ar"){
+  window.SPHERE_LOAD_LANG(code, LANG_BASE, function(ok){
+    if (chosenLang !== code) return;
     $$("[data-fallback-note]").forEach(function(n){ n.classList.remove("show"); });
-    applyLang(code);
-  } else {
-    /* English fallback, exactly as 0.11.0 does per line: never blank, never trapped.
-       Same globe Languages model on home, Wallet and the friend page. */
-      var shown = null;
-    $$("[data-fallback-note]").forEach(function(n){
+    applyLang(ok ? code : "en");
+    if (!ok) $$("[data-fallback-note]").forEach(function(n){
       n.querySelector("[data-fallback-title]").textContent = t("fallbackTitle").replace("{name}", name || code);
       n.querySelector("[data-fallback-body]").textContent = t("fallbackBody");
-      var inView = !n.closest("main") || !n.closest("main").hidden;
-      n.classList.toggle("show", inView);
-      if (inView) shown = n;
+      n.classList.add("show");
     });
-    if (shown) shown.scrollIntoView({behavior:"smooth",block:"start"});
-  }
+  });
 }
   /* first visit: follow the browser's language (Arabic opens in Arabic,
    right-to-left); a remembered manual choice always wins */
+window.SPHERE_BUILD_MENU(selectLanguage);
 (function initLanguage(){
   var urlLang = null;
   try { urlLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
@@ -419,9 +411,7 @@ function selectLanguage(code, name, remember){
   }
   applyLang("en");
 })();
-$$("[data-menu-lang]").forEach(function(b){
-  b.addEventListener("click", function(){ selectLanguage(b.dataset.menuLang, b.dataset.langName); });
-});
+
 $$(".lang-menu-btn").forEach(function(b){
   b.addEventListener("click", function(){
     var m = b.parentElement.querySelector(".lang-menu");

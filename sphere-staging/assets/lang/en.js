@@ -1,5 +1,5 @@
-/* Sphere master wording list — English (source of truth).
-   One list for home, Wallet and the friend page; English fills any missing line. */
+/* Sphere master wording list — English (source of truth). Build-time static translation;
+   other languages in lang/<code>.js, see manifest.js. English fills any missing line. */
 window.SPHERE_STRINGS = {
 en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT:"Get Sphere on Google Play", playNote:"Internal testing",
   eyebrow:"Sphere for Android", h1a:"Capture here.", h1b:"Drop it there.",
@@ -97,10 +97,10 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
   langNote:"Tap Languages to try it here.",
   languagesLabel:"Languages", langMenuLabel:"Languages",
   langMenuHead:"Languages",
-  langMenuFoot:"English, Français and العربية switch the site. The rest show how English fills in.",
+  langMenuFoot:"Pick a language. English fills any line not ready yet.", sample_label:"Sample code — not redeemable",
   fallbackTag:"English for now", closeLabel:"Close",
   fallbackTitle:"{name} — showing English for now.",
-  fallbackBody:"In the live app and site, Sphere translates its wording once per language; English fills any line not ready yet. Pick English, Français or العربية for a translated demo.",
+  fallbackBody:"This language is not ready yet, so English is shown. Pick another language from Languages.",
   settingsT:"Settings, all in one place.",
   settingsD:"Theme, sounds, Sphere Cloud and languages — the home page you open from the sphere menu. Try the toggles.",
   settingsTitle:"Settings", themeLabel:"THEME", phoneLabel:"Phone", prefsLabel:"PREFERENCES",
