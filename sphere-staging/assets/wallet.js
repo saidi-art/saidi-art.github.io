@@ -5,8 +5,8 @@
 var STRINGS = window.SPHERE_STRINGS;
 var lang = "en";          /* language actually rendered: en | fr | ar */
 var chosenLang = "en";    /* language picked in the menu, incl. fallback ones */
-var LANG_NAMES = {en:"English", fr:"Français", ar:"العربية", es:"Español",
-                  de:"Deutsch", hi:"हिन्दी", ja:"日本語"};
+var LANG_NAMES = window.SPHERE_LANG_NAMES || {en:"English"};
+var LANG_BASE = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^/]+$/, "") : "assets/") + "lang/";
 
 var walletOpen = false;
 var walletSlots = [];
@@ -422,7 +422,7 @@ function closeCardOv(){
 function applyLang(next){
   lang = next;
   document.documentElement.lang = next;
-  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = (window.SPHERE_RTL && window.SPHERE_RTL[next]) ? "rtl" : "ltr";
   document.title = t("w_title_page");
   $$("[data-i18n]").forEach(function(el){
     var v = t(el.dataset.i18n);
@@ -484,30 +484,22 @@ function setLangMenu(btn, open){
 }
 function selectLanguage(code, name, remember){
   chosenLang = code;
-  /* an explicit pick wins over auto-detection and is remembered */
-  if (remember !== false){
-    try { window.localStorage.setItem("sphere-lang", code); } catch (e) {}
-  }
+  if (remember !== false){ try { window.localStorage.setItem("sphere-lang", code); } catch (e) {} }
   setLangMenu(null, false);
-  if (code === "en" || code === "fr" || code === "ar"){
+  window.SPHERE_LOAD_LANG(code, LANG_BASE, function(ok){
+    if (chosenLang !== code) return;
     $$("[data-fallback-note]").forEach(function(n){ n.classList.remove("show"); });
-    applyLang(code);
-  } else {
-    /* English fallback, exactly as 0.11.0 does per line: never blank, never trapped.
-       Same globe Languages model on home, Wallet and the friend page. */
-      var shown = null;
-    $$("[data-fallback-note]").forEach(function(n){
+    applyLang(ok ? code : "en");
+    if (!ok) $$("[data-fallback-note]").forEach(function(n){
       n.querySelector("[data-fallback-title]").textContent = t("fallbackTitle").replace("{name}", name || code);
       n.querySelector("[data-fallback-body]").textContent = t("fallbackBody");
-      var inView = !n.closest("main") || !n.closest("main").hidden;
-      n.classList.toggle("show", inView);
-      if (inView) shown = n;
+      n.classList.add("show");
     });
-    if (shown) shown.scrollIntoView({behavior:"smooth",block:"start"});
-  }
+  });
 }
   /* first visit: follow the browser's language (Arabic opens in Arabic,
    right-to-left); a remembered manual choice always wins */
+window.SPHERE_BUILD_MENU(selectLanguage);
 (function initLanguage(){
   var urlLang = null;
   try { urlLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
@@ -532,9 +524,7 @@ function selectLanguage(code, name, remember){
   }
   applyLang("en");
 })();
-$$("[data-menu-lang]").forEach(function(b){
-  b.addEventListener("click", function(){ selectLanguage(b.dataset.menuLang, b.dataset.langName); });
-});
+
 $$(".lang-menu-btn").forEach(function(b){
   b.addEventListener("click", function(){
     var m = b.parentElement.querySelector(".lang-menu");
