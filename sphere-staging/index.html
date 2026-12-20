@@ -55,14 +55,15 @@
           <p class="eyebrow" data-i18n="eyebrow">Sphere for Android</p>
           <h1><span data-i18n="h1a">Capture here.</span><br><span class="accent" data-i18n="h1b">Drop it there.</span></h1>
           <p class="sub" data-i18n="heroSub">Sphere floats over your apps. Capture any screen, get clean text, and send it to any chatbot or project.</p>
-          <form class="join" data-join novalidate>
+          <!-- Join hidden until destination/retention decided (JOIN_ENABLED=false in home.js) -->
+          <form class="join" data-join hidden style="display:none" novalidate>
             <input type="email" name="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="Your email address" aria-label="Email">
             <button class="btn" type="submit" data-i18n="joinBtn">Join the list</button>
           </form>
-          <p class="join-msg" data-join-msg aria-live="polite"></p>
+          <p class="join-msg" data-join-msg hidden style="display:none" aria-live="polite"></p>
           <p class="play-row"><a class="btn play-btn" href="https://play.google.com/apps/internaltest/4701441416348441022" target="_blank" rel="noopener"><span data-i18n="playBtnT">Get Sphere on Google Play</span></a><small class="play-note" data-i18n="playNote">Internal testing</small></p>
           <p class="hero-meta">
-            <span data-i18n="heroNote">One email at launch. Then the list is deleted.</span>
+            <span data-i18n="heroNote" hidden style="display:none">One email at launch. Then the list is deleted.</span>
           </p>
           <div class="trust"><span data-i18n="trust">No ads · No analytics · No tracking</span></div>
         </div>
@@ -397,15 +398,17 @@
       </div>
 
       <div class="join-panel" id="joinPanel">
-        <h2 data-i18n="joinH">Be first to know.</h2>
-        <p class="lead" data-i18n="joinP">Sphere is coming soon to Google Play. Join the list and we will send one email at launch.</p>
-        <form class="join" data-join novalidate>
+        <h2 data-i18n="comingSoon">Coming soon to Google Play</h2>
+        <p class="lead" data-i18n="accountLine">An account is required to capture.</p>
+        <p class="play-row"><a class="btn play-btn" href="https://play.google.com/apps/internaltest/4701441416348441022" target="_blank" rel="noopener"><span data-i18n="playBtnT">Get Sphere on Google Play</span></a><small class="play-note" data-i18n="playNote">Internal testing</small></p>
+        <!-- Join hidden until destination/retention decided (JOIN_ENABLED=false in home.js) -->
+          <form class="join" data-join hidden style="display:none" novalidate>
           <input type="email" name="email" autocomplete="email" data-i18n-ph="emailPh" placeholder="Your email address" aria-label="Email">
           <button class="btn" type="submit" data-i18n="joinBtn">Join the list</button>
         </form>
-        <p class="join-msg" data-join-msg aria-live="polite"></p>
+        <p class="join-msg" data-join-msg hidden style="display:none" aria-live="polite"></p>
         <p class="hero-meta">
-          <span data-i18n="heroNote">One email at launch. Then the list is deleted.</span>
+          <span data-i18n="heroNote" hidden style="display:none">One email at launch. Then the list is deleted.</span>
           <span><b data-i18n="accountLine">An account is required to capture.</b></span>
         </p>
       </div>
