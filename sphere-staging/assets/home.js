@@ -148,7 +148,18 @@ function selectLanguage(code, name, remember){
   } else {
     /* English fallback, exactly as 0.11.0 does per line: never blank, never trapped.
        Same globe Languages model on home, Wallet and the friend page. */
-    /* first visit: follow the browser's language (Arabic opens in Arabic,
+      var shown = null;
+    $$("[data-fallback-note]").forEach(function(n){
+      n.querySelector("[data-fallback-title]").textContent = t("fallbackTitle").replace("{name}", name || code);
+      n.querySelector("[data-fallback-body]").textContent = t("fallbackBody");
+      var inView = !n.closest("main") || !n.closest("main").hidden;
+      n.classList.toggle("show", inView);
+      if (inView) shown = n;
+    });
+    if (shown) shown.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+  /* first visit: follow the browser's language (Arabic opens in Arabic,
    right-to-left); a remembered manual choice always wins */
 (function initLanguage(){
   var urlLang = null;
@@ -174,17 +185,6 @@ function selectLanguage(code, name, remember){
   }
   applyLang("en");
 })();
-    var shown = null;
-    $$("[data-fallback-note]").forEach(function(n){
-      n.querySelector("[data-fallback-title]").textContent = t("fallbackTitle").replace("{name}", name || code);
-      n.querySelector("[data-fallback-body]").textContent = t("fallbackBody");
-      var inView = !n.closest("main") || !n.closest("main").hidden;
-      n.classList.toggle("show", inView);
-      if (inView) shown = n;
-    });
-    if (shown) shown.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-}
 $$("[data-menu-lang]").forEach(function(b){
   b.addEventListener("click", function(){ selectLanguage(b.dataset.menuLang, b.dataset.langName); });
 });
