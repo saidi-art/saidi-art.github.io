@@ -1,11 +1,5 @@
-/* Sphere home page — behaviour + language engine.
-   One template, one English wording list; English fills any missing line.
-   Wallet and friend-page logic lives on their own pages. */
-var STRINGS = window.SPHERE_STRINGS;
-var lang = "en";          /* language actually rendered: en | fr | ar */
-var chosenLang = "en";    /* language picked in the menu, incl. fallback ones */
-var LANG_NAMES = {en:"English", fr:"Français", ar:"العربية", es:"Español",
-                  de:"Deutsch", hi:"हिन्दी", ja:"日本語"};
+/* Sphere home page — behaviour. Language is the shared engine
+   (assets/i18n.js): one manifest, one English master, per-line fallback. */
 var capMode = "tap";       /* tap | rec */
 var capPhase = "done";     /* recording | done */
 var capTimer = null;
@@ -17,11 +11,7 @@ var menuStatus = null;     /* settings | rec | scroll | close | null */
 var sortConfirmed = false;
 var autoOn = false;
 
-function t(key){
-  var v = STRINGS[lang] ? STRINGS[lang][key] : undefined;
-  if (v === undefined || v === null) v = STRINGS.en ? STRINGS.en[key] : undefined;
-  return v;
-}
+function t(key){ return window.SPHERE_I18N.t(key); }
 function $(s){ return document.querySelector(s); }
 function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
@@ -98,22 +88,9 @@ function renderSorting(){
   if (autoOn && !sortConfirmed) $("#sortStatus").textContent = t("autoOn");
 }
 
-function applyLang(next){
-  lang = next;
-  document.documentElement.lang = next;
-  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+/* the shared engine applies strings; this page re-renders its own parts */
+window.SPHERE_I18N.onApply(function(){
   document.title = "Sphere — " + t("h1a") + " " + t("h1b");
-  $$("[data-i18n]").forEach(function(el){
-    var v = t(el.dataset.i18n);
-    if (typeof v === "string") el.textContent = v;
-  });
-  $$("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.dataset.i18nPh); });
-  $$("[data-menu-lang]").forEach(function(b){
-    b.classList.toggle("selected", b.dataset.menuLang === chosenLang);
-  });
-  var slv = document.getElementById("setLangValue");
-  if (slv) slv.textContent = LANG_NAMES[chosenLang] || "English";
-  $$(".lang-menu-btn").forEach(function(b){ b.setAttribute("aria-label", t("langMenuLabel")); });
   $$("[data-set-toggle]").forEach(function(b){ b.setAttribute("aria-label", t(b.dataset.setToggle)); });
   $$("[data-fallback-close]").forEach(function(b){ b.setAttribute("aria-label", t("closeLabel")); });
   $("#autoSwitch").setAttribute("aria-label", t("autoLabel"));
@@ -125,83 +102,6 @@ function applyLang(next){
   renderFraming();
   renderSorting();
   renderHeroStatus();
-}
-
-function setLangMenu(btn, open){
-  $$(".lang-menu-wrap").forEach(function(w){
-    var b = w.querySelector(".lang-menu-btn"), m = w.querySelector(".lang-menu");
-    var on = open && b === btn;
-    m.hidden = !on;
-    b.setAttribute("aria-expanded", on ? "true" : "false");
-  });
-}
-function selectLanguage(code, name, remember){
-  chosenLang = code;
-  /* an explicit pick wins over auto-detection and is remembered */
-  if (remember !== false){
-    try { window.localStorage.setItem("sphere-lang", code); } catch (e) {}
-  }
-  setLangMenu(null, false);
-  if (code === "en" || code === "fr" || code === "ar"){
-    $$("[data-fallback-note]").forEach(function(n){ n.classList.remove("show"); });
-    applyLang(code);
-  } else {
-    /* English fallback, exactly as 0.11.0 does per line: never blank, never trapped.
-       Same globe Languages model on home, Wallet and the friend page. */
-      var shown = null;
-    $$("[data-fallback-note]").forEach(function(n){
-      n.querySelector("[data-fallback-title]").textContent = t("fallbackTitle").replace("{name}", name || code);
-      n.querySelector("[data-fallback-body]").textContent = t("fallbackBody");
-      var inView = !n.closest("main") || !n.closest("main").hidden;
-      n.classList.toggle("show", inView);
-      if (inView) shown = n;
-    });
-    if (shown) shown.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-}
-  /* first visit: follow the browser's language (Arabic opens in Arabic,
-   right-to-left); a remembered manual choice always wins */
-(function initLanguage(){
-  var urlLang = null;
-  try { urlLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
-  if (urlLang && LANG_NAMES[String(urlLang).toLowerCase()]){
-    selectLanguage(String(urlLang).toLowerCase(), LANG_NAMES[String(urlLang).toLowerCase()], false);
-    return;
-  }
-  var stored = null;
-  try { stored = window.localStorage.getItem("sphere-lang"); } catch (e) {}
-  if (stored && LANG_NAMES[stored]){
-    selectLanguage(stored, LANG_NAMES[stored], false);
-    return;
-  }
-  var prefs = (navigator.languages && navigator.languages.length)
-    ? navigator.languages : [navigator.language || "en"];
-  for (var i = 0; i < prefs.length; i++){
-    var code = String(prefs[i] || "").toLowerCase().split("-")[0];
-    if (LANG_NAMES[code]){
-      selectLanguage(code, LANG_NAMES[code], false);
-      return;
-    }
-  }
-  applyLang("en");
-})();
-$$("[data-menu-lang]").forEach(function(b){
-  b.addEventListener("click", function(){ selectLanguage(b.dataset.menuLang, b.dataset.langName); });
-});
-$$(".lang-menu-btn").forEach(function(b){
-  b.addEventListener("click", function(){
-    var m = b.parentElement.querySelector(".lang-menu");
-    setLangMenu(b, m.hidden);
-  });
-});
-document.addEventListener("click", function(e){
-  if (!e.target.closest(".lang-menu-wrap")) setLangMenu(null, false);
-});
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){
-    var openBtn = document.querySelector('.lang-menu-btn[aria-expanded="true"]');
-    if (openBtn){ setLangMenu(null, false); openBtn.focus(); }
-  }
 });
 $$("[data-fallback-close]").forEach(function(b){
   b.addEventListener("click", function(){
@@ -306,7 +206,7 @@ $$("[data-set-toggle]").forEach(function(b){
 $("#setLanguages").addEventListener("click", function(){
   var band = document.getElementById("langBand");
   band.scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(function(){ setLangMenu(band.querySelector(".lang-menu-btn"), true); }, 450);
+  setTimeout(function(){ window.SPHERE_I18N.menu(band.querySelector(".lang-menu-btn"), true); }, 450);
 });
 $$("[data-join-scroll]").forEach(function(b){
   b.addEventListener("click", function(){
