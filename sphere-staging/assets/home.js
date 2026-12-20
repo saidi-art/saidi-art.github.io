@@ -266,7 +266,8 @@ $("#confirmBtn").addEventListener("click", function(){
 $("#autoSwitch").addEventListener("click", function(){
   autoOn = !autoOn; renderSorting();
 });
-$$("[data-join]").forEach(function(form){
+var JOIN_ENABLED=false; /* Join hidden: no destination yet. Set true + unhide forms to restore. */
+$$("[data-join]").forEach(function(form){ if(!JOIN_ENABLED){form.hidden=true; return;}
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var input = form.querySelector("input[type=email]");
