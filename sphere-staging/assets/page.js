@@ -71,18 +71,6 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_web_track:"This site has no ads, no analytics and no tracking cookies.",
   pv_web_gift:"A gift link contains its code in the page address. The gift page shows the code on your device. It does not check the code or send it to Sphere Cloud. The host log above may include that page address. If you tap Google Play, the code is passed on so Sphere can fill it in for you.",
   pv_web_contact:"Questions about this website? Write to privacy@kubeai.info.",
-  pv_web_h:"Confidentialité du site",
-  pv_web_lang:"Ce site garde votre choix de langue dans le stockage local de votre navigateur. Il reste sur votre appareil. Il n’est pas envoyé à Sphere. Vous pouvez l’effacer dans les réglages du navigateur.",
-  pv_web_host:"Ce site est hébergé sur GitHub Pages. L’hébergeur peut enregistrer votre adresse IP, votre navigateur, la page visitée et l’heure. Il le fait pour faire fonctionner et protéger le site, selon ses propres conditions.",
-  pv_web_track:"Ce site n’a ni publicité, ni analyse, ni cookies de suivi.",
-  pv_web_gift:"Un lien cadeau contient son code dans l’adresse de la page. La page cadeau affiche le code sur votre appareil. Elle ne vérifie pas le code et ne l’envoie pas à Sphere Cloud. Le journal de l’hébergeur ci-dessus peut inclure cette adresse. Si vous touchez Google Play, le code est transmis pour que Sphere le remplisse pour vous.",
-  pv_web_contact:"Des questions sur ce site ? Écrivez à privacy@kubeai.info.",
-  pv_web_h:"خصوصية الموقع",
-  pv_web_lang:"يتذكّر هذا الموقع اختيارك للغة في التخزين المحلي لمتصفحك. يبقى على جهازك. لا يُرسل إلى Sphere. يمكنك مسحه من إعدادات المتصفح.",
-  pv_web_host:"يُستضاف هذا الموقع على GitHub Pages. قد يسجّل المضيف عنوان IP والمتصفح والصفحة التي زرتها والوقت. يفعل ذلك لتشغيل الموقع وحمايته، وفق شروطه الخاصة.",
-  pv_web_track:"لا يحتوي هذا الموقع على إعلانات أو تحليلات أو ملفات تعريف ارتباط للتتبع.",
-  pv_web_gift:"يحتوي رابط الهدية على رمزه في عنوان الصفحة. تعرض صفحة الهدية الرمز على جهازك. لا تتحقق من الرمز ولا ترسله إلى Sphere Cloud. قد يتضمن سجل المضيف أعلاه عنوان الصفحة هذا. إذا نقرت على Google Play، يُمرَّر الرمز حتى يملأه Sphere لك.",
-  pv_web_contact:"أسئلة عن هذا الموقع؟ راسل privacy@kubeai.info.",
   pv_lang_h:"Languages",
   pv_lang_b:"This policy is written in English. A translation is provided for convenience. If the two differ, the English version applies.",
   pv_chg_h:"Changes",
@@ -161,6 +149,12 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_gift_h:"Cartes cadeaux du Portefeuille",
   pv_gift_b1:"Votre compte détient vos codes cadeaux et l’état d’utilisation de chacun. Quand un ami utilise l’une de vos cartes cadeaux, Sphere vous montre seulement qu’elle a été utilisée et quand. Il ne vous montre jamais qui l’a utilisée.",
   pv_gift_b2:"Supprimer votre compte supprime tous ses codes cadeaux. Les cartes déjà partagées cessent de fonctionner, et la période Plus gratuite en cours d’un ami continue. Le nom que vous pouvez ajouter à une carte est dessiné dans l’image sur votre téléphone seulement : il n’est ni enregistré ni envoyé à Sphere.",
+  pv_web_h:"Confidentialité du site",
+  pv_web_lang:"Ce site garde votre choix de langue dans le stockage local de votre navigateur. Il reste sur votre appareil. Il n’est pas envoyé à Sphere. Vous pouvez l’effacer dans les réglages du navigateur.",
+  pv_web_host:"Ce site est hébergé sur GitHub Pages. L’hébergeur peut enregistrer votre adresse IP, votre navigateur, la page visitée et l’heure. Il le fait pour faire fonctionner et protéger le site, selon ses propres conditions.",
+  pv_web_track:"Ce site n’a ni publicité, ni analyse, ni cookies de suivi.",
+  pv_web_gift:"Un lien cadeau contient son code dans l’adresse de la page. La page cadeau affiche le code sur votre appareil. Elle ne vérifie pas le code et ne l’envoie pas à Sphere Cloud. Le journal de l’hébergeur ci-dessus peut inclure cette adresse. Si vous touchez Google Play, le code est transmis pour que Sphere le remplisse pour vous.",
+  pv_web_contact:"Des questions sur ce site ? Écrivez à privacy@kubeai.info.",
   pv_lang_h:"Langues",
   pv_lang_b:"Cette politique est rédigée en anglais. Une traduction est fournie pour votre commodité. En cas de divergence, la version anglaise fait foi.",
   pv_chg_h:"Modifications",
@@ -239,6 +233,12 @@ var STRINGS = window.SPHERE_STRINGS;
   pv_gift_h:"بطاقات هدايا المحفظة",
   pv_gift_b1:"يحتفظ حسابك برموز هداياك وحالة كل رمز. عندما يستخدم صديقٌ إحدى بطاقات هداياك، يُظهر لك Sphere فقط أنها استُخدمت ومتى. ولا يُظهر لك أبدًا من استخدمها.",
   pv_gift_b2:"حذف حسابك يحذف كل رموز هداياه. تتوقف البطاقات المشاركة سلفًا عن العمل، وتستمر فترة Plus المجانية الجارية لدى صديقك. الاسم الذي يمكنك إضافته إلى بطاقة يُرسم داخل الصورة على هاتفك فقط: لا يُحفظ ولا يُرسل إلى Sphere أبدًا.",
+  pv_web_h:"خصوصية الموقع",
+  pv_web_lang:"يتذكّر هذا الموقع اختيارك للغة في التخزين المحلي لمتصفحك. يبقى على جهازك. لا يُرسل إلى Sphere. يمكنك مسحه من إعدادات المتصفح.",
+  pv_web_host:"يُستضاف هذا الموقع على GitHub Pages. قد يسجّل المضيف عنوان IP والمتصفح والصفحة التي زرتها والوقت. يفعل ذلك لتشغيل الموقع وحمايته، وفق شروطه الخاصة.",
+  pv_web_track:"لا يحتوي هذا الموقع على إعلانات أو تحليلات أو ملفات تعريف ارتباط للتتبع.",
+  pv_web_gift:"يحتوي رابط الهدية على رمزه في عنوان الصفحة. تعرض صفحة الهدية الرمز على جهازك. لا تتحقق من الرمز ولا ترسله إلى Sphere Cloud. قد يتضمن سجل المضيف أعلاه عنوان الصفحة هذا. إذا نقرت على Google Play، يُمرَّر الرمز حتى يملأه Sphere لك.",
+  pv_web_contact:"أسئلة عن هذا الموقع؟ راسل privacy@kubeai.info.",
   pv_lang_h:"اللغات",
   pv_lang_b:"هذه السياسة مكتوبة بالإنجليزية. تُقدَّم الترجمة للتيسير. وإذا اختلفت النسختان، فالنسخة الإنجليزية هي المعتمدة.",
   pv_chg_h:"التعديلات",
@@ -260,10 +260,13 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_mail_h:"بالبريد الإلكتروني",
   dv_mail_b:"إذا لم تستطع استخدام التطبيق، اكتب إلى privacy@kubeai.info من البريد الإلكتروني لحسابك. سنحذف الحساب نيابةً عنك." }
   };
-  ["en","fr","ar"].forEach(function(l){
-    if (!S[l]) S[l] = {};
-    for (var k in L[l]) S[l][k] = L[l][k];
-  });
+  /* Keep legal strings separate: pre-creating S.fr/S.ar would make
+     SPHERE_LOAD_LANG think fr.js/ar.js are already loaded and skip them,
+     and a later lang-file load would replace the object and wipe legal keys.
+     t() consults SPHERE_LEGAL; English legal is also merged for fallback. */
+  window.SPHERE_LEGAL = L;
+  if (!S.en) S.en = {};
+  for (var k in L.en) S.en[k] = L.en[k];
 })();
 var lang = "en";          /* language actually rendered: en | fr | ar */
 var chosenLang = "en";    /* language picked in the menu, incl. fallback ones */
@@ -282,7 +285,9 @@ var autoOn = false;
 
 function t(key){
   var v = STRINGS[lang] ? STRINGS[lang][key] : undefined;
+  if ((v === undefined || v === null) && window.SPHERE_LEGAL && window.SPHERE_LEGAL[lang]) v = window.SPHERE_LEGAL[lang][key];
   if (v === undefined || v === null) v = STRINGS.en ? STRINGS.en[key] : undefined;
+  if ((v === undefined || v === null) && window.SPHERE_LEGAL) v = window.SPHERE_LEGAL.en[key];
   return v;
 }
 function $(s){ return document.querySelector(s); }
