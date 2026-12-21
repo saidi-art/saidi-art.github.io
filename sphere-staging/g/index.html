@@ -76,9 +76,10 @@ h1{margin:0;font:700 30px/36px var(--head)}
 .cardwrap{display:flex;justify-content:center;margin:4px 0 6px}
 .tilt{transform:rotate(-2deg)}
 [dir="rtl"] .tilt{transform:rotate(2deg)}
-/* Forced-RTL preview: each string takes its own base direction, layout still mirrors */
-[dir="rtl"] [data-s]{unicode-bidi:plaintext}
-[dir="rtl"] li>span,[dir="rtl"] #qrBody{unicode-bidi:plaintext}
+/* Real RTL translations inherit the page direction; Latin product names
+   (Sphere, Google Play) embed correctly via the bidi algorithm. Do not use
+   unicode-bidi:plaintext here: a string starting with "Sphere" would take an
+   LTR base direction and its sentences would render in reverse order. */
 /* the code */
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--codebg);box-shadow:inset 0 0 0 1px var(--line);direction:ltr}
 .code{font:700 22px/28px var(--mono);letter-spacing:.08em;white-space:nowrap}
