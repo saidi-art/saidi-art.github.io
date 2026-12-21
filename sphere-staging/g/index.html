@@ -13,6 +13,32 @@
 <meta property="og:description" content="You have 30 days of Plus.">
 <meta property="og:image" content="https://sphere.kubeai.info/wallet/og-gift.png">
 <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+<!-- Words: the site's one master list (assets/lang), build-time static translation,
+     independent of the app. English fills any missing line. -->
+<script src="../assets/lang/manifest.js"></script>
+<script src="../assets/lang/en.js"></script>
+<script>
+/* Detect before first paint: ?lang= > remembered choice > browser languages.
+   Read-only here: visiting a gift link never changes the site's language choice. */
+window.__giftLang = (function(){
+  var known = window.SPHERE_LANG_NAMES || {};
+  var pick = null;
+  try { pick = new URLSearchParams(location.search).get("lang"); } catch(e){}
+  if (pick) pick = String(pick).toLowerCase().split("-")[0];
+  if (!pick || !known[pick]) { try { pick = window.localStorage.getItem("sphere-lang"); } catch(e){ pick = null; } }
+  if (!pick || !known[pick]) {
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    pick = "en";
+    for (var i = 0; i < prefs.length; i++) {
+      var c = String(prefs[i] || "").toLowerCase().split("-")[0];
+      if (known[c]) { pick = c; break; }
+    }
+  }
+  document.documentElement.lang = pick;
+  document.documentElement.dir = (window.SPHERE_RTL && window.SPHERE_RTL[pick]) ? "rtl" : "ltr";
+  return pick;
+})();
+</script>
 <!-- Production: use the site's own font files (assets/fonts). These links are for the review copy only. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/latin-700.css">
@@ -165,7 +191,6 @@ li b{color:var(--ink);font-weight:700}
   </main>
 </div>
 
-<script src="gift.strings.en.js"></script>
 <script src="qr.min.js"></script>
 <script>
 {
@@ -177,12 +202,26 @@ const CFG = {
   alphabet: "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  // no 0, O, 1, I, L
 };
 
-/* ---- Words: the site's wording list. English fills any missing line. ---- */
-const EN = window.GIFT_STR, LANG = window.GIFT_STR_LANG || {};
-const t = k => (LANG[k] && String(LANG[k]).trim()) ? LANG[k] : EN[k];
-document.querySelectorAll("[data-s]").forEach(e => e.textContent = t(e.dataset.s));
-document.querySelectorAll("[data-sa]").forEach(e => { const [a, k] = e.dataset.sa.split(":"); e.setAttribute(a, t(k)); });
-document.title = t("page_title");
+/* ---- Words: gift_* keys in the master list. English fills any missing line.
+   The gift/missing views stay hidden until words are in, so there is no flash
+   of the wrong language; on load failure the page renders in English. ---- */
+const LANG_BASE = "../assets/lang/";
+let STR = (window.SPHERE_STRINGS && window.SPHERE_STRINGS.en) || {};
+const t = k => { const v = STR["gift_" + k]; return (v && String(v).trim()) ? v
+  : ((window.SPHERE_STRINGS.en || {})["gift_" + k] || ""); };
+function renderWords() {
+  document.querySelectorAll("[data-s]").forEach(e => e.textContent = t(e.dataset.s));
+  document.querySelectorAll("[data-sa]").forEach(e => { const [a, k] = e.dataset.sa.split(":"); e.setAttribute(a, t(k)); });
+  document.title = t("page_title");  /* never the code */
+}
+if (window.SPHERE_LOAD_LANG) {
+  window.SPHERE_LOAD_LANG(window.__giftLang || "en", LANG_BASE, ok => {
+    if (ok && window.SPHERE_STRINGS[window.__giftLang]) STR = window.SPHERE_STRINGS[window.__giftLang];
+    renderWords();
+    init();
+  });
+} else { renderWords(); init(); }
+function init() {
 
 /* ---- Review copy only: ?theme=, ?dir=, ?state=. Production drops this block. ---- */
 const q = new URLSearchParams(location.search);
@@ -256,6 +295,7 @@ if (!code) {
     x.fillStyle = "#101013";
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
   } catch (e) { document.getElementById("qr").classList.add("hidden"); }
+}
 }
 }
 </script>
