@@ -138,6 +138,13 @@ li b{color:var(--ink);font-weight:700}
 .card .offer{font:700 20px/26px var(--head)}
 .card .pill{border-radius:14px;padding:7px 14px;background:rgba(201,164,92,.14);box-shadow:inset 0 0 0 1px #C9A45C;font:700 17px/22px var(--mono);letter-spacing:.08em;direction:ltr}
 .card .small{font-size:12px;line-height:16px;color:#C9B98F;letter-spacing:.02em}
+/* Urdu (Nastaliq) needs much taller line-height than the Latin/Arabic defaults,
+   otherwise ascenders/descenders crowd and overlap. */
+html[lang="ur"] body{line-height:32px}
+html[lang="ur"] h1{line-height:1.9}
+html[lang="ur"] .lead,html[lang="ur"] li,html[lang="ur"] .soon{line-height:32px}
+html[lang="ur"] .qr span{line-height:30px}
+html[lang="ur"] .fine{line-height:28px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
