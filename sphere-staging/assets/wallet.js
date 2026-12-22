@@ -475,12 +475,23 @@ document.addEventListener("keydown", function(e){
 wireCodeForm("walletCodeForm", "walletCodeIn", "walletCodeErr");
 
 function setLangMenu(btn, open){
+  var anyOpen = false;
   $$(".lang-menu-wrap").forEach(function(w){
     var b = w.querySelector(".lang-menu-btn"), m = w.querySelector(".lang-menu");
     var on = open && b === btn;
     m.hidden = !on;
+    m.classList.remove("flip-up");
+    if (on){
+      anyOpen = true;
+      /* Keep the whole scrollable menu inside the viewport: flip above
+         the button when opening downward would run off the bottom. */
+      if (m.getBoundingClientRect().bottom > window.innerHeight - 8) m.classList.add("flip-up");
+    }
     b.setAttribute("aria-expanded", on ? "true" : "false");
   });
+  /* Lock page scroll while the menu is open so touch/wheel scrolling
+     moves the language list, not the page behind it. */
+  document.documentElement.classList.toggle("lang-menu-open", anyOpen);
 }
 function selectLanguage(code, name, remember){
   chosenLang = code;
