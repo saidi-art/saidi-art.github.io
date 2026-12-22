@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.de = {
  gift_card_alt: "Geschenkkarte, Smaragd-Design. Sie gibt 30 Tage Plus.",
  "variantsH": "Prompts, die zu deiner Aufnahme passen",
  "variantsP": "Wähle in den Einstellungen einen Assistenten: Student, DevOps, Persönlich oder Manager. Sphere richtet deine Prompts dann auf diese Art von Arbeit aus. Standard bleibt die Voreinstellung, und was nicht passt, wird wie üblich formuliert.",
- "variantsCap": "Echte Sphere-Oberfläche: die Karte der Framing-Varianten",
+ "variantsCap": "Die Karte der Framing-Varianten in Sphere",
  "variantsAlt": "Karte der Framing-Varianten mit fünf Optionen: Standard, Student-Assistent, DevOps-Assistent, Persönlicher Assistent und Manager-Assistent.",
  "variantsLabel": "Framing-Varianten",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",
@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.de = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-,vcTitle:"Framing-Varianten",vcSub:"Eine Variante fokussiert, wie Sphere Ihre Aufnahmen rahmt. Aufnahme, Sortierung und Ordner funktionieren wie immer.",vcStd:"Standard",vcStdD:"Für jede Aufnahme, wie heute",vcStu:"Studentenassistent",vcStuD:"Lernmaterial: Ordner werden Fächer, Prompts gliedern das Thema",vcDev:"DevOps-Assistent",vcDevD:"Fehler, Logs und Code: Prompts zielen auf die Lösung",vcPer:"Persönlicher Assistent",vcPerD:"Nachrichten, Rechnungen und Buchungen: Prompts sortieren, was zu tun ist",vcMgr:"Manager-Assistent",vcMgrD:"Berichte und Vorschläge: Prompts helfen bei Entscheidungen"};
+,vcTitle:"Framing-Varianten",vcSub:"Eine Variante fokussiert, wie Sphere deine Aufnahmen rahmt. Aufnahme, Sortierung und Ordner funktionieren wie immer.",vcStd:"Standard",vcStdD:"Für jede Aufnahme, wie heute",vcStu:"Studentenassistent",vcStuD:"Lernmaterial: Ordner werden Fächer, Prompts gliedern das Thema",vcDev:"DevOps-Assistent",vcDevD:"Fehler, Logs und Code: Prompts zielen auf die Lösung",vcPer:"Persönlicher Assistent",vcPerD:"Nachrichten, Rechnungen und Buchungen: Prompts sortieren, was zu tun ist",vcMgr:"Manager-Assistent",vcMgrD:"Berichte und Vorschläge: Prompts helfen bei Entscheidungen"};

@@ -208,7 +208,7 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
  gift_card_alt: "Gift card, Emerald design. It gives 30 days of Plus.",
   variantsH:"Prompts that fit what you captured",
   variantsP:"Pick an assistant in Settings: Student, DevOps, Personal or Manager. Sphere then focuses your prompts for that kind of work. Standard stays the default, and anything that doesn't fit is framed as usual.",
-  variantsCap:"Actual Sphere UI: the Framing variants card",
+  variantsCap:"The Framing variants card in Sphere",
   variantsAlt:"Framing variants card with five choices: Standard, Student assistant, DevOps assistant, Personal assistant and Manager assistant.",
   variantsLabel:"Framing variants",vcTitle:"Framing variants",vcSub:"A variant focuses how Sphere frames your captures. Capture, sorting and folders work as always.",vcStd:"Standard",vcStdD:"For any capture, as today",vcStu:"Student assistant",vcStuD:"Study material: folders become subjects, prompts break the topic down",vcDev:"DevOps assistant",vcDevD:"Errors, logs and code: prompts aim at the fix",vcPer:"Personal assistant",vcPerD:"Messages, bills and bookings: prompts sort out what to do",vcMgr:"Manager assistant",vcMgrD:"Reports and proposals: prompts help you decide",
 }};

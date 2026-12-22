@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.id = {
  gift_card_alt: "Kartu hadiah, desain Zamrud. Memberi 30 hari Plus.",
  "variantsH": "Prompt yang sesuai dengan tangkapan Anda",
  "variantsP": "Pilih asisten di Pengaturan: Pelajar, DevOps, Pribadi, atau Manajer. Sphere akan memfokuskan prompt Anda pada jenis pekerjaan itu. Standard tetap menjadi bawaan, dan yang tidak cocok dirumuskan seperti biasa.",
- "variantsCap": "Antarmuka Sphere asli: kartu varian Framing",
+ "variantsCap": "Kartu varian Framing di Sphere",
  "variantsAlt": "Kartu varian Framing dengan lima pilihan: Standard, asisten Pelajar, asisten DevOps, asisten Pribadi, dan asisten Manajer.",
  "variantsLabel": "Varian Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

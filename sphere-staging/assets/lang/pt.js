@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.pt = {
  gift_card_alt: "Cartão oferta, design Esmeralda. Dá 30 dias de Plus.",
  "variantsH": "Prompts que combinam com o que capturaste",
  "variantsP": "Escolhe um assistente nas Definições: Estudante, DevOps, Pessoal ou Gestor. O Sphere concentra então os teus prompts nesse tipo de trabalho. O Standard continua a ser o predefinido, e o que não combinar é formulado como habitualmente.",
- "variantsCap": "Interface real do Sphere: o cartão de variantes de Framing",
+ "variantsCap": "O cartão de variantes de Framing no Sphere",
  "variantsAlt": "Cartão de variantes de Framing com cinco opções: Standard, assistente Estudante, assistente DevOps, assistente Pessoal e assistente Gestor.",
  "variantsLabel": "Variantes de Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",
@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.pt = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-,vcTitle:"Variantes de Framing",vcSub:"Uma variante foca como o Sphere enquadra as suas capturas. Captura, ordenação e pastas funcionam como sempre.",vcStd:"Padrão",vcStdD:"Para qualquer captura, como hoje",vcStu:"Assistente de estudante",vcStuD:"Material de estudo: as pastas tornam-se disciplinas, os prompts dividem o tema",vcDev:"Assistente DevOps",vcDevD:"Erros, registos e código: os prompts visam a correção",vcPer:"Assistente pessoal",vcPerD:"Mensagens, faturas e reservas: os prompts organizam o que fazer",vcMgr:"Assistente de gestor",vcMgrD:"Relatórios e propostas: os prompts ajudam a decidir"};
+,vcTitle:"Variantes de Framing",vcSub:"Uma variante foca como o Sphere enquadra as tuas capturas. Captura, ordenação e pastas funcionam como sempre.",vcStd:"Padrão",vcStdD:"Para qualquer captura, como hoje",vcStu:"Assistente de estudante",vcStuD:"Material de estudo: as pastas tornam-se disciplinas, os prompts dividem o tema",vcDev:"Assistente DevOps",vcDevD:"Erros, registos e código: os prompts visam a correção",vcPer:"Assistente pessoal",vcPerD:"Mensagens, faturas e reservas: os prompts organizam o que fazer",vcMgr:"Assistente de gestor",vcMgrD:"Relatórios e propostas: os prompts ajudam-te a decidir"};

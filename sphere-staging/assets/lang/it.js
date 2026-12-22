@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.it = {
  gift_card_alt: "Carta regalo, design Smeraldo. Dà 30 giorni di Plus.",
  "variantsH": "Prompt adatti a ciò che hai catturato",
  "variantsP": "Scegli un assistente nelle Impostazioni: Studente, DevOps, Personale o Manager. Sphere concentra i tuoi prompt su quel tipo di lavoro. Standard resta la scelta predefinita, e ciò che non rientra viene formulato come al solito.",
- "variantsCap": "Interfaccia reale di Sphere: la scheda delle varianti di Framing",
+ "variantsCap": "La scheda delle varianti di Framing in Sphere",
  "variantsAlt": "Scheda delle varianti di Framing con cinque scelte: Standard, assistente Studente, assistente DevOps, assistente Personale e assistente Manager.",
  "variantsLabel": "Varianti di Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

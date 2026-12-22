@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.nl = {
  gift_card_alt: "Cadeaukaart, Smaragd-ontwerp. Geeft 30 dagen Plus.",
  "variantsH": "Prompts die passen bij wat je hebt vastgelegd",
  "variantsP": "Kies een assistent in Instellingen: Student, DevOps, Persoonlijk of Manager. Sphere richt je prompts dan op dat soort werk. Standard blijft de standaard, en wat niet past, wordt als gewoonlijk geformuleerd.",
- "variantsCap": "Echte Sphere-interface: de kaart met Framing-varianten",
+ "variantsCap": "De kaart met Framing-varianten in Sphere",
  "variantsAlt": "Kaart met Framing-varianten met vijf keuzes: Standard, Student-assistent, DevOps-assistent, Persoonlijke assistent en Manager-assistent.",
  "variantsLabel": "Framing-varianten",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

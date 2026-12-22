@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.ja = {
  gift_card_alt: "ギフトカード、エメラルドデザイン。Plus 30日分がもらえます。",
  "variantsH": "キャプチャに合ったプロンプト",
  "variantsP": "設定でアシスタントを選んでください：学生、DevOps、パーソナル、マネージャー。Sphere はその種の作業に合わせてプロンプトを絞ります。Standard が既定のままで、合わないものは通常どおりに書かれます。",
- "variantsCap": "実際の Sphere UI：Framing バリアントのカード",
+ "variantsCap": "Sphere の Framing バリアントのカード",
  "variantsAlt": "5つの選択肢がある Framing バリアントのカード：Standard、学生アシスタント、DevOps アシスタント、パーソナルアシスタント、マネージャーアシスタント。",
  "variantsLabel": "Framing バリアント",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

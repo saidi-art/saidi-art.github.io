@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.uk = {
  gift_card_alt: "Подарункова картка, дизайн «Смарагд». Дає 30 днів Plus.",
  "variantsH": "Промпти під те, що ви захопили",
  "variantsP": "Виберіть помічника в Налаштуваннях: Студент, DevOps, Особистий або Менеджер. Sphere зосередить ваші промпти на такій роботі. Standard лишається вибором за замовчуванням, а те, що не підходить, оформлюється як зазвичай.",
- "variantsCap": "Справжній інтерфейс Sphere: картка варіантів Framing",
+ "variantsCap": "Картка варіантів Framing у Sphere",
  "variantsAlt": "Картка варіантів Framing із п’ятьма варіантами: Standard, помічник Студента, помічник DevOps, Особистий помічник і помічник Менеджера.",
  "variantsLabel": "Варіанти Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

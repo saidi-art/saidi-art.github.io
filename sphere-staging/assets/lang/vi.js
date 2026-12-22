@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.vi = {
  gift_card_alt: "Thẻ quà tặng, thiết kế Ngọc lục bảo. Tặng 30 ngày Plus.",
  "variantsH": "Prompt phù hợp với nội dung bạn đã chụp",
  "variantsP": "Chọn một trợ lý trong Cài đặt: Học sinh, DevOps, Cá nhân hoặc Quản lý. Sphere sẽ tập trung prompt của bạn vào loại công việc đó. Standard vẫn là mặc định, và nội dung không phù hợp được viết như thường.",
- "variantsCap": "Giao diện Sphere thật: thẻ biến thể Framing",
+ "variantsCap": "Thẻ biến thể Framing trong Sphere",
  "variantsAlt": "Thẻ biến thể Framing với năm lựa chọn: Standard, trợ lý Học sinh, trợ lý DevOps, trợ lý Cá nhân và trợ lý Quản lý.",
  "variantsLabel": "Biến thể Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

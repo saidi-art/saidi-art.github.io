@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.pl = {
  gift_card_alt: "Karta podarunkowa, wzór Szmaragd. Daje 30 dni Plus.",
  "variantsH": "Prompty dopasowane do tego, co przechwyciłeś",
  "variantsP": "Wybierz asystenta w Ustawieniach: Student, DevOps, Osobisty lub Menedżer. Sphere skupi Twoje prompty na tym rodzaju pracy. Standard pozostaje domyślny, a to, co nie pasuje, jest formułowane jak zwykle.",
- "variantsCap": "Prawdziwy interfejs Sphere: karta wariantów Framing",
+ "variantsCap": "Karta wariantów Framing w Sphere",
  "variantsAlt": "Karta wariantów Framing z pięcioma opcjami: Standard, asystent Studenta, asystent DevOps, asystent Osobisty i asystent Menedżera.",
  "variantsLabel": "Warianty Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

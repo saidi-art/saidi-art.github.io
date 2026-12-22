@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.zh = {
  gift_card_alt: "礼品卡，祖母绿设计。赠送 30 天 Plus。",
  "variantsH": "与你捕获内容相符的提示词",
  "variantsP": "在设置中选择一个助手：学生、DevOps、个人或经理。Sphere 会将你的提示词聚焦于这类工作。Standard 仍为默认，不符合的内容会按通常方式撰写。",
- "variantsCap": "真实的 Sphere 界面：Framing 变体卡片",
+ "variantsCap": "Sphere 中的 Framing 变体卡片",
  "variantsAlt": "有五个选项的 Framing 变体卡片：Standard、学生助手、DevOps 助手、个人助手和经理助手。",
  "variantsLabel": "Framing 变体",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",
@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.zh = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-,vcTitle:"Framing 变体",vcSub:"变体聚焦 Sphere 如何构图您的捕获。捕获、排序和文件夹照常工作。",vcStd:"标准",vcStdD:"适用于任何捕获，如今天一样",vcStu:"学生助手",vcStuD:"学习材料：文件夹变成科目，提示词拆解主题",vcDev:"DevOps 助手",vcDevD:"错误、日志和代码：提示词指向修复",vcPer:"个人助手",vcPerD:"消息、账单和预订：提示词整理要做的事",vcMgr:"经理助手",vcMgrD:"报告和提案：提示词帮助您决策"};
+,vcTitle:"Framing 变体",vcSub:"变体聚焦 Sphere 如何构图你的捕获。捕获、排序和文件夹照常工作。",vcStd:"标准",vcStdD:"适用于任何捕获，如今天一样",vcStu:"学生助手",vcStuD:"学习材料：文件夹变成科目，提示词拆解主题",vcDev:"DevOps 助手",vcDevD:"错误、日志和代码：提示词指向修复",vcPer:"个人助手",vcPerD:"消息、账单和预订：提示词整理要做的事",vcMgr:"经理助手",vcMgrD:"报告和提案：提示词帮助你决策"};

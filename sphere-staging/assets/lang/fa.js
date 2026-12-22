@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.fa = {
  gift_card_alt: "کارت هدیه، طرح زمرد. ۳۰ روز Plus می‌دهد.",
  "variantsH": "پرامپت‌هایی متناسب با آنچه گرفته‌اید",
  "variantsP": "در تنظیمات یک دستیار انتخاب کنید: دانشجو، DevOps، شخصی یا مدیر. Sphere پرامپت‌های شما را روی آن نوع کار متمرکز می‌کند. Standard پیش‌فرض می‌ماند و هرچه مناسب نباشد مثل همیشه نوشته می‌شود.",
- "variantsCap": "رابط واقعی Sphere: کارت گونه‌های Framing",
+ "variantsCap": "کارت گونه‌های Framing در Sphere",
  "variantsAlt": "کارت گونه‌های Framing با پنج انتخاب: Standard، دستیار دانشجو، دستیار DevOps، دستیار شخصی و دستیار مدیر.",
  "variantsLabel": "گونه‌های Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",
