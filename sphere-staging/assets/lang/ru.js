@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.ru = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-};
+,vcTitle:"Варианты кадрирования",vcSub:"Вариант фокусирует, как Sphere кадрирует ваши захваты. Захват, сортировка и папки работают как всегда.",vcStd:"Стандартный",vcStdD:"Для любого захвата, как сегодня",vcStu:"Студенческий помощник",vcStuD:"Учебный материал: папки становятся предметами, промпты разбирают тему",vcDev:"DevOps-помощник",vcDevD:"Ошибки, логи и код: промпты нацелены на исправление",vcPer:"Личный помощник",vcPerD:"Сообщения, счета и бронирования: промпты сортируют, что делать",vcMgr:"Помощник менеджера",vcMgrD:"Отчёты и предложения: промпты помогают решать"};
