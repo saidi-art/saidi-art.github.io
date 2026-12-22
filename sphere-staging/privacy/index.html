@@ -46,51 +46,68 @@
   <div class="wrap">
     <p class="eyebrow" data-i18n="privacy">Privacy</p>
     <h1 data-i18n="pv_h1">Sphere privacy policy</h1>
-    <p class="updated" data-i18n="pv_updated">Last updated: 20 December 2026</p>
-    <p class="inapp" data-i18n="pv_inapp">Captures stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.</p>
-    <section><h2 data-i18n="pv_who_h">Who we are</h2><p data-i18n="pv_who_b">Sphere is made by KubeAI. For any question about this policy or your data, write to privacy@kubeai.info.</p></section>
+    <p class="updated" data-i18n="pv_updated">Last updated: 22 December 2026</p>
+    <p class="inapp" data-i18n="pv_inapp">Capture files stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.</p>
+    <section><h2 data-i18n="pv_who_h">Who we are</h2><p data-i18n="pv_who_b">Sphere is published by Yacine Zairi. For any question about this policy or your data, write to Yacine@kubeai.info.</p><p data-i18n="pv_pending">Pending: minimum age and lawful bases will be added before publication.</p></section>
     <section><h2 data-i18n="pv_does_h">What Sphere does</h2><p data-i18n="pv_does_b">Sphere is a floating capture tool for Android. A small sphere floats over your other apps. You use it to take screenshots, long auto-scrolled screenshots and screen recordings. Sphere turns them into titled text on your phone. It can also file captures into projects and write a message to go with a capture.</p></section>
     <section><h2 data-i18n="pv_stays_h">What stays on your phone</h2>
       <h3 data-i18n="pv_rec_t">Screen recording</h3><p data-i18n="pv_rec_b">Sphere shows its own explanation, then Android asks for your consent. Sphere records until you stop. A recording can show anything on screen, including other apps.</p>
       <h3 data-i18n="pv_acc_t">Accessibility service</h3><p data-i18n="pv_acc_b">Sphere uses it to scroll and take screenshots during a capture you started. Screen text is optional and off by default. If you turn it on, Sphere asks first, then reads the text on screen during a capture.</p>
-      <h3 data-i18n="pv_files_t">Your files</h3><p data-i18n="pv_files_b">Recordings, screenshots and their text are saved on your phone, in Download/Sphere, in one folder per project. They stay until you delete them. Sphere never moves or deletes files that are already on your phone.</p>
-      <h3 data-i18n="pv_learn_t">What Sphere learns about framing</h3><p data-i18n="pv_learn_b">Sphere counts what you do with its messages and keeps some messages you accepted, to improve the next ones. This stays on your phone. You can clear it in Settings.</p>
-      <h3 data-i18n="pv_over_t">Overlay and notifications</h3><p data-i18n="pv_over_b">They run only while you use them.</p>
-    </section>
-    <section><h2 data-i18n="pv_cloud_h">Sphere Cloud (optional)</h2>
-      <p data-i18n="pv_cloud_i">Three features use Sphere Cloud: Framing, Sorting and Cloud reading. Each one asks before it first sends anything. Nothing is sent before you say yes. You can turn each one off in Settings.</p>
       <ul>
-        <li data-i18n="pv_f_b">Framing sends a capture’s text and the language you want the message in.</li>
-        <li data-i18n="pv_s_b">Sorting sends a capture’s text and your project names. If you turn on Autonomous mode, Sorting can file without asking each time.</li>
-        <li data-i18n="pv_c_b">Cloud reading sends a capture’s image. Sphere uses it for handwriting and for languages your phone cannot read.</li>
+        <li data-i18n="pv_stay1">Your capture files stay on your phone. This includes screenshots, recordings and their text.</li>
+        <li data-i18n="pv_stay2">Your Framing variant choice in Settings stays on your phone. Sphere uses it for folders that have no variant yet.</li>
+        <li data-i18n="pv_stay3">Each folder’s variant stays on your phone. A folder keeps the variant of the first Framing message you accept in it.</li>
+        <li data-i18n="pv_stay4">What Sphere learns about your Framing style and usual level stays on your phone, kept separately by project, Framing variant and level.</li>
+        <li data-i18n="pv_stay5">The list of variants Sphere Cloud offers your account is kept on your phone so Settings can show it.</li>
+        <li data-i18n="pv_stay6">You can clear the learning and each folder’s variant in Settings › Languages › Clear what Sphere learned. This does not change your Framing variant choice.</li>
+        <li data-i18n="pv_stay7">All of this stays on your phone after you delete your Sphere account.</li>
       </ul>
+    </section>
+    <section><h2 data-i18n="pv_sends_h">What Sphere sends for processing</h2>
+      <p data-i18n="pv_sends_i">Framing, Sorting and Cloud Reading use Google Cloud to process capture content. Each one asks before it first sends anything. Nothing is sent before you say yes. You can turn each one off in Settings.</p>
+      <ul>
+        <li data-i18n="pv_send1">Framing can send the capture’s text and header facts, project details, other project names and titles, your learned Framing hints (style examples and usual level), your chosen level, language and reading method, and the ID of your Framing variant when variants are available to you. Standard sends no variant ID.</li>
+        <li data-i18n="pv_send2">If a capture does not fit the variant you chose, Sphere Cloud processes the same request a second time to write it as Standard. Nothing more is sent from your phone.</li>
+        <li data-i18n="pv_send3">Sorting can send the capture’s text and project details, and the ID of your Framing variant when variants are available to you. Sorting can still do this when Framing is off.</li>
+        <li data-i18n="pv_send4">Cloud Reading can send image slices for text recognition (OCR). It does not send the whole recording.</li>
+      </ul>
+      <p data-i18n="pv_sends_p1">The Framing variant ID tells Sphere Cloud which assistant to use. Sphere does not save it in your Sphere Cloud account. Sphere Cloud function logs can include the variant ID, and whether a capture was written as Standard instead, with request details. We have not confirmed how long Google Cloud keeps these logs or other processing content for Sphere’s setup. This policy does not promise zero retention or immediate deletion.</p>
+      <p data-i18n="pv_sends_p2">When a variant writes your message, Sphere replaces passwords, keys, tokens and account or card numbers it finds in the capture with “[hidden]” before showing the message to you. This applies to the message Sphere writes, not to the capture text sent for processing.</p>
       <p data-i18n="pv_words">Translating Sphere’s own interface wording sends no user content.</p>
-      <p data-i18n="pv_gcloud">Sphere Cloud runs on Google Cloud. Google’s Gemini models process the text and images through Vertex AI. Under Google Cloud’s terms, your data is not used to train AI models. Sphere Cloud does not keep your capture’s text or image.</p>
+    </section>
+    <section><h2 data-i18n="pv_saves_h">What Sphere saves</h2>
+      <ul>
+        <li data-i18n="pv_save1">If you copy or share a Framing message in a named project, Sphere saves that message with the project and updates the project summary automatically. The message and the summary can both contain details from the capture. The variant ID is not saved with it.</li>
+        <li data-i18n="pv_save2">Sphere keeps your account, plan and usage records. A variant message counts once in your usage, like any Framing message.</li>
+        <li data-i18n="pv_save3">Sphere keeps your Wallet gift cards, whether each card was used and when, and records of gift cards and promo codes you redeem. If you own a gift card, Sphere shows you only that a friend used it and when.</li>
+        <li data-i18n="pv_save4">If you buy Plus, Sphere keeps the Google Play purchase token it uses to check your plan, and a record that links the purchase to your account. Sphere does not receive your payment details.</li>
+        <li data-i18n="pv_save5">For Framing, Sorting and Cloud Reading, Sphere does not save raw capture text or images in Firestore, its cloud database. This does not cover a saved Framing message or project summary.</li>
+      </ul>
     </section>
     <section><h2 data-i18n="pv_acc_h">Your Sphere account</h2>
       <p data-i18n="pv_signin">You need an account to capture. You sign in with an email address and password, or with your Google account. Sign-in runs on Firebase Authentication, a Google service. Passwords are handled by Firebase and are never visible to us.</p>
-      <p data-i18n="pv_store">Your account stores your email address, a unique account ID, the name Sphere calls you, your plan, your usage counts, your project names, and the messages and project summaries you save.</p>
       <p data-i18n="pv_goog">If you sign in with Google, Google shares your basic account details with Sphere. Google’s own privacy policy covers that part.</p>
-      <p><b data-i18n="pv_pay_t">Purchases.</b> <span data-i18n="pv_pay_b">If you buy Sphere Plus, you pay through Google Play. Google keeps its own record of the purchase. Sphere receives your plan status, not your payment details.</span></p>
       <p><b data-i18n="pv_tech_t">Technical data.</b> <span data-i18n="pv_tech_b">During sign-in, Firebase processes your IP address and device and app information to keep sign-in secure. Sign-in IP addresses are kept for a few weeks.</span></p>
     </section>
     <section><h2 data-i18n="pv_nc_h">What Sphere does not collect</h2><p data-i18n="pv_nc_b">No phone numbers, no contacts, no location, no advertising IDs. The app has no ads, no analytics, no crash reporting and no tracking.</p></section>
-    <section><h2 data-i18n="pv_ret_h">How long data is kept</h2>
-      <table><tbody>
-        <tr><th data-i18n="pv_ret1_k">Account data</th><td data-i18n="pv_ret1_v">Until you delete your account. Firebase then removes your sign-in from Google’s live and backup systems within 180 days.</td></tr>
-        <tr><th data-i18n="pv_ret2_k">Capture text and images sent to Sphere Cloud</th><td data-i18n="pv_ret2_v">Not kept.</td></tr>
-        <tr><th data-i18n="pv_ret3_k">Purchases</th><td data-i18n="pv_ret3_v">Google Play keeps its own records.</td></tr>
-        <tr><th data-i18n="pv_ret4_k">Sign-in IP addresses</th><td data-i18n="pv_ret4_v">A few weeks.</td></tr>
-        <tr><th data-i18n="pv_ret5_k">Captures on your phone</th><td data-i18n="pv_ret5_v">Until you delete them.</td></tr>
-        </tbody></table>
+    <section><h2 data-i18n="pv_ret_h">How long Sphere keeps data</h2>
+      <ul>
+        <li data-i18n="pv_keep1">Capture files on your phone: until you delete them. Deleting your account does not delete them.</li>
+        <li data-i18n="pv_keep2">Framing variant choice, folder variants and learning on your phone: until you change or clear them in Settings, or delete the app’s data. Deleting your account does not delete them.</li>
+        <li data-i18n="pv_keep3">Sphere Cloud account records: when your sign-in account is deleted, Sphere Cloud’s account-deletion function removes all records under your account, including projects and summaries, saved Framing messages, plan, usage and Wallet records, linked purchase records, and records of codes you redeemed. It clears the link to your account from gift cards you redeemed; the giver keeps the record that the card was used and when.</li>
+        <li data-i18n="pv_keep4">We have not verified when all copies, including any backups, are removed. This policy does not give a deadline for all Sphere Cloud data.</li>
+        <li data-i18n="pv_keep5">Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.</li>
+        <li data-i18n="pv_keep6">Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.</li>
+      </ul>
     </section>
-    <section><h2 data-i18n="pv_proc_h">Where data is processed</h2><p data-i18n="pv_proc_b">Your account data is stored with Google Cloud in the United States. Your data may be processed outside your country.</p></section>
+    <section><h2 data-i18n="pv_proc_h">Where data is processed</h2><p data-i18n="pv_proc_b">Sign-in data is processed with Google Cloud in the United States. Pending: where other data is processed will be added before publication.</p></section>
     <section><h2 data-i18n="pv_del_h">Deleting your account</h2>
-      <p><span data-i18n="pv_del_a">Go to Settings, then Delete account, or follow the steps on the</span> <a href="../deletion/" data-i18n="pv_del_link">Delete your account</a><span data-i18n="pv_del_b">page. Your captures on your phone are not deleted.</span></p>
+      <p><span data-i18n="pv_del_a">Go to Settings, then Delete account, or follow the steps on the</span> <a href="../deletion/" data-i18n="pv_del_link">Delete your account</a> <span data-i18n="pv_del_b">page.</span></p>
+      <p data-i18n="pv_del_last">Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them.</p>
     </section>
-    <section><h2 data-i18n="pv_rights_h">Your rights (EU/EEA)</h2><p data-i18n="pv_rights_b">You can ask for a copy of your data, ask us to correct it, or ask us to delete it. Write to privacy@kubeai.info. You can also complain to your national data protection authority, such as the CNIL in France.</p></section>
+    <section><h2 data-i18n="pv_rights_h">Your rights (EU/EEA)</h2><p data-i18n="pv_rights_b">You can ask for a copy of your data, ask us to correct it, or ask us to delete it. Write to Yacine@kubeai.info. You can also complain to your national data protection authority, such as the CNIL in France.</p></section>
     <section><h2 data-i18n="pv_gift_h">Wallet gift cards</h2><p data-i18n="pv_gift_b1">Your account holds your gift codes and whether each one was used. When a friend redeems one of your gift cards, Sphere shows you only that it was used and when. It never shows you who redeemed it.</p><p data-i18n="pv_gift_b2">Deleting your account deletes its gift codes. Cards already shared stop working, and a friend’s running free Plus period continues. The name you may add to a card is drawn into the image on your phone only: it is not saved and never sent to Sphere.</p></section>
-    <section><h2 data-i18n="pv_web_h">Website privacy</h2><p data-i18n="pv_web_lang">This website remembers your language choice in your browser’s local storage. It stays on your device. It is not sent to Sphere. You can clear it in your browser settings.</p><p data-i18n="pv_web_host">This site is hosted on GitHub Pages. The host may log your IP address, your browser, the page you visited and the time. The host does this to run and secure the site, under its own terms.</p><p data-i18n="pv_web_track">This site has no ads, no analytics and no tracking cookies.</p><p data-i18n="pv_web_gift">A gift link contains its code in the page address. The gift page shows the code on your device. It does not check the code or send it to Sphere Cloud. The host log above may include that page address. If you tap Google Play, the code is passed on so Sphere can fill it in for you.</p><p data-i18n="pv_web_contact">Questions about this website? Write to privacy@kubeai.info.</p></section>
+    <section><h2 data-i18n="pv_web_h">Website privacy</h2><p data-i18n="pv_web_lang">This website remembers your language choice in your browser’s local storage. It stays on your device. It is not sent to Sphere. You can clear it in your browser settings.</p><p data-i18n="pv_web_host">This site is hosted on GitHub Pages. The host may log your IP address, your browser, the page you visited and the time. The host does this to run and secure the site, under its own terms.</p><p data-i18n="pv_web_track">This site has no ads, no analytics and no tracking cookies.</p><p data-i18n="pv_web_gift">A gift link contains its code in the page address. The gift page shows the code on your device. It does not check the code or send it to Sphere Cloud. The host log above may include that page address. If you tap Google Play, the code is passed on so Sphere can fill it in for you.</p><p data-i18n="pv_web_contact">Questions about this website? Write to Yacine@kubeai.info.</p></section>
     <section><h2 data-i18n="pv_lang_h">Languages</h2><p data-i18n="pv_lang_b">This policy is written in English. A translation is provided for convenience. If the two differ, the English version applies.</p></section>
     <section><h2 data-i18n="pv_chg_h">Changes</h2><p data-i18n="pv_chg_b">When this policy changes, the “Last updated” date changes too.</p></section>
   </div>

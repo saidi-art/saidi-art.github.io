@@ -137,8 +137,9 @@
   <section class="alt" id="capture">
     <div class="wrap">
       <h2 data-i18n="s2h">Whole threads, read at scroll speed.</h2>
-      <p class="lead" data-i18n="s2p">Sphere fast-scrolls the thread and reads every word as it goes — watch it happen, at real speed.</p>
-      <div class="grid2">
+      <p class="lead" data-i18n="s2p">Sphere fast-scrolls the thread and reads every word as it goes.</p>
+      <!-- CLIPS_ENABLED=false (22 Dec): clips removed pending final framing-variant UI; do not publish old recordings or synthetic clips. Restore clip markup only with approved final-UI clips. -->
+      <div class="grid2" style="grid-template-columns:1fr">
         <div>
           <p class="try" data-i18n="tryIt">Try it — tap a card</p>
           <div class="mode-cards">
@@ -157,52 +158,11 @@
             <p data-i18n="speedD">Rescue and Auto capture scroll for you and read the whole thread — a long chat becomes clean text in one pass.</p>
           </div>
         </div>
-        <div>
-          <div class="phone-zone">
-            <div class="phone video-phone">
-              <div class="screen">
-                <div class="clip-wrap paused" data-clip>
-                  <video id="rescueVideo" src="assets/media/clip-rescue.webm" poster="assets/media/clip-rescue.jpg"
-                    muted loop playsinline preload="metadata" aria-label="Sphere Rescue fast-scrolling a thread"></video>
-                  <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                  <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="clip-cap" data-i18n="rescueCap">Actual Sphere UI — Rescue fast-scrolls and reads the whole thread.</p>
-        </div>
       </div>
       <div class="steps">
         <div class="step"><span class="n">1</span><b data-i18n="step1T">Capture</b><p data-i18n="step1D">Double-tap, drag, or press REC.</p></div>
         <div class="step"><span class="n">2</span><b data-i18n="step2T">Sphere reads the words</b><p data-i18n="step2D">You get clean, titled text.</p></div>
         <div class="step"><span class="n">3</span><b data-i18n="step3T">Paste anywhere</b><p data-i18n="step3D">Any chatbot, any project, any app.</p></div>
-      </div>
-      <div class="see-it">
-        <h3 data-i18n="seeItT">See it work</h3>
-        <p class="lead" data-i18n="seeItD">Real recordings from the latest build — tap a clip to pause or play.</p>
-        <div class="clip-row">
-          <figure>
-            <div class="phone video-phone"><div class="screen">
-              <div class="clip-wrap paused" data-clip>
-                <video src="assets/media/clip-framing.webm" poster="assets/media/clip-framing.jpg" muted loop playsinline preload="none" aria-label="Sphere framing card and drop-down menu"></video>
-                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-              </div>
-            </div></div>
-            <figcaption class="clip-cap" data-i18n="menuCap">Actual Sphere UI — the framing card, then the sphere menu.</figcaption>
-          </figure>
-          <figure>
-            <div class="phone video-phone"><div class="screen">
-              <div class="clip-wrap paused" data-clip>
-                <video src="assets/media/clip-email.webm" poster="assets/media/clip-email.jpg" muted loop playsinline preload="none" aria-label="Sphere Auto capture fast-scrolling an email"></video>
-                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-              </div>
-            </div></div>
-            <figcaption class="clip-cap" data-i18n="emailCap">Actual Sphere UI — Auto capture reads a whole email the same way.</figcaption>
-          </figure>
-        </div>
       </div>
     </div>
   </section>
@@ -296,6 +256,16 @@
           <p class="actual-cap" data-i18n="actualFraming">Actual Sphere UI — the framing card, Brief to Comprehensive</p>
         </div>
       </div>
+      <div class="variants-block" id="framingVariants">
+        <div class="variants-copy">
+          <h3 data-i18n="variantsH">Prompts that fit what you captured</h3>
+          <p data-i18n="variantsP">Pick an assistant in Settings: Student, DevOps, Personal or Manager. Sphere then focuses your prompts for that kind of work. Standard stays the default, and anything that doesn't fit is framed as usual.</p>
+        </div>
+        <figure class="variants-fig">
+          <img src="assets/img/framing-variants-card.svg" width="320" data-i18n-alt="variantsAlt" alt="Framing variants card with five choices: Standard, Student assistant, DevOps assistant, Personal assistant and Manager assistant.">
+          <figcaption data-i18n="variantsCap">Actual Sphere UI: the Framing variants card</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -303,7 +273,7 @@
   <section id="cloud">
     <div class="wrap">
       <h2 data-i18n="s5h">Sphere Cloud is optional.</h2>
-      <p class="lead" data-i18n="s5p">Capture and reading work on your phone. Cloud features ask first, every time — nothing leaves your phone before you say yes.</p>
+      <p class="lead" data-i18n="s5p">Capture and reading work on your phone. Each cloud feature asks before its first use — nothing leaves your phone before you say yes.</p>
       <div class="cloud-grid">
         <div class="card cloud-card">
           <span class="card-icon" aria-hidden="true">
@@ -373,6 +343,7 @@
                 </div>
                 <div class="set-card">
                   <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h13"/></svg><span class="row-main"><span data-i18n="framingLabel">Framing</span><small data-i18n="framingSub">Sends text to Sphere Cloud</small></span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="framingLabel"></button></div>
+                  <button type="button" class="set-row variants-row" id="setVariants"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="row-main" data-i18n="variantsLabel">Framing variants</span><span class="row-val">Standard <span class="chev" aria-hidden="true">›</span></span></button>
                   <div class="set-row"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 1 1 .6-8.96A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/></svg><span class="row-main" data-i18n="cloudReading">Cloud reading</span><button type="button" class="set-toggle" role="switch" aria-checked="true" data-set-toggle="cloudReading"></button></div>
                   <button type="button" class="set-row" id="setLanguages"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="row-main" data-i18n="languagesLabel">Languages</span><span class="row-val"><span id="setLangValue">English</span> <span class="chev" aria-hidden="true">›</span></span></button>
                 </div>
@@ -390,7 +361,7 @@
                   <button type="button" id="setOrganise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="organiseLabel">Organise</span></button>
                   <button type="button" id="setManage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span data-i18n="accountLabel">Account</span></button>
                 </div>
-                <p class="set-foot"><span data-i18n="settingsFoot">Captures stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.</span> <span data-i18n="signedInAs">Signed in as</span> <span dir="ltr">name@example.com</span>.</p>
+                <p class="set-foot"><span data-i18n="settingsFoot">Capture files stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.</span> <span data-i18n="signedInAs">Signed in as</span> <span dir="ltr">name@example.com</span>.</p>
                 <div class="set-links"><a href="#cloud" data-i18n="privacyPolicy">Privacy policy</a><a href="#cloud" data-i18n="deleteAccount">Delete account</a></div>
               </div>
             </div>
