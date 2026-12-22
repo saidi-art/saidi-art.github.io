@@ -1,4 +1,5 @@
-# assetlinks.json — NOT VALID YET
-Replace REPLACE_WITH_PLAY_SHA256 with Play app-signing SHA-256 (Play Console > Sphere > Test and release > App integrity > App signing), owner only.
-At launch this file moves to domain root: https://sphere.kubeai.info/.well-known/assetlinks.json served application/json, no redirect.
-Until fingerprint inserted, gift links open web gift page, not app. Typed code works.
+# assetlinks.json — fingerprint present
+
+Play app-signing SHA-256 fingerprint is inserted in `assetlinks.json` for package `app.scrollrsi.sphere` (added 22 Dec 2026).
+At launch this file moves to domain root: https://sphere.kubeai.info/.well-known/assetlinks.json served as application/json, no redirect.
+Until then it is staged at https://kubeai.info/sphere-staging/.well-known/assetlinks.json and gift links open the web gift page; typed codes work.

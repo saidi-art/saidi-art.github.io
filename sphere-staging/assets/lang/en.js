@@ -42,7 +42,7 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
   resultLabel:"Clean text, ready to paste",
   resultText:"“The deposit will be returned in full next week.”",
   s2h:"Whole threads, read at scroll speed.",
-  s2p:"Sphere fast-scrolls the thread and reads every word as it goes — watch it happen, at real speed. Two ways to capture; both give you the words, not just a picture.",
+  s2p:"Sphere fast-scrolls the thread and reads every word as it goes. Two ways to capture; both give you the words, not just a picture.",
   tryIt:"Try it — tap a card",
   modeTapT:"Double-tap",
   modeTapD:"An instant screenshot of what is on screen. Drag the sphere onto a target for a hands-free long screenshot, stitched for you.",

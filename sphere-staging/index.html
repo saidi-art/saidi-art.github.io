@@ -137,8 +137,9 @@
   <section class="alt" id="capture">
     <div class="wrap">
       <h2 data-i18n="s2h">Whole threads, read at scroll speed.</h2>
-      <p class="lead" data-i18n="s2p">Sphere fast-scrolls the thread and reads every word as it goes — watch it happen, at real speed.</p>
-      <div class="grid2">
+      <p class="lead" data-i18n="s2p">Sphere fast-scrolls the thread and reads every word as it goes.</p>
+      <!-- CLIPS_ENABLED=false (22 Dec): clips removed pending final framing-variant UI; do not publish old recordings or synthetic clips. Restore clip markup only with approved final-UI clips. -->
+      <div class="grid2" style="grid-template-columns:1fr">
         <div>
           <p class="try" data-i18n="tryIt">Try it — tap a card</p>
           <div class="mode-cards">
@@ -157,52 +158,11 @@
             <p data-i18n="speedD">Rescue and Auto capture scroll for you and read the whole thread — a long chat becomes clean text in one pass.</p>
           </div>
         </div>
-        <div>
-          <div class="phone-zone">
-            <div class="phone video-phone">
-              <div class="screen">
-                <div class="clip-wrap paused" data-clip>
-                  <video id="rescueVideo" src="assets/media/clip-rescue.webm" poster="assets/media/clip-rescue.jpg"
-                    muted loop playsinline preload="metadata" aria-label="Sphere Rescue fast-scrolling a thread"></video>
-                  <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                  <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="clip-cap" data-i18n="rescueCap">Actual Sphere UI — Rescue fast-scrolls and reads the whole thread.</p>
-        </div>
       </div>
       <div class="steps">
         <div class="step"><span class="n">1</span><b data-i18n="step1T">Capture</b><p data-i18n="step1D">Double-tap, drag, or press REC.</p></div>
         <div class="step"><span class="n">2</span><b data-i18n="step2T">Sphere reads the words</b><p data-i18n="step2D">You get clean, titled text.</p></div>
         <div class="step"><span class="n">3</span><b data-i18n="step3T">Paste anywhere</b><p data-i18n="step3D">Any chatbot, any project, any app.</p></div>
-      </div>
-      <div class="see-it">
-        <h3 data-i18n="seeItT">See it work</h3>
-        <p class="lead" data-i18n="seeItD">Real recordings from the latest build — tap a clip to pause or play.</p>
-        <div class="clip-row">
-          <figure>
-            <div class="phone video-phone"><div class="screen">
-              <div class="clip-wrap paused" data-clip>
-                <video src="assets/media/clip-framing.webm" poster="assets/media/clip-framing.jpg" muted loop playsinline preload="none" aria-label="Sphere framing card and drop-down menu"></video>
-                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-              </div>
-            </div></div>
-            <figcaption class="clip-cap" data-i18n="menuCap">Actual Sphere UI — the framing card, then the sphere menu.</figcaption>
-          </figure>
-          <figure>
-            <div class="phone video-phone"><div class="screen">
-              <div class="clip-wrap paused" data-clip>
-                <video src="assets/media/clip-email.webm" poster="assets/media/clip-email.jpg" muted loop playsinline preload="none" aria-label="Sphere Auto capture fast-scrolling an email"></video>
-                <span class="clip-badge" data-i18n="actualUi">Actual Sphere UI</span>
-                <button type="button" class="clip-play" data-clip-toggle aria-label="Play or pause"><span aria-hidden="true">▶</span></button>
-              </div>
-            </div></div>
-            <figcaption class="clip-cap" data-i18n="emailCap">Actual Sphere UI — Auto capture reads a whole email the same way.</figcaption>
-          </figure>
-        </div>
       </div>
     </div>
   </section>
