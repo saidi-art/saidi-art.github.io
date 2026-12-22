@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.zh = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-};
+,vcTitle:"构图变体",vcSub:"变体聚焦 Sphere 如何构图您的捕获。捕获、排序和文件夹照常工作。",vcStd:"标准",vcStdD:"适用于任何捕获，如今天一样",vcStu:"学生助手",vcStuD:"学习材料：文件夹变成科目，提示词拆解主题",vcDev:"DevOps 助手",vcDevD:"错误、日志和代码：提示词指向修复",vcPer:"个人助手",vcPerD:"消息、账单和预订：提示词整理要做的事",vcMgr:"经理助手",vcMgrD:"报告和提案：提示词帮助您决策"};

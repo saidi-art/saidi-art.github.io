@@ -209,5 +209,5 @@ window.SPHERE_STRINGS.fr = { privacy:"Confidentialité", deletion:"Suppression",
   variantsP:"Choisissez un assistant dans les Réglages : Étudiant, DevOps, Personnel ou Manager. Sphere concentre alors vos prompts sur ce type de travail. Standard reste le choix par défaut, et tout ce qui ne correspond pas est cadré comme d’habitude.",
   variantsCap:"Interface Sphere réelle : la carte des variantes de Framing",
   variantsAlt:"Carte des variantes de Framing avec cinq choix : Standard, assistant Étudiant, assistant DevOps, assistant Personnel et assistant Manager.",
-  variantsLabel:"Variantes de Framing",
+  variantsLabel:"Variantes de Framing",vcTitle:"Variantes de cadrage",vcSub:"Une variante concentre la façon dont Sphere cadre vos captures. Capture, tri et dossiers fonctionnent comme toujours.",vcStd:"Standard",vcStdD:"Pour toute capture, comme aujourd'hui",vcStu:"Assistant étudiant",vcStuD:"Matériel d'étude : les dossiers deviennent des matières, les prompts décomposent le sujet",vcDev:"Assistant DevOps",vcDevD:"Erreurs, journaux et code : les prompts visent la correction",vcPer:"Assistant personnel",vcPerD:"Messages, factures et réservations : les prompts trient ce qu'il faut faire",vcMgr:"Assistant manager",vcMgrD:"Rapports et propositions : les prompts vous aident à décider",
 };

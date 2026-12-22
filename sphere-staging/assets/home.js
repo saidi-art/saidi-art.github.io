@@ -108,6 +108,7 @@ function applyLang(next){
     if (typeof v === "string") el.textContent = v;
   });
   $$("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.dataset.i18nPh); });
+  $$("[data-i18n-aria]").forEach(function(el){ var a=t(el.dataset.i18nAria); if(typeof a==="string") el.setAttribute("aria-label",a); });
   $$("[data-i18n-alt]").forEach(function(el){ var a = t(el.dataset.i18nAlt); if (typeof a === "string") el.alt = a; });
   $$("[data-menu-lang]").forEach(function(b){
     b.classList.toggle("selected", b.dataset.menuLang === chosenLang);

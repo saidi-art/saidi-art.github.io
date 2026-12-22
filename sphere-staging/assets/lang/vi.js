@@ -429,4 +429,4 @@ window.SPHERE_STRINGS.vi = {
  "pv_keep5": "Content sent to Google Cloud for processing, including the Framing variant ID: we have not confirmed how long Google Cloud keeps the content or function logs. This policy does not promise immediate deletion.",
  "pv_keep6": "Firebase Authentication: Google removes a deleted sign-in account from its live and backup systems within 180 days. That period covers Firebase Authentication only.",
  "pv_del_last": "Your captures, Framing variant choice, folder variants and Framing learning stay on your phone. Deleting your account does not delete them."
-};
+,vcTitle:"Biến thể đóng khung",vcSub:"Biến thể tập trung cách Sphere đóng khung ảnh chụp của bạn. Chụp, sắp xếp và thư mục hoạt động như thường.",vcStd:"Tiêu chuẩn",vcStdD:"Cho mọi ảnh chụp, như hôm nay",vcStu:"Trợ lý học sinh",vcStuD:"Tài liệu học: thư mục thành môn học, prompt chia nhỏ chủ đề",vcDev:"Trợ lý DevOps",vcDevD:"Lỗi, nhật ký và mã: prompt hướng tới cách sửa",vcPer:"Trợ lý cá nhân",vcPerD:"Tin nhắn, hóa đơn và đặt chỗ: prompt sắp xếp việc cần làm",vcMgr:"Trợ lý quản lý",vcMgrD:"Báo cáo và đề xuất: prompt giúp bạn quyết định"};
