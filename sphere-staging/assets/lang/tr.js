@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.tr = {
  gift_card_alt: "Hediye kartı, Zümrüt tasarımı. 30 gün Plus verir.",
  "variantsH": "Yakaladığınıza uyan istemler",
  "variantsP": "Ayarlar'da bir asistan seçin: Öğrenci, DevOps, Kişisel veya Yönetici. Sphere istemlerinizi o tür işe odaklar. Standard varsayılan olarak kalır ve uymayan her şey her zamanki gibi yazılır.",
- "variantsCap": "Gerçek Sphere arayüzü: Framing varyantları kartı",
+ "variantsCap": "Sphere'de Framing varyantları kartı",
  "variantsAlt": "Beş seçenekli Framing varyantları kartı: Standard, Öğrenci asistanı, DevOps asistanı, Kişisel asistan ve Yönetici asistanı.",
  "variantsLabel": "Framing varyantları",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

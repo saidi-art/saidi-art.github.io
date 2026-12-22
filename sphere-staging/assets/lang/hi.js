@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.hi = {
  gift_card_alt: "उपहार कार्ड, पन्ना डिज़ाइन। यह 30 दिन Plus देता है।",
  "variantsH": "आपके कैप्चर के हिसाब से प्रॉम्प्ट",
  "variantsP": "सेटिंग्स में एक सहायक चुनें: छात्र, DevOps, व्यक्तिगत या प्रबंधक। Sphere आपके प्रॉम्प्ट को उस तरह के काम पर केंद्रित करेगा। Standard डिफ़ॉल्ट रहता है, और जो फिट नहीं होता वह हमेशा की तरह लिखा जाता है।",
- "variantsCap": "असली Sphere इंटरफ़ेस: Framing वेरिएंट कार्ड",
+ "variantsCap": "Sphere में Framing वेरिएंट कार्ड",
  "variantsAlt": "पाँच विकल्पों वाला Framing वेरिएंट कार्ड: Standard, छात्र सहायक, DevOps सहायक, व्यक्तिगत सहायक और प्रबंधक सहायक।",
  "variantsLabel": "Framing वेरिएंट",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

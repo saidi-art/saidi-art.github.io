@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.ko = {
  gift_card_alt: "기프트 카드, 에메랄드 디자인. Plus 30일을 줍니다.",
  "variantsH": "캡처한 내용에 맞는 프롬프트",
  "variantsP": "설정에서 도우미를 선택하세요: 학생, DevOps, 개인 또는 관리자. Sphere가 해당 업무에 맞게 프롬프트를 집중합니다. Standard가 기본값으로 남고, 맞지 않는 내용은 평소대로 작성됩니다.",
- "variantsCap": "실제 Sphere UI: Framing 변형 카드",
+ "variantsCap": "Sphere의 Framing 변형 카드",
  "variantsAlt": "다섯 가지 선택지가 있는 Framing 변형 카드: Standard, 학생 도우미, DevOps 도우미, 개인 도우미, 관리자 도우미.",
  "variantsLabel": "Framing 변형",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

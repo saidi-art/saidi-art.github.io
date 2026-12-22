@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.ur = {
  gift_card_alt: "تحفہ کارڈ، زمرد ڈیزائن۔ یہ 30 دن Plus دیتا ہے۔",
  "variantsH": "آپ کے کیپچر کے مطابق پرامپٹس",
  "variantsP": "ترتیبات میں ایک معاون منتخب کریں: طالب علم، DevOps، ذاتی یا مینیجر۔ Sphere آپ کے پرامپٹس کو اس قسم کے کام پر مرکوز کرے گا۔ Standard پہلے سے طے شدہ رہتا ہے، اور جو موزوں نہ ہو وہ معمول کے مطابق لکھا جاتا ہے۔",
- "variantsCap": "اصل Sphere انٹرفیس: Framing ویرینٹس کارڈ",
+ "variantsCap": "Sphere میں Framing ویرینٹس کارڈ",
  "variantsAlt": "پانچ انتخابوں والا Framing ویرینٹس کارڈ: Standard، طالب علم معاون، DevOps معاون، ذاتی معاون اور مینیجر معاون۔",
  "variantsLabel": "Framing ویرینٹس",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

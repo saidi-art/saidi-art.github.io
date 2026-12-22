@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.he = {
  gift_card_alt: "כרטיס מתנה, עיצוב אזמרגד. מעניק 30 ימי Plus.",
  "variantsH": "פרומפטים שמתאימים למה שלכדת",
  "variantsP": "בחרו עוזר בהגדרות: סטודנט, DevOps, אישי או מנהל. Sphere ימקד את הפרומפטים שלכם בסוג העבודה הזה. Standard נשאר ברירת המחדל, ומה שלא מתאים נכתב כרגיל.",
- "variantsCap": "ממשק Sphere אמיתי: כרטיס וריאנטי ה־Framing",
+ "variantsCap": "כרטיס וריאנטי ה־Framing ב־Sphere",
  "variantsAlt": "כרטיס וריאנטי Framing עם חמש אפשרויות: Standard, עוזר סטודנט, עוזר DevOps, עוזר אישי ועוזר מנהל.",
  "variantsLabel": "וריאנטי Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

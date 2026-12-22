@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.ru = {
  gift_card_alt: "Подарочная карта, дизайн «Изумруд». Даёт 30 дней Plus.",
  "variantsH": "Промпты под то, что вы захватили",
  "variantsP": "Выберите помощника в Настройках: Студент, DevOps, Личный или Менеджер. Sphere сосредоточит ваши промпты на такой работе. Standard остаётся выбором по умолчанию, а то, что не подходит, оформляется как обычно.",
- "variantsCap": "Настоящий интерфейс Sphere: карточка вариантов Framing",
+ "variantsCap": "Карточка вариантов Framing в Sphere",
  "variantsAlt": "Карточка вариантов Framing с пятью вариантами: Standard, помощник Студента, помощник DevOps, Личный помощник и помощник Менеджера.",
  "variantsLabel": "Варианты Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",

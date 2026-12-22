@@ -398,7 +398,7 @@ window.SPHERE_STRINGS.es = {
  gift_card_alt: "Tarjeta regalo, diseño Esmeralda. Da 30 días de Plus.",
  "variantsH": "Indicaciones que encajan con lo que capturaste",
  "variantsP": "Elige un asistente en Ajustes: Estudiante, DevOps, Personal o Gerente. Sphere enfoca tus indicaciones en ese tipo de trabajo. Standard sigue siendo el predeterminado, y lo que no encaje se redacta como siempre.",
- "variantsCap": "Interfaz real de Sphere: la tarjeta de variantes de Framing",
+ "variantsCap": "La tarjeta de variantes de Framing en Sphere",
  "variantsAlt": "Tarjeta de variantes de Framing con cinco opciones: Standard, asistente Estudiante, asistente DevOps, asistente Personal y asistente Gerente.",
  "variantsLabel": "Variantes de Framing",
  "pv_stay1": "Your capture files stay on your phone. This includes screenshots, recordings and their text.",
