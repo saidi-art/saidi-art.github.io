@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.zh = {
  "deletion": "删除",
  "byLine": "KubeAI 出品的 Sphere",
  "playBtnT": "在 Google Play 获取 Sphere",
- "playNote": "内部测试",
  "eyebrow": "适用于 Android 的 Sphere",
  "h1a": "在这里捕获。",
  "h1b": "放到那里。",

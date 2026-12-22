@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.id = {
  "deletion": "Penghapusan",
  "byLine": "Sphere oleh KubeAI",
  "playBtnT": "Dapatkan Sphere di Google Play",
- "playNote": "Pengujian internal",
  "eyebrow": "Sphere untuk Android",
  "h1a": "Tangkap di sini.",
  "h1b": "Letakkan di sana.",

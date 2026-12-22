@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.tr = {
  "deletion": "Silme",
  "byLine": "KubeAI'dan Sphere",
  "playBtnT": "Sphere'i Google Play'den alın",
- "playNote": "Dahili test",
  "eyebrow": "Android için Sphere",
  "h1a": "Burada yakalayın.",
  "h1b": "Oraya bırakın.",
