@@ -32,8 +32,12 @@
   .lang-menu-btn{min-width:44px;min-height:40px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold-deep);
     background:var(--card);color:var(--ink);font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:7px}
   .lang-menu{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:70;width:min(272px,calc(100vw - 32px));
+    max-height:min(70dvh,calc(100dvh - 96px));overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;
     background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px}
+  .lang-menu.flip-up{top:auto;bottom:calc(100% + 10px)}
   .lang-menu[hidden]{display:none}
+  html.lang-menu-open,html.lang-menu-open body{overflow:hidden;overscroll-behavior:none}
   .lang-menu p{font-size:13px;font-weight:700;color:var(--muted);padding:8px 12px 6px}
   .lang-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:12px;
     background:transparent;color:var(--ink);font-weight:700;font-size:16px;text-align:start}
