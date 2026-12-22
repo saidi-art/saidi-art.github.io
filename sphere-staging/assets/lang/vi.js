@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.vi = {
  "deletion": "Xóa",
  "byLine": "Sphere của KubeAI",
  "playBtnT": "Nhận Sphere trên Google Play",
- "playNote": "Kiểm tra nội bộ",
  "eyebrow": "Sphere cho Android",
  "h1a": "Chụp ở đây.",
  "h1b": "Thả ở đó.",

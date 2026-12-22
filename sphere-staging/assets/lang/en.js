@@ -1,7 +1,7 @@
 /* Sphere master wording list — English (source of truth). Build-time static translation;
    other languages in lang/<code>.js, see manifest.js. English fills any missing line. */
 window.SPHERE_STRINGS = {
-en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT:"Get Sphere on Google Play", playNote:"Internal testing",
+en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT:"Get Sphere on Google Play",
   eyebrow:"Sphere for Android", h1a:"Capture here.", h1b:"Drop it there.",
   heroSub:"Sphere floats over your apps. Capture any screen, get clean text, and send it to any chatbot or project.",
   emailPh:"Your email address", joinBtn:"Join the list", comingSoon:"Coming soon to Google Play",

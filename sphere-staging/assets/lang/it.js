@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.it = {
  "deletion": "Eliminazione",
  "byLine": "Sphere di KubeAI",
  "playBtnT": "Scarica Sphere su Google Play",
- "playNote": "Test interno",
  "eyebrow": "Sphere per Android",
  "h1a": "Cattura qui.",
  "h1b": "Incollalo là.",

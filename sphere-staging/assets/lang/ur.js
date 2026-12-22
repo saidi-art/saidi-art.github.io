@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.ur = {
  "deletion": "حذف",
  "byLine": "Sphere از KubeAI",
  "playBtnT": "Sphere کو Google Play پر لیں",
- "playNote": "اندرونی ٹیسٹ",
  "eyebrow": "Android کے لیے Sphere",
  "h1a": "یہاں پکڑیں۔",
  "h1b": "وہاں رکھیں۔",

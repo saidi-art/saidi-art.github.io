@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.ko = {
  "deletion": "삭제",
  "byLine": "KubeAI의 Sphere",
  "playBtnT": "Google Play에서 Sphere 받기",
- "playNote": "내부 테스트",
  "eyebrow": "Android용 Sphere",
  "h1a": "여기서 캡처하세요.",
  "h1b": "저기로 보내세요.",

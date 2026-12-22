@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.hi = {
  "deletion": "हटाना",
  "byLine": "KubeAI द्वारा Sphere",
  "playBtnT": "Google Play पर Sphere पाएं",
- "playNote": "आंतरिक परीक्षण",
  "eyebrow": "Android के लिए Sphere",
  "h1a": "यहाँ कैप्चर करें।",
  "h1b": "वहाँ डालें।",

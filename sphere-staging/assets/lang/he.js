@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.he = {
  "deletion": "מחיקה",
  "byLine": "Sphere מאת KubeAI",
  "playBtnT": "קבלו את Sphere ב-Google Play",
- "playNote": "בדיקה פנימית",
  "eyebrow": "Sphere ל-Android",
  "h1a": "לוכדים כאן.",
  "h1b": "שמים שם.",

@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.uk = {
  "deletion": "Видалення",
  "byLine": "Sphere від KubeAI",
  "playBtnT": "Завантажити Sphere у Google Play",
- "playNote": "Внутрішнє тестування",
  "eyebrow": "Sphere для Android",
  "h1a": "Захопіть тут.",
  "h1b": "Залиште там.",

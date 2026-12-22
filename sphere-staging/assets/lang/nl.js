@@ -5,7 +5,6 @@ window.SPHERE_STRINGS.nl = {
  "deletion": "Verwijdering",
  "byLine": "Sphere door KubeAI",
  "playBtnT": "Download Sphere op Google Play",
- "playNote": "Interne test",
  "eyebrow": "Sphere voor Android",
  "h1a": "Leg hier vast.",
  "h1b": "Plak het daar.",
