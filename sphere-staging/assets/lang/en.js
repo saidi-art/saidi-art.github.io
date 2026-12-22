@@ -82,7 +82,7 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
     "Hi Omar, a full update on the flat so nothing is missed. The landlord has confirmed in writing that our deposit will be returned in full next week, with no deductions for cleaning or repairs. We hand the keys back on Friday, and I will photograph the meter readings as we leave. I have attached the captured thread with the landlord’s exact wording, plus the dates, so you have everything in one place if the bank asks."
   ],
   s5h:"Sphere Cloud is optional.",
-  s5p:"Capture and reading work on your phone. Cloud features ask first, every time — nothing leaves your phone before you say yes.",
+  s5p:"Capture and reading work on your phone. Each cloud feature asks before its first use — nothing leaves your phone before you say yes.",
   phoneCardT:"On your phone",
   phone1:"Your captures and project files",
   phone2:"Offline reading of your captures",
@@ -111,7 +111,7 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
   getPlus:"Get Plus", haveCode:"Have a code?",
   renewLine:"Renews automatically. Cancel anytime in Google Play.",
   accountLabel:"Account", organiseLabel:"Organise",
-  settingsFoot:"Captures stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.",
+  settingsFoot:"Capture files stay on your phone. Framing and sorting send a capture’s text to Sphere Cloud. Cloud reading sends its image.",
   signedInAs:"Signed in as", privacyPolicy:"Privacy policy", deleteAccount:"Delete account",
   joinH:"Be first to know.",
   joinP:"Sphere is coming soon to Google Play. Join the list and we will send one email at launch.",
@@ -205,5 +205,10 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
  gift_missing_body: "Ask your friend to send the gift card again, or type the code they gave you in Sphere under “Have a code?”.",
  gift_card_offer: "30 days of Plus",
  gift_card_nocard: "No card needed",
- gift_card_alt: "Gift card, Emerald design. It gives 30 days of Plus."
+ gift_card_alt: "Gift card, Emerald design. It gives 30 days of Plus.",
+  variantsH:"Prompts that fit what you captured",
+  variantsP:"Pick an assistant in Settings: Student, DevOps, Personal or Manager. Sphere then focuses your prompts for that kind of work. Standard stays the default, and anything that doesn't fit is framed as usual.",
+  variantsCap:"Actual Sphere UI: the Framing variants card",
+  variantsAlt:"Framing variants card with five choices: Standard, Student assistant, DevOps assistant, Personal assistant and Manager assistant.",
+  variantsLabel:"Framing variants",
 }};

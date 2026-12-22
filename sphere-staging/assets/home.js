@@ -108,6 +108,7 @@ function applyLang(next){
     if (typeof v === "string") el.textContent = v;
   });
   $$("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.dataset.i18nPh); });
+  $$("[data-i18n-alt]").forEach(function(el){ var a = t(el.dataset.i18nAlt); if (typeof a === "string") el.alt = a; });
   $$("[data-menu-lang]").forEach(function(b){
     b.classList.toggle("selected", b.dataset.menuLang === chosenLang);
   });
@@ -289,10 +290,21 @@ $$("[data-set-theme]").forEach(function(b){
     $("#settingsPhone").classList.toggle("night", b.dataset.setTheme === "night");
   });
 });
+function syncVariantsRow(){
+  var ft = document.querySelector('[data-set-toggle="framingLabel"]');
+  var row = document.getElementById("setVariants");
+  if (ft && row) row.disabled = ft.getAttribute("aria-checked") !== "true";
+}
 $$("[data-set-toggle]").forEach(function(b){
   b.addEventListener("click", function(){
     b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
+    syncVariantsRow();
   });
+});
+syncVariantsRow();
+var variantsRow = document.getElementById("setVariants");
+if (variantsRow) variantsRow.addEventListener("click", function(){
+  document.getElementById("framingVariants").scrollIntoView({behavior:"smooth",block:"center"});
 });
 $("#setLanguages").addEventListener("click", function(){
   var band = document.getElementById("langBand");
