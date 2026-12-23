@@ -160,7 +160,7 @@ en:{ privacy:"Privacy", deletion:"Deletion", byLine:"Sphere by KubeAI", playBtnT
   have_title:"Have a code?", have_body:"Type it here — dashes, case and spaces do not matter. SPHR7K2Q9M works too.",
   have_label:"Gift code", have_go:"Continue",
   have_bad:"This does not look like a Sphere code. Check it and try again.",
-  foot_contact:"Questions? support@kubeai.info",
+  foot_contact:"Questions? Yacine@kubeai.info",
   g_title_page:"A gift of Sphere Plus", g_eyebrow:"A gift for you",
   g_title:"You have 30 days of Plus.",
   g_lead:"A gift from a Sphere user. Sphere moves what you read in one app into another, from a floating sphere.",
