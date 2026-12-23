@@ -299,7 +299,8 @@ $$("[data-set-theme]").forEach(function(b){
     $$("[data-set-theme]").forEach(function(x){
       x.setAttribute("aria-pressed", x === b ? "true" : "false");
     });
-    $("#settingsPhone").classList.toggle("night", b.dataset.setTheme === "night");
+    var night = b.dataset.setTheme === "night" || (b.dataset.setTheme === "phone" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    $("#settingsPhone").classList.toggle("night", night);
   });
 });
 function syncVariantsRow(){
@@ -311,6 +312,7 @@ $$("[data-set-toggle]").forEach(function(b){
   b.addEventListener("click", function(){
     b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
     syncVariantsRow();
+if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var onMq=function(){var ph=document.querySelector('[data-set-theme="phone"]');if(ph&&ph.getAttribute("aria-pressed")==="true")ph.click();};if(mq.addEventListener)mq.addEventListener("change",onMq);}
   });
 });
 syncVariantsRow();
