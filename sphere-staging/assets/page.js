@@ -16,7 +16,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_006:"Minimum age",
   pv2_007:"Sphere is for people aged 16 or over. If you are under 16, please do not create an account. If you believe someone under 16 has created one, write to Yacine@kubeai.info and we will delete it.",
   pv2_008:"What Sphere does",
-  pv2_009:"Sphere is a floating capture tool for Android. A small sphere floats over your other apps. You use it to take screenshots, long auto-scrolled screenshots and screen recordings. Sphere turns them into titled text. It can also file captures into projects and write a message to go with a capture.",
+  pv2_009:"Sphere is a floating capture tool for Android. A small sphere floats over your other apps. You use it to take screenshots, long auto-scrolled screenshots and screen recordings. Sphere turns them into titled text. It can also file captures into projects and write a prompt for an AI tool from a capture. This policy calls that prompt a “message”.",
   pv2_010:"What stays on your phone",
   pv2_011:"**Your files.** Recordings, screenshots, their text and the messages Sphere writes are saved on your phone, in Download/Sphere. They stay until you delete them.",
   pv2_012:"**Screen recording.** Sphere shows its own explanation, then Android asks for your consent. Sphere records until you stop. A recording can show anything on screen, including other apps.",
@@ -29,7 +29,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_019:"What Sphere sends for processing",
   pv2_020:"Sphere Cloud is Sphere’s own online service. It runs on Google Cloud.",
   pv2_021:"Framing",
-  pv2_022:"Framing writes a message to go with your capture. It asks before it first sends anything, and you can turn it off in Settings. While it is on, Sphere sends each new capture that has text automatically. It can send:",
+  pv2_022:"Framing writes a prompt for an AI tool from your capture. It asks before it first sends anything, and you can turn it off in Settings. While it is on, Sphere sends each new capture that has text automatically. It can send:",
   pv2_023:"the capture’s text and header facts, such as the source app and the time of the capture;",
   pv2_024:"project details, other project names and titles of recent captures;",
   pv2_025:"your learned Framing hints (style examples and usual level);",
@@ -169,10 +169,12 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_del_1:"Your plan, your usage counts, your project names, and the messages and project summaries you saved.",
   dv_del_2:"Your sign-in. It is deleted from Firebase Authentication, and Google removes it from its live and backup systems within 180 days.",
   dv_del_3:"Your Wallet gift codes. Cards already shared stop working, and a friend’s running free Plus period continues.",
+  dv_del_4:"Google removes deleted account data from its systems within 180 days at most, unless the law requires it to be kept.",
   dv_keep_h:"What is not deleted",
   dv_keep_1:"Your captures. They are files on your phone, in Download/Sphere, and they stay until you delete them.",
   dv_keep_2:"Your purchase record. Google Play keeps its own record of purchases.",
   dv_keep_3:"What Sphere learned about framing on your phone. Clear it in Settings, or uninstall Sphere.",
+  dv_keep_4:"Technical log entries. Sphere Cloud logs expire after 30 days. Copies of some log details on GitHub expire after a limited period, which is 90 days by default.",
   dv_mail_h:"By email",
   dv_mail_b:"If you cannot use the app, write to Yacine@kubeai.info from your account’s email address. We will delete the account for you." },
     fr:{ pv_title:"Politique de confidentialité de Sphere",
@@ -184,7 +186,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_006:"Âge minimum",
   pv2_007:"Sphere s’adresse aux personnes de 16 ans ou plus. Si vous avez moins de 16 ans, veuillez ne pas créer de compte. Si vous pensez qu’une personne de moins de 16 ans en a créé un, écrivez à Yacine@kubeai.info et nous le supprimerons.",
   pv2_008:"Ce que fait Sphere",
-  pv2_009:"Sphere est un outil de capture flottant pour Android. Une petite sphère flotte au-dessus de vos autres applications. Vous l’utilisez pour prendre des captures d’écran, de longues captures d’écran à défilement automatique et des enregistrements d’écran. Sphere les transforme en texte titré. Il peut aussi classer les captures dans des projets et écrire un message qui accompagne une capture.",
+  pv2_009:"Sphere est un outil de capture flottant pour Android. Une petite sphère flotte au-dessus de vos autres applications. Vous l'utilisez pour prendre des captures d'écran, de longues captures d'écran à défilement automatique et des enregistrements d'écran. Sphere les transforme en texte avec un titre. Il peut aussi classer les captures dans des projets et rédiger, à partir d'une capture, un prompt pour un outil d'IA. La présente politique appelle ce prompt un « message ».",
   pv2_010:"Ce qui reste sur votre téléphone",
   pv2_011:"**Vos fichiers.** Les enregistrements, les captures d’écran, leur texte et les messages que Sphere écrit sont enregistrés sur votre téléphone, dans Download/Sphere. Ils y restent jusqu’à ce que vous les supprimiez.",
   pv2_012:"**Enregistrement d’écran.** Sphere affiche sa propre explication, puis Android vous demande votre consentement. Sphere enregistre jusqu’à ce que vous arrêtiez. Un enregistrement peut montrer tout ce qui est à l’écran, y compris d’autres applications.",
@@ -197,7 +199,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_019:"Ce que Sphere envoie pour traitement",
   pv2_020:"Sphere Cloud est le service en ligne propre à Sphere. Il fonctionne sur Google Cloud.",
   pv2_021:"Framing",
-  pv2_022:"Framing écrit un message qui accompagne votre capture. Il vous le demande avant le premier envoi, et vous pouvez le désactiver dans Réglages. Tant qu’il est activé, Sphere envoie automatiquement chaque nouvelle capture qui contient du texte. Il peut envoyer :",
+  pv2_022:"Framing rédige, à partir de votre capture, un prompt pour un outil d'IA. Il demande avant d'envoyer quoi que ce soit pour la première fois, et vous pouvez le désactiver dans les Réglages. Tant qu'il est activé, Sphere envoie automatiquement chaque nouvelle capture contenant du texte. Il peut envoyer :",
   pv2_023:"le texte de la capture et des informations d’en-tête, comme l’application source et l’heure de la capture ;",
   pv2_024:"les détails du projet, les noms d’autres projets et les titres de captures récentes ;",
   pv2_025:"vos indications Framing apprises (exemples de style et niveau habituel) ;",
@@ -231,7 +233,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_053:"Sphere Cloud conserve :",
   pv2_054:"**Vos informations de connexion :** votre adresse e-mail, un identifiant de compte unique et le nom que Sphere utilise pour vous appeler.",
   pv2_055:"**Messages enregistrés et résumés de projet.** Si vous copiez ou partagez un message Framing dans un projet nommé, Sphere enregistre ce message avec le nom du projet et met à jour le résumé du projet automatiquement. Le message et le résumé peuvent tous deux contenir des détails tirés de la capture. L’identifiant de la variante n’est pas enregistré avec eux.",
-  pv2_056:"**Votre offre et vos relevés d’utilisation,** comme le nombre de Framings que vous avez utilisés ce mois-ci.",
+  pv2_056:"**Votre offre et vos relevés d’utilisation,** comme le nombre de messages Framing que vous avez utilisés ce mois-ci.",
   pv2_057:"**Wallet et codes :** vos cartes cadeaux, si chacune a été utilisée et quand, les cartes cadeaux et codes promo que vous utilisez, et les heures des codes erronés récents.",
   pv2_058:"**Achats.** Si vous achetez Plus, vous payez via Google Play, et Sphere donne à Google Play l’identifiant de votre compte Sphere pour que l’achat puisse vous être associé. Sphere conserve le jeton d’achat Google Play qu’il utilise pour vérifier votre offre, et un enregistrement qui relie l’achat à votre compte. Sphere ne reçoit pas vos informations de paiement.",
   pv2_059:"Pour Framing, Sorting et Cloud Reading, Sphere n’enregistre pas le texte brut des captures ni les images dans sa base de données cloud. Cela ne couvre pas un message enregistré ou un résumé de projet.",
@@ -263,7 +265,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_085:"Copies de journaux dans GitHub",
   pv2_086:"États-Unis et autres endroits où GitHub opère",
   pv2_087:"Garanties pour les données hors de l’Union européenne",
-  pv2_088:"**Google, États-Unis.** La Commission européenne a décidé que les entreprises certifiées au titre du cadre de protection des données UE–États-Unis (EU-U.S. Data Privacy Framework) protègent les données personnelles de façon adéquate. Google LLC est certifié, et les [conditions de traitement des données](https://cloud.google.com/terms/data-processing-addendum) de Google s’appuient sur ce cadre pour les transferts vers les États-Unis.",
+  pv2_088:"**Google, États-Unis.** La Commission européenne a décidé que les entreprises certifiées au titre du cadre de protection des données UE–États-Unis (EU-U.S. Data Privacy Framework) protègent les données personnelles de façon adéquate. Google LLC est certifiée, et les [conditions de traitement des données](https://cloud.google.com/terms/data-processing-addendum) de Google s’appuient sur ce cadre pour les transferts vers les États-Unis.",
   pv2_089:"**Google, autres pays.** Quand un pays n’a pas de telle décision, les conditions de Google appliquent les clauses contractuelles types de la Commission européenne.",
   pv2_090:"**GitHub.** GitHub indique dans sa [déclaration de confidentialité](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) qu’il est certifié au titre du même cadre et utilise aussi les clauses contractuelles types.",
   pv2_091:"Écrivez à Yacine@kubeai.info si vous voulez en savoir plus sur ces garanties ou où en trouver une copie.",
@@ -337,10 +339,12 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_del_1:"Votre formule, vos compteurs d’utilisation, vos noms de projets, ainsi que les messages et résumés de projets que vous avez enregistrés.",
   dv_del_2:"Votre connexion. Elle est supprimée de Firebase Authentication, et Google la retire de ses systèmes actifs et de sauvegarde sous 180 jours.",
   dv_del_3:"Vos codes cadeaux du Portefeuille. Les cartes déjà partagées cessent de fonctionner, et la période Plus gratuite en cours d’un ami continue.",
+  dv_del_4:"Google supprime les données de compte supprimées de ses systèmes dans un délai maximal de 180 jours, sauf si la loi impose de les conserver.",
   dv_keep_h:"Ce qui n’est pas supprimé",
   dv_keep_1:"Vos captures. Ce sont des fichiers sur votre téléphone, dans Download/Sphere, et ils restent jusqu’à ce que vous les supprimiez.",
   dv_keep_2:"Votre registre d’achats. Google Play conserve son propre registre des achats.",
   dv_keep_3:"Ce que Sphere a appris de Framing sur votre téléphone. Effacez-le dans les réglages, ou désinstallez Sphere.",
+  dv_keep_4:"Entrées du journal technique. Les journaux de Sphere Cloud expirent après 30 jours. Les copies de certains détails de journal sur GitHub expirent après une durée limitée, qui est de 90 jours par défaut.",
   dv_mail_h:"Par e-mail",
   dv_mail_b:"Si vous ne pouvez pas utiliser l’application, écrivez à Yacine@kubeai.info depuis l’adresse e-mail de votre compte. Nous supprimerons le compte pour vous." },
     ar:{ pv_title:"سياسة خصوصية Sphere",
@@ -352,7 +356,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_006:"الحد الأدنى للعمر",
   pv2_007:"Sphere مخصص للأشخاص الذين تبلغ أعمارهم 16 عامًا أو أكثر. إذا كان عمرك أقل من 16 عامًا، فيرجى عدم إنشاء حساب. وإذا كنت تعتقد أن شخصًا عمره أقل من 16 عامًا أنشأ حسابًا، فاكتب إلى Yacine@kubeai.info وسنحذفه.",
   pv2_008:"ما يفعله Sphere",
-  pv2_009:"Sphere أداة التقاط عائمة لنظام Android. تطفو كرة صغيرة فوق تطبيقاتك الأخرى. تستخدمها لالتقاط لقطات شاشة ولقطات شاشة طويلة بالتمرير التلقائي وتسجيلات شاشة. ويحوّلها Sphere إلى نص له عنوان. ويمكنه أيضًا حفظ الالتقاطات في مشاريع وكتابة رسالة ترافق الالتقاط.",
+  pv2_009:"Sphere أداة التقاط عائمة لنظام Android. تطفو كرة صغيرة فوق تطبيقاتك الأخرى. تستخدمها لالتقاط لقطات الشاشة، ولقطات الشاشة الطويلة ذات التمرير التلقائي، وتسجيلات الشاشة. يحوّلها Sphere إلى نص له عنوان. ويمكنه أيضًا حفظ اللقطات في مشاريع وكتابة موجّه لأداة ذكاء اصطناعي من لقطة. تسمي هذه السياسة ذلك الموجّه «رسالة».",
   pv2_010:"ما يبقى على هاتفك",
   pv2_011:"**ملفاتك.** تُحفظ التسجيلات ولقطات الشاشة ونصها والرسائل التي يكتبها Sphere على هاتفك، في Download/Sphere. وتبقى هناك حتى تحذفها.",
   pv2_012:"**تسجيل الشاشة.** يعرض Sphere شرحه الخاص، ثم يطلب Android موافقتك. ويسجّل Sphere حتى تتوقف. ويمكن أن يُظهر التسجيل أي شيء على الشاشة، بما في ذلك تطبيقات أخرى.",
@@ -365,7 +369,7 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_019:"ما يرسله Sphere للمعالجة",
   pv2_020:"Sphere Cloud هو خدمة Sphere الخاصة على الإنترنت. ويعمل على Google Cloud.",
   pv2_021:"Framing",
-  pv2_022:"يكتب Framing رسالة ترافق التقاطك. ويسألك قبل أن يرسل أي شيء لأول مرة، ويمكنك إيقافه في الإعدادات. وأثناء تفعيله، يرسل Sphere تلقائيًا كل التقاط جديد يحتوي على نص. ويمكنه إرسال:",
+  pv2_022:"يكتب Framing موجّهًا لأداة ذكاء اصطناعي من لقطتك. يطلب الإذن قبل أن يرسل أي شيء لأول مرة، ويمكنك إيقافه في الإعدادات. وما دام مفعّلًا، يرسل Sphere تلقائيًا كل لقطة جديدة تحتوي على نص. ويمكنه إرسال:",
   pv2_023:"نص الالتقاط وحقائق الترويسة، مثل التطبيق المصدر ووقت الالتقاط؛",
   pv2_024:"تفاصيل المشروع وأسماء مشاريع أخرى وعناوين التقاطات حديثة؛",
   pv2_025:"تلميحات Framing التي تعلّمها (أمثلة على الأسلوب والمستوى المعتاد)؛",
@@ -380,8 +384,8 @@ var STRINGS = window.SPHERE_STRINGS;
   pv2_034:"يقرأ Cloud Reading الكتابة بخط اليد، واللغات التي لا يستطيع هاتفك قراءتها، والالتقاطات التي تطلب من Sphere قراءتها مرة أخرى. وهو متوقف افتراضيًا، ويسألك قبل أن يرسل أي شيء لأول مرة، ويمكن إيقافه في الإعدادات. ويرسل صور الالتقاط، على شكل شرائح، واسم التطبيق المصدر. ولا يرسل التسجيل كاملًا.",
   pv2_035:"معلومات أشخاص آخرين",
   pv2_036:"يمكن أن يُظهر الالتقاط معلومات عن أشخاص آخرين، مثل محادثة. وإذا استخدمت ميزة من Sphere Cloud عليه، تُعالج تلك المعلومات بالطريقة نفسها التي تُعالج بها معلوماتك.",
-  pv2_037:"صياغة Sphere الخاصة",
-  pv2_038:"يترجم Sphere Cloud أيضًا صياغة التطبيق الخاصة. وهذا لا يرسل أي التقاط أو رسالة أو تفاصيل حساب.",
+  pv2_037:"نصوص Sphere الخاصة",
+  pv2_038:"يترجم Sphere Cloud أيضًا نصوص التطبيق الخاصة. وهذا لا يرسل أي التقاط أو رسالة أو تفاصيل حساب.",
   pv2_039:"مقدمو الذكاء الاصطناعي",
   pv2_040:"يستخدم Sphere مقدمي ذكاء اصطناعي لمعالجة الالتقاطات عندما تستخدم Framing أو Sorting أو Cloud Reading. ويعالجون هذا المحتوى نيابة عنا، لتقديم الميزة التي طلبتها. والمقدمون الحاليون مدرجون أدناه، مع ما يتلقاه كل منهم، وأين يعالج البيانات ومدة احتفاظه بها. وسنحدّث هذه القائمة قبل أن يتلقى مقدم جديد التقاطاتك.",
   pv2_041:"المقدم",
@@ -505,10 +509,12 @@ var STRINGS = window.SPHERE_STRINGS;
   dv_del_1:"خطتك، وعدّادات استخدامك، وأسماء مشاريعك، والرسائل وملخصات المشاريع التي حفظتها.",
   dv_del_2:"تسجيل دخولك. يُحذف من Firebase Authentication، ويزيله Google من أنظمته النشطة والاحتياطية خلال 180 يومًا.",
   dv_del_3:"رموز هدايا محفظتك. تتوقف البطاقات المشاركة سلفًا عن العمل، وتستمر فترة Plus المجانية الجارية لدى صديقك.",
+  dv_del_4:"تحذف Google بيانات الحساب المحذوف من أنظمتها خلال 180 يومًا كحد أقصى، ما لم يفرض القانون الاحتفاظ بها.",
   dv_keep_h:"ما لا يُحذف",
   dv_keep_1:"لقطاتك. إنها ملفات على هاتفك، في Download/Sphere، وتبقى حتى تحذفها.",
   dv_keep_2:"سجل مشترياتك. يحتفظ Google Play بسجلّه الخاص للمشتريات.",
-  dv_keep_3:"ما تعلّمه Sphere من الصياغة على هاتفك. امحوه من الإعدادات، أو أزل تثبيت Sphere.",
+  dv_keep_3:"ما تعلّمه Sphere من Framing على هاتفك. امحوه من الإعدادات، أو أزل تثبيت Sphere.",
+  dv_keep_4:"إدخالات السجل التقني. تنتهي سجلات Sphere Cloud بعد 30 يومًا. وتنتهي نسخ بعض تفاصيل السجل على GitHub بعد مدة محدودة، وهي 90 يومًا افتراضيًا.",
   dv_mail_h:"بالبريد الإلكتروني",
   dv_mail_b:"إذا لم تستطع استخدام التطبيق، اكتب إلى Yacine@kubeai.info من البريد الإلكتروني لحسابك. سنحذف الحساب نيابةً عنك." }
   };
@@ -533,7 +539,6 @@ var heroState = "minis";   /* minis | menu | framing | idle */
 var heroTheme = "day";
 var menuStatus = null;     /* settings | rec | scroll | close | null */
 var sortConfirmed = false;
-var autoOn = false;
 
 function t(key){
   var v = STRINGS[lang] ? STRINGS[lang][key] : undefined;
@@ -614,8 +619,6 @@ function renderHeroStatus(){
 function renderSorting(){
   $("#sortStatus").textContent = sortConfirmed ? t("confirmed") : "";
   $("#confirmBtn").disabled = sortConfirmed;
-  $("#autoSwitch").setAttribute("aria-checked", autoOn ? "true" : "false");
-  if (autoOn && !sortConfirmed) $("#sortStatus").textContent = t("autoOn");
 }
 
 function applyLang(next){
@@ -632,6 +635,12 @@ function applyLang(next){
       esc = esc.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       el.innerHTML = esc;
     } else el.textContent = v;
+  });
+  $$(".legal table").forEach(function(tbl){
+    var heads = Array.prototype.map.call(tbl.querySelectorAll("tr:first-child th"), function(th){ return th.textContent; });
+    tbl.querySelectorAll("tr:not(:first-child)").forEach(function(tr){
+      Array.prototype.forEach.call(tr.children, function(td, i){ if (heads[i]) td.setAttribute("data-label", heads[i]); });
+    });
   });
   $$("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.dataset.i18nPh); });
   $$("[data-menu-lang]").forEach(function(b){

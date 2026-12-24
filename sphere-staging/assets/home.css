@@ -846,3 +846,25 @@
   .variants-row{cursor:pointer}
   .variants-row[disabled]{opacity:.42;cursor:default}
   @media (max-width:860px){.variants-block{grid-template-columns:1fr;gap:26px}.variants-fig{justify-self:center}}
+
+/* Framing card: sizes and text behaviour of the app (24 Dec) */
+.capture-card [data-i18n="captureBody"]{white-space:pre-line}
+.frame-zone{max-width:420px}
+.frame-zone .framing-card{width:min(300px,100%);margin-inline-start:auto}
+.frame-zone .framing-card.wide{width:100%}
+.framing-card .frame-text{font:400 15px/22px "Inter","IBM Plex Sans Arabic",sans-serif;white-space:pre-line;overflow-wrap:anywhere;color:inherit}
+html[lang="ar"] .framing-card .frame-text{font-size:17px;line-height:28px}
+/* Brief and Standard: four lines, then an ellipsis. A tap shows the rest. */
+.framing-card:not(.wide) .frame-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;cursor:pointer}
+.framing-card.open:not(.wide) .frame-text{-webkit-line-clamp:16}
+/* Detailed and Comprehensive: the card is wider and grows; only a taller prompt scrolls inside it. */
+.framing-card.wide .frame-text{max-height:min(70vh,560px);overflow-y:auto}
+.hero-frame.wide .frame-text{max-height:230px}
+.framing-card .frame-text:focus-visible{outline:2px solid oklch(0.82 0.11 202);outline-offset:4px;border-radius:6px}
+/* What Accept & Copy pastes */
+.frame-paste{max-width:420px;margin:18px auto 0;font-size:14px}
+.frame-paste summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center}
+.frame-paste-text{margin:8px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 13px/20px "Inter","IBM Plex Sans Arabic",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow-y:auto}
+
+/* Fade last visible line while more prompt text can scroll (app behaviour) */
+.framing-card.wide .frame-text.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}

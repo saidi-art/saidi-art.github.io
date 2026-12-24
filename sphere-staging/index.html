@@ -116,7 +116,7 @@
               </div>
               <section class="framing-card hero-frame" aria-label="Sphere framing">
               <div class="filed"><span data-i18n="filedIn">Filed in</span> <span data-i18n="proj1">Home move</span></div>
-              <textarea class="frame-text" rows="5" aria-label="Your message"></textarea>
+              <div class="frame-text" role="group" tabindex="0" dir="auto" aria-label="Your prompt"></div>
               <button type="button" class="accept-copy"><span data-i18n="acceptCopy">Accept &amp; Copy</span></button>
               <div class="frame-controls">
                 <button type="button" class="mini-btn2 shorter-btn" aria-label="Shorter"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
@@ -132,7 +132,7 @@
             </div>
           </div>
         </div>
-        <p class="actual-cap" data-i18n="actualMinis">Actual Sphere UI — the 4 minis, the sphere menu and the framing card, from the latest build</p>
+        <p class="actual-cap" data-i18n="actualMinis">Interactive illustration of Sphere: the 4 minis, the sphere menu and the framing card. The content is invented.</p>
         </div>
       </div>
     </div>
@@ -204,7 +204,7 @@
         <div class="card">
           <span class="tag" data-i18n="exampleTag">Example</span>
           <h3 data-i18n="sortingT">Sorting can file them for you</h3>
-          <p data-i18n="sortingD">Sphere suggests the right project for each capture. You confirm — or turn on Autonomous mode and let it file on its own.</p>
+          <p data-i18n="sortingD">Sphere suggests the right project for each capture.</p>
           <div class="sort-row">
             <span class="chip" data-i18n="popupTitle">Kitchen chat — deposit</span>
             <span class="arrow" aria-hidden="true">→</span>
@@ -215,11 +215,7 @@
             <button type="button" class="btn small" id="confirmBtn" data-i18n="confirmBtn">Confirm</button>
             <span class="status-line" id="sortStatus" style="margin:0" aria-live="polite"></span>
           </div>
-          <div class="switch-row">
-            <button type="button" class="switch" id="autoSwitch" role="switch" aria-checked="false" aria-label="Autonomous mode"></button>
-            <span><b data-i18n="autoLabel">Autonomous mode</b><small data-i18n="autoDesc">Optional. Off by default.</small></span>
-          </div>
-          <p class="consent" data-i18n="sortingConsent">Sorting uses Sphere Cloud. Sphere asks first.</p>
+          <p class="consent" data-i18n="sortingConsent">Sorting sends your captures' text to Sphere Cloud.</p>
         </div>
       </div>
     </div>
@@ -228,13 +224,15 @@
   <!-- 4 · FRAMING -->
   <section class="alt" id="framing">
     <div class="wrap">
-      <h2 data-i18n="s4h">Draft a message from your capture.</h2>
-      <p class="lead" data-i18n="s4p">Framing writes the message that goes with your capture, in any of 72 languages. You edit it. Nothing is copied until you accept.</p>
+      <h2 data-i18n="s4h">Turn your capture into a prompt.</h2>
+      <p class="lead" data-i18n="s4p">Framing reads your capture and writes a prompt for the AI tool you use, in any of 72 languages. It says what to do, gives the context, and asks for the result you need. Your AI tool then does the work. Nothing is copied until you accept.</p>
       <div class="grid2" style="align-items:start">
         <div class="capture-card">
           <span class="cap-tag" data-i18n="captureLabel">Your capture</span>
           <h3 data-i18n="popupTitle">Kitchen chat — deposit</h3>
-          <p data-i18n="captureBody">The landlord confirmed the deposit returns in full next week. Keys go back on Friday.</p>
+          <p data-i18n="captureBody">Maya: The landlord replied: “The deposit will be returned in full next week.”
+Omar: Great. Can you send me the exact words?
+Maya: Also, the keys go back on Friday.</p>
           <p class="consent" data-i18n="framingNote">Framing uses Sphere Cloud. Sphere asks first.</p>
         </div>
         <div>
@@ -243,7 +241,7 @@
             <span class="real-sphere" aria-hidden="true"></span>
             <section class="framing-card" aria-label="Sphere framing">
               <div class="filed"><span data-i18n="filedIn">Filed in</span> <span data-i18n="proj1">Home move</span></div>
-              <textarea class="frame-text" rows="5" aria-label="Your message"></textarea>
+              <div class="frame-text" role="group" tabindex="0" dir="auto" aria-label="Your prompt"></div>
               <button type="button" class="accept-copy"><span data-i18n="acceptCopy">Accept &amp; Copy</span></button>
               <div class="frame-controls">
                 <button type="button" class="mini-btn2 shorter-btn" aria-label="Shorter"><span class="mini-oval"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
@@ -258,7 +256,8 @@
             </section>
           </div>
           <p class="copied" id="copiedMsg" aria-live="polite" style="justify-content:center"><span class="check" aria-hidden="true">✓</span><span id="copiedText"></span></p>
-          <p class="actual-cap" data-i18n="actualFraming">Actual Sphere UI — the framing card, Brief to Comprehensive</p>
+          <details class="frame-paste"><summary data-i18n="framePasteLabel">See what Accept &amp; Copy pastes</summary><pre class="frame-paste-text" dir="auto" tabindex="0"></pre></details>
+          <p class="actual-cap" data-i18n="actualFraming">Interactive illustration of the framing card, from Brief to Comprehensive. The content is invented.</p>
         </div>
       </div>
       <div class="variants-block" id="framingVariants">
@@ -287,7 +286,7 @@
   <section id="cloud">
     <div class="wrap">
       <h2 data-i18n="s5h">Sphere Cloud is optional.</h2>
-      <p class="lead" data-i18n="s5p">Capture and reading work on your phone. Each cloud feature asks before its first use — nothing leaves your phone before you say yes.</p>
+      <p class="lead" data-i18n="s5p">Capture and reading work on your phone. Framing and Cloud reading ask before their first use. Sorting starts when you give Sphere access to your Sphere folder.</p>
       <div class="cloud-grid">
         <div class="card cloud-card">
           <span class="card-icon" aria-hidden="true">
@@ -304,11 +303,11 @@
           <span class="card-icon" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b97d04" stroke-width="2"><path d="M6 18a4.5 4.5 0 1 1 .6-8.96A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/></svg>
           </span>
-          <h3 data-i18n="cloudCardT">Sphere Cloud — only with your yes</h3>
+          <h3 data-i18n="cloudCardT">Sphere Cloud is optional</h3>
           <ul>
             <li data-i18n="cloud1">Framing and Sorting send the capture text.</li>
             <li data-i18n="cloud2">Cloud Reading sends the image.</li>
-            <li data-i18n="cloud3">Turn any of them off at any time.</li>
+            <li data-i18n="cloud3">Turn Framing and Cloud reading off in Settings at any time.</li>
           </ul>
         </div>
       </div>

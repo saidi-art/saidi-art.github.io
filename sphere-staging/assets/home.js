@@ -15,7 +15,6 @@ var heroState = "minis";   /* minis | menu | framing | idle */
 var heroTheme = "day";
 var menuStatus = null;     /* settings | rec | scroll | close | null */
 var sortConfirmed = false;
-var autoOn = false;
 
 function t(key){
   var v = STRINGS[lang] ? STRINGS[lang][key] : undefined;
@@ -47,10 +46,22 @@ function setCaptureMode(mode){
   renderCaptureStatus();
 }
 
+function framePaste(){
+  return t("frameMsgs")[frameLen] + "\n\n" + t("framePasteNote") + "\n\n--- Capture ---\n" + t("framePasteHead") + "\n\n" + t("captureBody");
+}
+function frameFade(el){
+  var more = el.scrollHeight - el.scrollTop - el.clientHeight > 4;
+  el.classList.toggle("fade-b", more);
+}
 function renderFraming(){
+  $(".frame-paste-text").textContent = framePaste();
   $$(".framing-card").forEach(function(card){
     var ta = card.querySelector(".frame-text");
-    ta.value = t("frameMsgs")[frameLen];
+    ta.textContent = t("frameMsgs")[frameLen];
+    ta.scrollTop = 0;
+    requestAnimationFrame(function(){ frameFade(ta); });
+    card.classList.remove("open");
+    card.classList.toggle("wide", frameLen > 1);
     ta.setAttribute("aria-label", t("msgLabel"));
     card.querySelector(".len-name").textContent = t("lenNames")[frameLen];
     card.querySelector(".pips").setAttribute("aria-label", t("lenNames")[frameLen]);
@@ -94,8 +105,6 @@ function renderHeroStatus(){
 function renderSorting(){
   $("#sortStatus").textContent = sortConfirmed ? t("confirmed") : "";
   $("#confirmBtn").disabled = sortConfirmed;
-  $("#autoSwitch").setAttribute("aria-checked", autoOn ? "true" : "false");
-  if (autoOn && !sortConfirmed) $("#sortStatus").textContent = t("autoOn");
 }
 
 function applyLang(next){
@@ -118,7 +127,6 @@ function applyLang(next){
   $$(".lang-menu-btn").forEach(function(b){ b.setAttribute("aria-label", t("langMenuLabel")); });
   $$("[data-set-toggle]").forEach(function(b){ b.setAttribute("aria-label", t(b.dataset.setToggle)); });
   $$("[data-fallback-close]").forEach(function(b){ b.setAttribute("aria-label", t("closeLabel")); });
-  $("#autoSwitch").setAttribute("aria-label", t("autoLabel"));
   $$("[data-clip-toggle]").forEach(function(b){ b.setAttribute("aria-label", t("playPause")); });
   $("#copiedMsg").classList.remove("show");
   $("#copiedText").textContent = "";
@@ -257,10 +265,17 @@ $$("[data-menu]").forEach(function(b){
     renderHeroStatus();
   });
 });
+$$(".frame-text").forEach(function(el){
+  el.addEventListener("scroll", function(){ frameFade(el); });
+  function toggle(){ if (frameLen < 2) el.closest(".framing-card").classList.toggle("open"); }
+  el.addEventListener("click", toggle);
+  el.addEventListener("keydown", function(e){
+    if (frameLen < 2 && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggle(); }
+  });
+});
 $$(".accept-copy").forEach(function(btn){
   btn.addEventListener("click", function(){
-    var card = btn.closest(".framing-card");
-    var text = card.querySelector(".frame-text").value;
+    var text = framePaste();
     function show(){
       $("#copiedText").textContent = t("copied");
       $("#copiedMsg").classList.add("show");
@@ -275,9 +290,6 @@ $$(".accept-copy").forEach(function(btn){
 });
 $("#confirmBtn").addEventListener("click", function(){
   sortConfirmed = true; renderSorting();
-});
-$("#autoSwitch").addEventListener("click", function(){
-  autoOn = !autoOn; renderSorting();
 });
 var JOIN_ENABLED=false; /* Join hidden: no destination yet. Set true + unhide forms to restore. */
 $$("[data-join]").forEach(function(form){ if(!JOIN_ENABLED){form.hidden=true; return;}

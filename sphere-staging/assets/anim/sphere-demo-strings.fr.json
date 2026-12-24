@@ -294,7 +294,7 @@
   },
   "F1": {
    "title": "Framing",
-   "alt": "Un double-tap sur la sphère capture une conversation. Une carte s’ouvre avec un court message sur la conversation et le projet où elle est classée. La personne la raccourcit et l’allonge, puis tape Accept and Copy.",
+   "alt": "Un double appui sur la sphère capture une conversation. Une carte s’ouvre avec un prompt créé à partir de la conversation, et le projet dans lequel elle a été classée. La personne le raccourcit et l’allonge, puis appuie sur Accept & Copy.",
    "duration": 15,
    "steps": [
     {
@@ -305,7 +305,7 @@
     {
      "start": 2.2,
      "end": 4.7,
-     "text": "Sphere rédige un court message pour votre prochaine conversation."
+     "text": "Sphere écrit un prompt pour votre outil d’IA."
     },
     {
      "start": 4.7,
