@@ -304,7 +304,7 @@ window.SPHUE=hue;window.SPHN=n;
     <h1 class="vh">About Sphere by KubeAI, a floating capture tool for Android</h1>
     <span class="recx-eyebrow">About</span>
     <p>A small sphere floats over your other apps. Double-tap it for an instant screenshot; a single idle tap does nothing, so captures are never accidental. Drag it onto its bottom target and it makes a stitched long screenshot, hands-free. Long-press opens its tools, including REC for long, text-dense threads.</p>
-    <p>REC turns what it records into searchable text on your phone; other captures come back as images (Image / Open / Share). Captures are processed on your phone by default. Sphere Cloud features each ask before they first send anything. There are no ads, no analytics and no tracking.</p>
+    <p>REC turns what it records into searchable text on your phone; other captures come back as images (Image / Open / Share). Captures are processed on your phone by default. Framing and Cloud reading ask before they first send anything. Sorting starts when you give Sphere access to your Sphere folder. There are no ads, no analytics and no tracking.</p>
     <p>Double-tap the idle sphere and it takes the screenshot. A single idle tap deliberately does nothing, so a capture never happens by accident. The result appears in a popup with its own actions, staying for about five seconds; a tap outside dismisses it and still reaches the app underneath.</p>
     <p>From there, hand the capture into another app: capture here, switch, drop there.</p>
     <p>Sphere hands over exactly what it captured: no rewriting, no summaries. Direct text, which reads the screen through Android's accessibility API instead of the pixels, is optional, experimental, off by default and separately consented.</p>
@@ -485,22 +485,25 @@ window.SPHUE=hue;window.SPHN=n;
 
   <section class="story" id="framing">
     <span class="recx-eyebrow">Framing</span>
-    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>The message that goes with your capture.</h2>
-    <p>Framing writes a short message for the next chatbot. It uses your capture and your project. You read it, change it if you want, then tap Accept &amp; Copy or Share.</p>
-    <p>Choose how long it is: Brief, Standard, Detailed or Comprehensive.</p>
-    <p>Your capture never changes. Framing writes a separate message, and you can always copy without it.</p>
-    <p>When you accept a message, Sphere saves it in the project and updates the project summary. Your next message starts with more context.</p>
+    <h2><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>A prompt made from your capture.</h2>
+    <p>Framing writes a prompt for your AI tool. It uses your capture and your project. You read it, then tap Accept &amp; Copy, or hold the button to share.</p>
+    <p>Choose a level: Brief, Standard, Detailed or Comprehensive.</p>
+    <p>Your capture never changes. Framing writes a separate prompt, and you can always copy without it.</p>
+    <p>When you accept a prompt in a named project, Sphere saves it there and updates the project summary. Your next prompt starts with more context.</p>
+    <p>&#8635; Read again reads the capture once more with Sphere Cloud. It sends the capture&rsquo;s image, then the new text and your project names.</p>
     
     <div class="frx" role="group" aria-label="Interactive Framing illustration with invented content">
       <div class="frx-cols">
         <div class="frx-card">
-          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Dev agent</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Deliveries</span></div>
-          <div class="frx-capture"><b>The capture</b><p lang="ja">&#37197;&#36865;&#20104;&#23450;&#26085;&#65306;12&#26376;18&#26085;&#12290;&#19981;&#22312;&#12398;&#22580;&#21512;&#12399;&#20877;&#37197;&#36948;&#12434;&#12372;&#20381;&#38972;&#12367;&#12384;&#12373;&#12356;&#12290;</p><small>The supplier&rsquo;s delivery note, in Japanese.</small></div>
-          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Check the supplier&rsquo;s delivery note and confirm the delivery date and what to do if nobody is in.</p></div>
+          <div class="frx-chathead"><span class="frx-ava" aria-hidden="true">A</span><span class="frx-who"><strong>Your AI tool</strong><small>any chatbot app</small></span><span class="frx-filed">Filed in Home move</span></div>
+          <div class="frx-capture"><b>The capture</b><p style="white-space:pre-line">Maya: The landlord replied: “The deposit will be returned in full next week.”
+Omar: Great. Can you send me the exact words?
+Maya: Also, the keys go back on Friday.</p></div>
+          <div class="frx-msg"><b>Framing</b><p id="frx-text" aria-live="polite">Draft a reply to Omar, who asked for the landlord's exact words about the deposit. Quote them as captured: “The deposit will be returned in full next week.” Then add that the keys go back on Friday. Keep the message short and friendly.</p></div>
           <div class="frx-row">
-            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter message">&minus;</button>
+            <button type="button" class="frx-step" id="frx-minus" aria-label="Shorter prompt">&minus;</button>
             <span class="frx-len" id="frx-len">Standard</span>
-            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer message">+</button>
+            <button type="button" class="frx-step" id="frx-plus" aria-label="Longer prompt">+</button>
             <button type="button" class="frx-accept" id="frx-accept">Accept &amp; Copy</button>
             <button type="button" class="frx-reread" id="frx-reread">&#8635; Read again</button>
           </div>
@@ -510,8 +513,7 @@ window.SPHUE=hue;window.SPHN=n;
           <span class="recx-eyebrow"><span class="g-dot" style="--acc:var(--c-tools)" aria-hidden="true"></span>Try it</span>
           <div class="frx-desc"><strong id="frx-dlen">Standard</strong><p id="frx-ddesc">One to three sentences. The card always opens here.</p></div>
           <p>&minus; Shorter and + Longer step through the four lengths.</p>
-          <p>&#8635; Read again reads the capture once more with Sphere Cloud. It sends the capture&rsquo;s text and your project names.</p>
-          <span class="recx-label">Interactive illustration. Invented chat and messages.</span>
+          <span class="recx-label">Interactive illustration. Invented chat and prompts.</span>
         </div>
       </div>
     </div>
@@ -528,12 +530,7 @@ window.SPHUE=hue;window.SPHN=n;
   <section class="story" id="sorting">
     <span class="recx-eyebrow">Sorting</span>
     <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Sphere can file captures for you.</h2>
-    <p>Sorting puts each capture in the right project. Autonomous mode goes further: it files and frames each capture by itself. You stay in control, and you can turn it off at any time.</p>
-    <div class="sort-card">
-      <div class="sort-head"><strong>Autonomous mode</strong><span>Files and frames each capture</span><span class="sort-switch" aria-hidden="true"><span class="sort-knob"></span></span></div>
-      <p>Once Sorting is on, it can run in the background. It sends a capture&rsquo;s text to Sphere Cloud.</p>
-    </div>
-    <span class="recx-label">The switch is drawn as an illustration. The build&rsquo;s real control replaces it.</span>
+    <p>Sorting puts each capture in the right project. Sorting starts when you give Sphere access to your Sphere folder, and it can then run in the background.</p>
   </section>
 
   <section class="story" id="account">
