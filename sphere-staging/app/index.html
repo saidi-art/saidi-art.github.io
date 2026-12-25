@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex">
 <title>About Sphere by KubeAI - a floating capture tool for Android</title>
 <meta name="description" content="About Sphere by KubeAI: the sphere, the gestures, REC, projects, Framing, Sorting, themes and languages. On your phone by default; Sphere Cloud only after a yes.">
-<link rel="canonical" href="https://kubeai.info/sphere-staging/app/">
+<link rel="canonical" href="https://sphere.kubeai.info/app/">
 <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta property="og:title" content="Sphere by KubeAI">
 <meta property="og:description" content="A floating capture tool for Android. Capture here, switch, drop there. On your phone by default; Sphere Cloud only after a yes.">
 <meta property="og:image" content="https://sphere.kubeai.info/assets/img/og.png">
-<meta property="og:url" content="https://sphere.kubeai.info/">
+<meta property="og:url" content="https://sphere.kubeai.info/app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/css/sphere.css">
 
@@ -29,17 +29,6 @@
 
   /* v1 expansion components */
   .story h2{scroll-margin-top:80px}
-  .demo-frame{margin:18px 0 4px;border:1px solid var(--hair);border-radius:16px;background:var(--panel);
-    padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-  .demo-frame .df-title{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:.95rem;color:var(--ink)}
-  .demo-frame .df-note{font-size:.85rem;color:var(--ink2)}
-  .df-vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
-  .demo-frame video.df-vid{width:min(272px,86%);aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:14px;background:#0c1310}
-  .demo-frame .df-col{display:flex;flex-direction:column;align-items:center;gap:4px}
-  .demo-frame .df-cap{font-size:.92rem;color:var(--ink);min-height:1.3em;max-width:272px}
-  .demo-frame .df-faster{font-size:.78rem;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
-  .demo-frame .df-steps{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem;color:var(--ink2);text-align:left;max-width:272px}
-  .demo-frame .df-steps li{margin:2px 0}
   .ways{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin:14px 0 4px}
   .way{border:1px solid var(--hair);border-radius:16px;background:var(--panel);padding:16px 18px}
   .way h3{margin:0 0 6px}
@@ -239,6 +228,7 @@ window.SPHUE=hue;window.SPHN=n;
 .frx-msg p{margin:0;font-size:14px;line-height:1.55;color:#F3EBDD}
 .frx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .frx-step{width:38px;height:38px;border-radius:50%;border:1.5px solid #C9A45C;background:transparent;color:#E9C878;font-size:18px;font-weight:600;cursor:pointer}
+.frx-step:disabled{opacity:.35;cursor:default}
 .frx-len{min-width:104px;text-align:center;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;color:#F3EBDD}
 .frx-accept{height:38px;padding:0 14px;border-radius:19px;border:0;background:linear-gradient(90deg,#B8924A,#E9C878);color:#1A1508;font:600 13px Inter,sans-serif;cursor:pointer}
 .frx-reread{height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#D9B56E;font:600 12.5px Inter,sans-serif;cursor:pointer}
@@ -280,7 +270,6 @@ window.SPHUE=hue;window.SPHN=n;
 </style>
 <style>
 .hero-sub{font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;color:#6E6973;margin:2px 0 8px}
-.hero .demo-frame{max-width:620px;margin:14px auto 0}
 .lang-wrap{display:inline-flex;align-items:center;gap:.4rem}
 .lang-lab{font-size:.8rem;opacity:.75}
 </style>
@@ -289,7 +278,7 @@ window.SPHUE=hue;window.SPHN=n;
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="../"><img src="assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">by KubeAI</span></a>
+    <a class="brand" href="../"><img src="../assets/img/icon-512.png" alt="" width="32" height="32">Sphere&nbsp;<span class="brand-by">by KubeAI</span></a>
     <nav class="site-nav" aria-label="Site">
       <a href="./" aria-current="page">About Sphere</a>
       <a href="../wallet/">Wallet</a>
@@ -394,13 +383,6 @@ window.SPHUE=hue;window.SPHN=n;
         </div>
       </div>
     </div>
-    <figure class="demo-frame" data-demo="D3">
-      <span class="df-title">Demo &middot; REC, the priority animation</span>
-      <video class="df-vid" data-demo-id="D3" src="assets/anim/D3.mp4" poster="assets/anim/D3.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: REC, screen recording"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">31 seconds.</span>
-    </figure>
   </section>
 
   <section class="story" id="three-ways">
@@ -436,11 +418,6 @@ window.SPHUE=hue;window.SPHN=n;
       </div>
     </div>
     <p>Auto-scroll captures nothing. Auto capture makes a long screenshot. REC records, then gives text.</p>
-    <figure class="demo-frame" data-demo="D4 D5">
-      <span class="df-title">Demo &middot; Auto capture and Auto-scroll</span>
-            <div class="df-vids"><div class="df-col"><video class="df-vid" data-demo-id="D4" src="assets/anim/D4.mp4" poster="assets/anim/D4.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto capture"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div><div class="df-col"><video class="df-vid" data-demo-id="D5" src="assets/anim/D5.mp4" poster="assets/anim/D5.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: Auto-scroll"></video><span class="df-cap" aria-live="polite"></span><span class="df-faster" hidden></span></div></div>
-      <span class="df-note">Two demos, 17 and 12.5 seconds.</span>
-    </figure>
   </section>
 
   <section class="story" id="projects">
@@ -474,13 +451,6 @@ window.SPHUE=hue;window.SPHN=n;
     <p>Two sounds tell you what Sphere is doing: one while it scrolls, one when it finishes. You can turn each one off in Settings.</p>
     <p>Handing a capture to another app is always your own deliberate act.</p>
     <p>Direct text, which reads the screen through Android's accessibility API instead of the pixels, is optional, experimental, off by default and separately consented.</p>
-    <figure class="demo-frame" data-demo="D6">
-      <span class="df-title">Demo &middot; Results and handoff</span>
-      <video class="df-vid" data-demo-id="D6" src="assets/anim/D6.mp4" poster="assets/anim/D6.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: results and handoff"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">17 seconds.</span>
-    </figure>
   </section>
 
   <section class="story" id="framing">
@@ -517,20 +487,12 @@ Maya: Also, the keys go back on Friday.</p></div>
         </div>
       </div>
     </div>
-
-    <figure class="demo-frame" data-demo="F1">
-      <span class="df-title">Demo &middot; Framing</span>
-      <video class="df-vid" data-demo-id="F1" src="assets/anim/F1.mp4" poster="assets/anim/F1.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: framing, from double-tap to Accept and Copy"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">15 seconds.</span>
-    </figure>
   </section>
 
   <section class="story" id="sorting">
     <span class="recx-eyebrow">Sorting</span>
     <h2><span class="g-dot" style="--acc:var(--c-rescue)" aria-hidden="true"></span>Sphere can file captures for you.</h2>
-    <p>Sorting puts each capture in the right project. Sorting starts when you give Sphere access to your Sphere folder, and it can then run in the background.</p>
+    <p>Sorting puts each capture in the right project. Sorting starts when you give Sphere access to your Sphere folder, and it can then run in the background. It sends a capture's text to Sphere Cloud.</p>
   </section>
 
   <section class="story" id="account">
@@ -539,13 +501,6 @@ Maya: Also, the keys go back on Friday.</p></div>
     <p>That name supplies the sphere&rsquo;s initial, drawn as a serif letterform, brass on Night desk. Your captures save under your account&rsquo;s own subfolder in Download/Sphere.</p>
     <p>Your Sphere account keeps your sign-in, your project names, and the messages and summaries you save. Your captures stay on your phone.</p>
     <p>Signing out or deleting your account stops the sphere and new captures; capture files already on your phone stay. Deletion lives in Settings and is also honoured by email.</p>
-    <figure class="demo-frame" data-demo="D7">
-      <span class="df-title">Demo &middot; Account and personalisation</span>
-      <video class="df-vid" data-demo-id="D7" src="assets/anim/D7.mp4" poster="assets/anim/D7.jpg" muted loop playsinline preload="none" aria-label="Sphere demo animation: account and personalisation"></video>
-      <span class="df-cap" aria-live="polite"></span>
-      <span class="df-faster" hidden></span>
-      <span class="df-note">16.5 seconds.</span>
-    </figure>
   </section>
 
   <section class="today" aria-label="Today on Sphere: date, time and the day's colour">
@@ -616,8 +571,12 @@ Maya: Also, the keys go back on Friday.</p></div>
 <script>
 (function(){
   var L=['en','fr','ar'],CUR=document.documentElement.getAttribute('lang')||'en';
-  var m=location.pathname.match(/^(.*\/sphere-staging\/)(?:(fr|ar)\/)?(.*)$/);
-  if(!m)return;var root=m[1],rest=m[3],sw=document.getElementById('lang-sw');
+  var parts=location.pathname.split('/').filter(Boolean),si=parts.indexOf('sphere-staging');
+  var root=si>=0?'/'+parts.slice(0,si+1).join('/')+'/':'/';
+  var restParts=si>=0?parts.slice(si+1):parts.slice();
+  var curSeg=(restParts[0]==='fr'||restParts[0]==='ar')?restParts.shift():null;
+  var rest=restParts.join('/');if(rest&&!/\.[a-z]+$/i.test(rest))rest+='/';
+  var sw=document.getElementById('lang-sw');
   function url(l){return root+(l==='en'?'':l+'/')+rest+location.search;}
   function detect(){
     var s=null;try{s=localStorage.getItem('sphere-lang');}catch(e){}
@@ -626,7 +585,7 @@ Maya: Also, the keys go back on Friday.</p></div>
       for(var i=0;i<ls.length;i++){var b=(ls[i]||'').slice(0,2).toLowerCase();
         if(b==='fr'||b==='ar'){location.replace(url(b));return;}}}
   }
-  if(CUR==='en'&&!m[2])detect();
+  if(CUR==='en'&&!curSeg)detect();
   if(sw){var lab={en:'EN',fr:'FR',ar:'\u0639'};
     L.forEach(function(l){var a=document.createElement(l===CUR?'span':'a');
       a.textContent=lab[l];

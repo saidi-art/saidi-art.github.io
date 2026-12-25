@@ -54,7 +54,12 @@ function frameFade(el){
   el.classList.toggle("fade-b", more);
 }
 function renderFraming(){
-  $(".frame-paste-text").textContent = framePaste();
+  var fp = $(".frame-paste-text"), fpMsg = fp.querySelector(".fp-msg");
+  if (fpMsg){
+    fpMsg.textContent = t("frameMsgs")[frameLen] + "\n\n";
+    fp.querySelector(".fp-note").textContent = t("framePasteNote");
+    fp.querySelector(".fp-capture").textContent = "\n\n--- Capture ---\n" + t("framePasteHead") + "\n\n" + t("captureBody");
+  } else fp.textContent = framePaste();
   $$(".framing-card").forEach(function(card){
     var ta = card.querySelector(".frame-text");
     ta.textContent = t("frameMsgs")[frameLen];
