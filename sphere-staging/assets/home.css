@@ -473,9 +473,6 @@
   .free-card .plus-line{margin-top:11px;font-size:14px}
   .free-card .plus-line b{color:#fff}
   .free-actions{display:flex;align-items:center;gap:10px;margin-top:13px}
-  .get-plus{flex:1;min-height:48px;border:0;border-radius:999px;background:#d9b45c;color:#241a02;
-    font-weight:800;font-size:15.5px;padding:8px 10px}
-  .free-card .renew-line{margin-top:10px;font-size:12px;color:#cdbf9d}
   .have-code{flex:none;background:transparent;border:0;color:#e8c877;font-weight:800;font-size:14px;min-height:44px;padding:6px 4px}
   .set-row .row-val{color:#6d6046;font-size:14.5px;white-space:nowrap}
   .settings-phone.night .set-row .row-val{color:#b8a888}
@@ -864,7 +861,8 @@ html[lang="ar"] .framing-card .frame-text{font-size:17px;line-height:28px}
 /* What Accept & Copy pastes */
 .frame-paste{max-width:420px;margin:18px auto 0;font-size:14px}
 .frame-paste summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center}
-.frame-paste-text{margin:8px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 13px/20px "Inter","IBM Plex Sans Arabic",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow-y:auto}
+.frame-paste-text .fp-note{unicode-bidi:isolate}
+.frame-paste-text{unicode-bidi:isolate;margin:8px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 13px/20px "Inter","IBM Plex Sans Arabic",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow-y:auto}
 
 /* Fade last visible line while more prompt text can scroll (app behaviour) */
 .framing-card.wide .frame-text.fade-b{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}

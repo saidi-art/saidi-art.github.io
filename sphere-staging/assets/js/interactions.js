@@ -1,5 +1,5 @@
 /* Sphere staging interactions: REC illustration, interface preview, demo captions, Framing card. */
-var SP_ANIM=(function(){var m=location.pathname.match(/^(.*\/sphere-staging\/)/);return m?(m[1]+'assets/anim/'):'assets/anim/';})();
+var SP_ANIM=(function(){var s=document.currentScript&&document.currentScript.src;return s?new URL('../anim/',s).href:'assets/anim/';})();
 (function(){
   var r=document.getElementById('rec-speed'); if(!r) return;
   var lab=document.getElementById('rec-speed-label'), note=document.getElementById('rec-speed-note');
@@ -240,7 +240,8 @@ if(!document.getElementById('frx-text'))return;
   var i=1,t=null;
   var tx=document.getElementById('frx-text'); if(!tx) return;
   var len=document.getElementById('frx-len'), dl=document.getElementById('frx-dlen'), dd=document.getElementById('frx-ddesc'), sv=document.getElementById('frx-saved'), rr=document.getElementById('frx-reread');
-  function show(){ tx.style.whiteSpace='pre-line'; tx.textContent=FRX[i]; len.textContent=LEN[i]; dl.textContent=LEN[i]; dd.textContent=DESC[i]; sv.textContent=''; }
+  var minus=document.getElementById('frx-minus'),plus=document.getElementById('frx-plus');
+  function show(){ tx.style.whiteSpace='pre-line'; tx.textContent=FRX[i]; len.textContent=LEN[i]; dl.textContent=LEN[i]; dd.textContent=DESC[i]; sv.textContent=''; minus.disabled=(i===0); plus.disabled=(i===3); }
   document.getElementById('frx-minus').onclick=function(){ i=Math.max(0,i-1); show(); };
   document.getElementById('frx-plus').onclick=function(){ i=Math.min(3,i+1); show(); };
   rr.onclick=function(){ clearTimeout(t); sv.textContent='Reading again with Sphere Cloud\u2026'; rr.disabled=true;
